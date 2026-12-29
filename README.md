@@ -6,6 +6,10 @@
 
 [Explore the offline HTML comparison](research/evidence.html) · [13 intermittent matrix checks](benchmarks/repeatability.md)
 
+## Can TPC masks predict the order of SM pairs?
+
+[One ordering rule matched 105 of 105 pairs in two additional public tables](research/tpc-rank.md). We fixed the predicted sequences before comparing 41 pairs on an RTX 3090 and 64 on an RTX 4090. The same rule fits our 33 local pairs under an affinity-based interpretation. The test cases all share the same kind of missing bit, leaving open a simpler explanation based on counts. Physical GPC assignment on our card remains unresolved.
+
 ## Could 68 SMs identify a yellow OFF recovery?
 
 [Two 2689 comparisons show exactly the same GR change at different STATUS slots](research/gr-ids.md). Both gain one count at dense row 2. The register arrays locate the changes at GPC8.TPC0 and GPC6.TPC0, both previously marked RECONF. Across 96 rows, a direct reading of either low MYINDEX/GPCID byte as a STATUS slot fails 55 times.
