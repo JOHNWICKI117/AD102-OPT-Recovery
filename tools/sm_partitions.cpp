@@ -65,7 +65,7 @@ static constexpr char ptx[]=R"PTX(.version 8.0
 struct Sample { unsigned index, entry, exit; float value; };
 static_assert(sizeof(Sample)==16);
 static void sample(CUfunction fn,CUdeviceptr mem,CUstream stream,int part,uint32_t cid,unsigned seed) {
-    const unsigned blocks=part<0?2048u:256u;
+    const unsigned blocks=(part<0 || part>=100)?2048u:256u;
     std::vector<Sample> out(blocks*32);
     const size_t bytes=out.size()*sizeof(Sample);
     CUDA_OK(cuMemsetD32Async,mem,0xffffffff,bytes/4,stream);
@@ -93,7 +93,7 @@ static void sample(CUfunction fn,CUdeviceptr mem,CUstream stream,int part,uint32
     if (bad || idx || counts.count(0xffffffffu)) throw std::runtime_error("output mismatch");
 }
 
-static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, bool reverse) {
+static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std::string& mode) {
     CUcontext primary{};
     CUDA_OK(cuDevicePrimaryCtxRetain,&primary,dev);
     CUDA_OK(cuCtxSetCurrent,primary);
@@ -104,20 +104,30 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, bool rever
     CUDA_OK(cuModuleGetFunction,&fn,module,"check_partition");
     CUDA_OK(cuMemAlloc,&mem,2048*32*sizeof(Sample));
     sample(fn,mem,nullptr,-1,0,19);
-    for (int step=0;step<int(parts.size());++step) {
-        int i=reverse?int(parts.size())-1-step:step;
+    // In the pooled control the 33 split outputs get distinct, nonzero six-bit
+    // membership patterns. Each launch uses all resources with one bit set.
+    const bool pooled=mode=="pooled";
+    for (int step=0;step<(pooled?6:int(parts.size()));++step) {
+        const int i=pooled?100+step:(mode=="reverse"?int(parts.size())-1-step:step);
+        std::vector<CUdevResource> selected;
+        if (pooled) {
+            for (unsigned p=0; p<parts.size(); ++p) {
+                const unsigned label=1+(17*p+5)%63;
+                if (label & (1u<<step)) selected.push_back(parts[p]);
+            }
+        } else selected.push_back(parts[i]);
         CUdevResourceDesc desc{};
         CUgreenCtx green{};
         CUstream stream{};
         CUcontext view{};
-        CUDA_OK(cuDevResourceGenerateDesc,&desc,&parts[i],1);
+        CUDA_OK(cuDevResourceGenerateDesc,&desc,selected.data(),unsigned(selected.size()));
         CUDA_OK(cuGreenCtxCreate,&green,desc,dev,CU_GREEN_CTX_DEFAULT_STREAM);
         CUDA_OK(cuCtxFromGreenCtx,&view,green);
         uint32_t cid=trace::context_id(view);
         CUDA_OK(cuGreenCtxStreamCreate,&stream,green,CU_STREAM_NON_BLOCKING,0);
         CUdevResource current{};
         CUDA_OK(cuStreamGetDevResource,stream,&current,CU_DEV_RESOURCE_TYPE_SM);
-        if(current.sm.smCount!=2) throw std::runtime_error("unexpected stream SM count");
+        if(current.sm.smCount!=2*selected.size()) throw std::runtime_error("unexpected stream SM count");
         sample(fn,mem,stream,i,cid,100+step);
         CUDA_OK(cuStreamDestroy,stream);
         CUDA_OK(cuGreenCtxDestroy,green);
@@ -133,8 +143,8 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, bool rever
 int main(int argc, char** argv) try {
     if (argc!=3) return 2;
     const std::string mode(argv[1]);
-    if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse") return 2;
-    if (mode=="trace" || mode=="reverse") {
+    if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse" && mode!="pooled") return 2;
+    if (mode=="trace" || mode=="reverse" || mode=="pooled") {
         wchar_t path[4096]{};
         DWORD chars=GetFullPathNameW(L"references/downloads/cuda-13.5.76/bin/x86_64/cupti64_13.dll",4096,path,nullptr);
         if (!chars || chars>=4096) return 3;
@@ -167,7 +177,7 @@ int main(int argc, char** argv) try {
     for (const auto& r:parts)
         if (r.sm.smCount!=2 || r.sm.smCoscheduledAlignment!=2) return 6;
     std::printf("{\"split\":%u,\"sm_each\":%u,\"alignment_each\":%u}\n",count,parts[0].sm.smCount,parts[0].sm.smCoscheduledAlignment);
-    if(mode!="info") exercise(dev,parts,mode=="reverse");
+    if(mode!="info") exercise(dev,parts,mode);
     return 0;
 } catch(const std::exception &e) {
     std::fprintf(stderr,"%s\n",e.what()); return 1;

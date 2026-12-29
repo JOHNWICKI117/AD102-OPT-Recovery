@@ -76,7 +76,7 @@ def capture(mode,bdf):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('info','plain','trace','reverse'))
+    parser.add_argument('mode',choices=('info','plain','trace','reverse','pooled'))
     parser.add_argument('bdf')
     args=parser.parse_args()
     capture(args.mode,args.bdf)
