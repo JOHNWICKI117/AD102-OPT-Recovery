@@ -8,6 +8,8 @@
 
 ## Can TPC masks predict the order of SM pairs?
 
+**[Two Hopper measurements reject the same extrapolation](research/hopper-order.md).** The first 62 adjacent pairs fit a fixed cycle of groups on both chips. A group last seen at position 24 returns at position 62. The comparison tests software grouping, with no assumed physical slot numbers.
+
 **[The 33 TPC representatives from an AD103 match our AD102 software coordinates](research/ad103-order.md).** A repeated first-SM table cannot verify odd SMs. In two separate AD102 comparisons, the models place a newly active bit at global TPC index 0 through 3, conditional on the ordering assumptions. The post-change order is still unmeasured.
 
 **[Four group labels could distinguish three ordering models on AD103](research/scg-order.md).** A replay of the published SCG score exposes a local numbering assumption that fails on every GA106 group. A variant using a virtual index fits the known pairs. The four-label test is a prediction, with no matching AD103 observation yet.

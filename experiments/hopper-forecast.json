@@ -1,0 +1,61 @@
+{
+  "comparison": "Reported co-membership only. Require IDs 0..131 exactly once, both members of each (2q,2q+1) in the same group and matching counts. Renumber groups by first appearance. No permutations of SM IDs.",
+  "procedure": "One stream per GPC. Rotate and longest per pes_order. Use the SCG score per scg_order, with the first group winning ties. Assume three PES per group for primary SCG and one to six uniformly for sensitivity. Enumerate every prior group order. Compare all 2145 unordered q pairs. Check the primary SCG term over observed prefixes without any PES assumption.",
+  "previous_commit": "2862b7907fa4f41e27a497544f6daa1acba4dd57",
+  "H100": {
+    "source": "https://arxiv.org/abs/2607.19922",
+    "location": "Table 4",
+    "sorted_counts": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      9,
+      9
+    ],
+    "orders": 28,
+    "longest": "012345670123456701234567012345670123456701234567012345670123456701",
+    "rotate": {
+      "count": 7,
+      "sorted_lines_sha256": "988189df23c6c7cac3306b370fe5e1967554b208d6cb14ceb3e33f7aee26f6f5"
+    },
+    "scg_three": {
+      "count": 28,
+      "sorted_lines_sha256": "c4059bcb8650f19752425b42f0d274d38d65c6f5cf1f1df88fcec7994de1baa5"
+    },
+    "scg_uniform_1_to_6": {
+      "count": 28,
+      "sorted_lines_sha256": "c4059bcb8650f19752425b42f0d274d38d65c6f5cf1f1df88fcec7994de1baa5"
+    }
+  },
+  "H200": {
+    "source": "https://arxiv.org/abs/2609.24270",
+    "location": "Figure 3",
+    "sorted_counts": [
+      6,
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9
+    ],
+    "orders": 280,
+    "longest": "012345670123456701234567012345670123456701234567012345601234560123",
+    "rotate": {
+      "count": 140,
+      "sorted_lines_sha256": "c587ca305a4e26fb2350496ad4fb6da64ff98a10ae7b6555a10b066a0cdf2cb0"
+    },
+    "scg_three": {
+      "count": 280,
+      "sorted_lines_sha256": "c53d272b38cf50f747e7411a4a41fbb42abb7f48b5daee6a69214d32ab99a583"
+    },
+    "scg_uniform_1_to_6": {
+      "count": 280,
+      "sorted_lines_sha256": "c53d272b38cf50f747e7411a4a41fbb42abb7f48b5daee6a69214d32ab99a583"
+    }
+  }
+}

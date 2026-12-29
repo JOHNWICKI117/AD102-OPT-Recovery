@@ -1,0 +1,21 @@
+{
+  "description": "One symbol per consecutive pair of SM identifiers. Only equality of group labels is retained, in order of first appearance. No physical assignment is implied.",
+  "H100": {
+    "source": "https://arxiv.org/pdf/2607.19922#page=16",
+    "version": "v1",
+    "page": 16,
+    "filename": "2607.19922.pdf",
+    "bytes": 1981744,
+    "sha256": "5adccff1eef69701d5e6fb54974643c3c9c2c95069709329e7bc6fcc8a39ac30",
+    "membership": "012345670123456701234567012345671234567123456712345671234567670000"
+  },
+  "H200": {
+    "source": "https://arxiv.org/pdf/2609.24270#page=5",
+    "version": "v1",
+    "page": 5,
+    "filename": "2609.24270.pdf",
+    "bytes": 973038,
+    "sha256": "1b468bc67c025f2226aed83c71e36bbbb63f374c9f3ceee1b3787ea3028a4249",
+    "membership": "012345670123456701234567012345671234567123456712345671234567670015"
+  }
+}

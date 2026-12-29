@@ -1,5 +1,7 @@
 # GH100 can report 66 TPCs with the largest groups at both ends
 
+**Separate evidence.** [Two published SM groupings](hopper-order.md) test the software ordering assumptions. The measurements are from other sources and cannot be joined to the register observations here.
+
 **A complete GR vector need not be in ascending order across architectures.** The second H100 and both H200 sections report 9, 8, 8, 8, 8, 8, 8, 9. All eight windows are readable. The active counts from STATUS sum to the same 66, with differences at positions 5 and 7. The [first H100](https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/h100-gh100-2330/diag-unlock-0.9.7-2x.txt#L646-L677) supplies a control with matching positions.
 
 This is a boundary on extrapolation from the [Ada and Ampere records](gr-followup.md). The [diagnostic chooses a separate indexing branch for Hopper](https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/tools/ssdiag/main.rs#L9492-L9508). Its name for that branch cannot establish how every GR row maps to a STATUS slot. These observations leave the AD102 ordering question open.
