@@ -4,6 +4,8 @@
 
 ## Question and result
 
+A [separate block-index analysis](cta-order.md) tests the 3,168 previously unreported positions in the first 198 blocks of these 24 launches against the sequence suggested by the retained rows.
+
 Can timing alone recover the six groups suggested by the [logical ordering model](logical-order.md)? On this board the answer was yes across **24 launches**. The same 66 SM labels split into three groups of 12 and three of 10. Both protocols used driver 621.24. They vary the workload on one system. Independent hardware replication remains open.
 
 [H20 measurements on page 6 of arXiv 2611.13860](https://arxiv.org/pdf/2611.13860#page=6) motivated the equivalence-class test. Here a *clock group* is a set determined by interval overlap. An active graphics processing cluster (GPC) is a possible hardware interpretation. The experiment assigns no physical GPC numbers.

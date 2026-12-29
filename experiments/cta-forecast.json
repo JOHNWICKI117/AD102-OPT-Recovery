@@ -1,0 +1,14 @@
+{
+  "scope": "One-warp, 1D blocks on the archived 66-SM Ada device only. Index i is blockIdx.x, not elapsed time.",
+  "discovery": "24 clock runs. Per-SM minimum (global start, i) had i = 3*(sm//2) + 99*(sm%2) on 1584 retained rows. These anchors are in-sample.",
+  "model": "For m eligible pairs ordered by increasing q=sm//2, predict sm[i] = 2*q[(i//3)%m] + (i//(3*m))%2.",
+  "primary": "In clock runs, predict all 132 non-anchor positions in i=0..197 per run, with m=33. Separately check the known anchors i%3=0.",
+  "secondary": [
+    "Test the same prefix and the complete periodic prediction per clock run, reporting exact prefix length, errors by period including the tail and overall mismatches.",
+    "Transfer to all five archived full-device lane and affinity runs with m=33. Compare the first 198 and whole grids.",
+    "Restrict to the sole eligible pair from prior green-map in each of 33 bound launches. Predict the first six positions and the entire 256-position stream with m=1.",
+    "Compare two controls with the same eligible labels: cyclic ascending SM and cyclic even then odd with group size 1."
+  ],
+  "exclusions": "Pooled green histograms contain no block index stream. No claim about physical slots, other kernels, hardware recovery or a temporal scheduler guarantee.",
+  "timing": "Retrospective archive test. Prediction fixed locally after inspecting clock anchors and before this analysis scored other block positions. No public preregistration."
+}

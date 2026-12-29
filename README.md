@@ -8,6 +8,10 @@
 
 ## Can TPC masks predict the order of SM pairs?
 
+**[The first 198 block indices reproduce all 33 SM pairs](research/cta-order.md)** in 29 archived full-device launches on one AD102. A displacement of 99 uniquely matches the prior CUPTI grouping. In a separate test, 66 single-pair matrix and FMA launches matched all 3,168 predicted early positions. The sequence breaks down later.
+
+**[Which measurements could locate a newly active TPC?](research/pair-anchors.md)** Under the A/C ordering model, three carefully chosen cross-stage identities can suffice while 22 arbitrary ones can still leave two answers. Without a within-group order, five surviving members of the growing group must be identified. The available software observations lack this independent identity.
+
 **[Two Hopper measurements reject the same extrapolation](research/hopper-order.md).** The first 62 adjacent pairs fit a fixed cycle of groups on both chips. A group last seen at position 24 returns at position 62. The comparison tests software grouping, with no assumed physical slot numbers.
 
 **[The 33 TPC representatives from an AD103 match our AD102 software coordinates](research/ad103-order.md).** A repeated first-SM table cannot verify odd SMs. In two separate AD102 comparisons, the models place a newly active bit at global TPC index 0 through 3, conditional on the ordering assumptions. The post-change order is still unmeasured.

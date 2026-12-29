@@ -1,0 +1,10 @@
+{
+  "scope": "Second retrospective test after scoring clock, lane and affinity launches. Two older arithmetic archives on the same AD102 have 33 one-pair launches each. This is an additional workload check, not an independent device or a public preregistration.",
+  "sources": [
+    "partition-math",
+    "partition-precision"
+  ],
+  "prior": "Join the logical CUPTI bit to the pair recorded in green-map. Predict three blocks on the lower SM then three on the upper, repeated eight times.",
+  "primary": "Check i = 0..47 of all 66 archived streams with no adjustment. Count errors and launches passing the first six and all 48 positions separately.",
+  "secondary": "For each archive report the exact prefix length distribution, whole-grid errors of the six-block cycle, and any identical streams by logical pair across the two runs. Do not count matching labels as physical identity."
+}
