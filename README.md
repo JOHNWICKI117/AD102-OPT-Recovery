@@ -20,12 +20,15 @@ These are positions in three third-party records. They do not measure the succes
 
 **What the chain comparison tells us.** For four published M records, all 576 decoded DISABLE and RECONFIG bits agree between representations. Half lie in entirely disabled groups. The active rows contain eight DISABLE bits and four RECONFIG bits. Finding both kinds in the decoded record weakens a driver-only explanation for these examples. It leaves open when, how, or whether each setting can change. [Bit counts and disagreements](experiments/chain.json) · [Independent replay](tools/check_chain.py)
 
+**Can those positions identify a unique hardware order?** Even assuming one fixed priority list across all cards, [864 possible lists](research/order-model.md) reproduce all seven observations. Only four masks can be uniquely predicted after withholding every record of that mask. We provide an [independent enumeration](tests/test_order_enumeration.py) and a way to compare proposed orders on unseen examples.
+
 ## Reproduce without a GPU
 
 Use Python 3.11 or later. The evidence replay below uses only the standard library. Run from the repository root.
 
 ```sh
 python -B tools/replay.py
+python -B tools/order_model.py --mask 0xfc0
 ```
 
 The extended tests use NumPy. The Windows adapter-binding tests run only on Windows. Rebuilding the exact wording patch also requires the optional upstream source snapshot.
@@ -36,6 +39,15 @@ python -B -m unittest discover -s tests
 ```
 
 The replay recomputes published numerical evidence. It cannot authenticate original hardware or rerun a historical measurement. All public snapshots omit raw host inventories, GPU UUIDs, user paths and original screenshots. Download the repository to view HTML reports locally.
+
+The second command treats 0xfc0 as a hypothetical six-disabled GPC mask. It reads local JSON only and compares the 13 distinct predicted layouts. No actual card with that mask is assumed.
+
+## Optional local measurements on Windows
+
+The following commands use an explicitly selected AD102 2689 device. Supply your own PCI address in place of BDF. Keep the generated local captures private. In particular, full XML inventories may contain process names and unique identifiers.
+
+- With a supported NVIDIA driver and NumPy, run `python benchmarks/repeatability.py BDF` for [13 short, isolated matrix checks](benchmarks/repeatability.md). This protocol expects 8,448 cores, 66 SMs and compute capability 8.9. The archived run used the [original single-address build](https://github.com/JOHNWICKI117/AD102-OPT-Recovery/tree/bc4a1fc108110c4baf7fed5bf05a02abacf88088). The later CLI accepts the selected address explicitly in each worker.
+- To compare user-mode API counts, install MSVC and the Windows SDK, then use `python tools/prepare_graphics.py --fetch` for the pinned headers and app-local runtime. Next run `python tools/consensus.py --collect BDF`. This builds the two graphics probes. Full local results are written beneath `dumps/`. There is no physical GPC readback in these API queries.
 
 ## Research and contributions
 

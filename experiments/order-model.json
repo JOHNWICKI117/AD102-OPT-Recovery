@@ -1,0 +1,547 @@
+{
+  "scope": "Conditional model only. Each pre-state has two unordered OPT and one REC group at TPC0. One shared hypothetical priority order, with disabled groups omitted. No sampling probabilities.",
+  "unique_masks": 7,
+  "ascending_fits": true,
+  "consistent_total_orders": 864,
+  "forced_pairs": 46,
+  "always_before": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [
+      1,
+      2
+    ],
+    "5": [
+      1,
+      2,
+      4
+    ],
+    "6": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "7": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "8": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "9": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "10": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "11": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "leave_one_mask_out": {
+    "0x3c9": {
+      "active": [
+        1,
+        2,
+        4,
+        5,
+        10,
+        11
+      ],
+      "observed": [
+        1,
+        2,
+        4
+      ],
+      "orders": 63360,
+      "possible_triples": 14,
+      "compatible": true,
+      "uniquely_implied": false
+    },
+    "0x837": {
+      "active": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "observed": [
+        3,
+        6,
+        7
+      ],
+      "orders": 1584,
+      "possible_triples": 3,
+      "compatible": true,
+      "uniquely_implied": false
+    },
+    "0x90f": {
+      "active": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "observed": [
+        4,
+        5,
+        6
+      ],
+      "orders": 4320,
+      "possible_triples": 2,
+      "compatible": true,
+      "uniquely_implied": false
+    },
+    "0x81f": {
+      "active": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "observed": [
+        5,
+        6,
+        7
+      ],
+      "orders": 864,
+      "possible_triples": 1,
+      "compatible": true,
+      "uniquely_implied": true
+    },
+    "0x21f": {
+      "active": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "observed": [
+        5,
+        6,
+        7
+      ],
+      "orders": 864,
+      "possible_triples": 1,
+      "compatible": true,
+      "uniquely_implied": true
+    },
+    "0x05f": {
+      "active": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "observed": [
+        5,
+        7,
+        8
+      ],
+      "orders": 864,
+      "possible_triples": 1,
+      "compatible": true,
+      "uniquely_implied": true
+    },
+    "0x03f": {
+      "active": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "observed": [
+        6,
+        7,
+        8
+      ],
+      "orders": 864,
+      "possible_triples": 1,
+      "compatible": true,
+      "uniquely_implied": true
+    }
+  },
+  "unique_holdouts": 4,
+  "unseen": 917,
+  "signature_count_histogram": {
+    "1": 229,
+    "2": 90,
+    "3": 269,
+    "4": 146,
+    "5": 22,
+    "6": 6,
+    "7": 90,
+    "8": 37,
+    "12": 10,
+    "13": 18
+  },
+  "unseen_unanimous": 229,
+  "high_disagreement_examples": [
+    {
+      "disabled_mask": "0xfc0",
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ascending": [
+        0,
+        1,
+        2
+      ],
+      "compatible_signatures": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "disabled_mask": "0xfa0",
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "ascending": [
+        0,
+        1,
+        2
+      ],
+      "compatible_signatures": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "disabled_mask": "0xf60",
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "ascending": [
+        0,
+        1,
+        2
+      ],
+      "compatible_signatures": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    }
+  ],
+  "unseen_unanimous_examples": [
+    {
+      "disabled_mask": "0xf09",
+      "active": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ascending": [
+        1,
+        2,
+        4
+      ],
+      "compatible_signatures": [
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "disabled_mask": "0xe89",
+      "active": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8
+      ],
+      "ascending": [
+        1,
+        2,
+        4
+      ],
+      "compatible_signatures": [
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "disabled_mask": "0xd89",
+      "active": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9
+      ],
+      "ascending": [
+        1,
+        2,
+        4
+      ],
+      "compatible_signatures": [
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    }
+  ]
+}
