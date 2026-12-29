@@ -73,19 +73,26 @@ class TestRepeatability(unittest.TestCase):
                 self.assertFalse(rows[0]["ok"])
 
     def test_wrong_adapter_and_swapped_token(self):
-        rep.check_target("00000000:01:00.0", 0x268910DE, 8448, (8, 9, 66))
+        target = "0000:01:00.0"
+        rep.check_target(target, "00000000:01:00.0", 0x268910DE, 8448, (8, 9, 66))
         for args in [("0000:02:00.0", 0x268910DE, 8448, (8, 9, 66)),
-                     (rep.TARGET, 0x270510DE, 8448, (8, 9, 66)),
-                     (rep.TARGET, 0x268910DE, 8704, (8, 9, 66)),
-                     (rep.TARGET, 0x268910DE, 8448, (8, 9, 68))]:
+                     (target, 0x270510DE, 8448, (8, 9, 66)),
+                     (target, 0x268910DE, 8704, (8, 9, 66)),
+                     (target, 0x268910DE, 8448, (8, 9, 68))]:
             with self.assertRaises(rep.Stop):
-                rep.check_target(*args)
+                rep.check_target(target, *args)
         clock, rows = FakeClock(), []
         def changed(i, t, d):
             return successful(i, t, d)[0], b"B" * 16 if i else b"A" * 16
         with self.assertRaisesRegex(rep.Stop, "adapter changed"):
             rep.schedule(changed, rows.append, clock.now, clock.sleep)
         self.assertEqual(len(rows), 2)
+
+    def test_explicit_pci_target(self):
+        self.assertEqual(rep.normalize_target("00000000:ab:1f.0"), "0000:AB:1F.0")
+        for invalid in (None, "", "01:00.0", "0000:AB:20.0", "0000:00:01.1", "0001:01:00.0"):
+            with self.assertRaises(rep.Stop):
+                rep.normalize_target(invalid)
 
     def test_watchdog_and_deadline(self):
         clock, rows = FakeClock(), []

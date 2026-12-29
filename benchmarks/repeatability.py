@@ -7,12 +7,12 @@ import hashlib
 import json
 import multiprocessing as mp
 import os
+import re
 from pathlib import Path
 import sys
 import time
 import uuid
 
-TARGET = "0000:01:00.0"
 SAMPLES, INTERVAL, WATCHDOG, DEADLINE = 13, 10.0, 8.0, 150.0
 TEMP_LIMIT, BUSY_LIMIT = 65, 50
 BLOCKS, THREADS = 2048, 128
@@ -45,8 +45,17 @@ def check_threshold(sample):
     require(0 <= sample["gpu_pct"] < BUSY_LIMIT, "utilization limit or invalid reading")
 
 
-def check_target(bus, device, cores, attributes):
-    require(bus in (TARGET, "0000" + TARGET) and device == 0x268910DE, "target PCI identity mismatch")
+def normalize_target(value):
+    if not isinstance(value, str):
+        raise Stop("missing PCI address")
+    matched = re.fullmatch(r"(?:0000)?0000:([0-9a-fA-F]{2}):([01][0-9a-fA-F])\.0", value)
+    if not matched:
+        raise Stop("expected domain zero and function zero, for example 0000:02:00.0")
+    return f"0000:{matched[1]}:{matched[2]}.0".upper()
+
+
+def check_target(target, bus, device, cores, attributes):
+    require(normalize_target(bus) == target and device == 0x268910DE, "target PCI identity mismatch")
     require(cores == 8448 and attributes == (8, 9, 66), "baseline CC, SM or core count mismatch")
 
 
@@ -99,7 +108,7 @@ def sensor(nv, gpu, row, phase):
         require(code in (0, 3, None), f"{name}: {code}")  # 3 = NVML_ERROR_NOT_SUPPORTED
 
 
-def measure(row, expected_token):
+def measure(row, expected_token, target):
     # Imports are intentionally local. Unit tests never call into the device path.
     import numpy as np
     from matrix import PTX, tiles, unpack
@@ -112,7 +121,7 @@ def measure(row, expected_token):
     call(nv.nvmlInit_v2)
     cleanups.append((nv.nvmlShutdown, ()))
     try:
-        call(nv.nvmlDeviceGetHandleByPciBusId_v2, TARGET.encode(), B(gpu))
+        call(nv.nvmlDeviceGetHandleByPciBusId_v2, target.encode(), B(gpu))
         sensor(nv, gpu, row, "start")
         info, cores = Pci(), U()
         call(nv.nvmlDeviceGetPciInfo_v3, gpu, B(info))
@@ -124,7 +133,7 @@ def measure(row, expected_token):
         require(expected_token is None or token == expected_token, "adapter changed")
         cu = ct.WinDLL(str(system / "nvcuda.dll"))
         call(cu.cuInit, 0)
-        call(cu.cuDeviceGetByPCIBusId, B(d), TARGET.encode())
+        call(cu.cuDeviceGetByPCIBusId, B(d), target.encode())
         actual = (ct.c_ubyte * 16)()
         call(cu.cuDeviceGetUuid_v2, actual, d)
         require(bytes(actual) == token, "CUDA and NVML device mismatch")
@@ -133,8 +142,8 @@ def measure(row, expected_token):
             value = I()
             call(cu.cuDeviceGetAttribute, B(value), attr, d)
             attrs.append(value.value)
-        check_target(info.bus_id.decode("ascii"), info.device_id, cores.value, tuple(attrs))
-        row.update(pci=TARGET, device=f"{info.device_id:08X}", cuda_sm=attrs[2],
+        check_target(target, info.bus_id.decode("ascii"), info.device_id, cores.value, tuple(attrs))
+        row.update(pci=target, device=f"{info.device_id:08X}", cuda_sm=attrs[2],
                    cc=attrs[:2], nvml_cores=cores.value, uuid_match=True)
         call(cu.cuDevicePrimaryCtxRetain, B(ctx), d)
         cleanups.append((cu.cuDevicePrimaryCtxRelease_v2, (d,)))
@@ -176,11 +185,11 @@ def measure(row, expected_token):
     return token
 
 
-def worker(sender, index, expected_token):
+def worker(sender, index, expected_token, target):
     row = dict(index=index, seed=1229 + index * 997, start=stamp(), samples=[], launches=0, ok=False)
     token = None
     try:
-        token = measure(row, expected_token)
+        token = measure(row, expected_token, target)
         row["ok"] = True
     except Exception as exc:
         row["error"] = str(exc) if isinstance(exc, Stop) else type(exc).__name__
@@ -189,10 +198,10 @@ def worker(sender, index, expected_token):
     sender.close()
 
 
-def isolated(index, token, timeout):
+def isolated(index, token, timeout, target):
     ctx = mp.get_context("spawn")
     receiver, sender = ctx.Pipe(duplex=False)
-    process = ctx.Process(target=worker, args=(sender, index, token))
+    process = ctx.Process(target=worker, args=(sender, index, token, target))
     cutoff = time.monotonic() + timeout
     process.start()
     sender.close()
@@ -246,14 +255,18 @@ def schedule(probe, record, clock=time.monotonic, sleep=time.sleep):
 
 
 def main():
-    if sys.argv[1:] != [TARGET]:
-        raise SystemExit("Requires exactly the approved baseline BDF 0000:01:00.0")
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: python benchmarks/repeatability.py <baseline PCI BDF>")
+    try:
+        target = normalize_target(sys.argv[1])
+    except Stop as exc:
+        raise SystemExit(str(exc)) from exc
     dest = HERE / "runs" / datetime.now().strftime("repeatability-%Y%m%d-%H%M%S-%f")
     dest.mkdir(parents=True, exist_ok=False)
     print(dest, flush=True)
     sources = {n: hashlib.sha256((HERE / n).read_bytes()).hexdigest()
                for n in ("matrix.py", "verify.py", "kernels.py", "repeatability.py")}
-    result = dict(start=stamp(), ok=False, pci=TARGET, interval_s=INTERVAL, count_limit=SAMPLES,
+    result = dict(start=stamp(), ok=False, pci=target, interval_s=INTERVAL, count_limit=SAMPLES,
                   worker_timeout_s=WATCHDOG, deadline_s=DEADLINE, temp_stop_C=TEMP_LIMIT,
                   utilization_stop_pct=BUSY_LIMIT, sources=sources, blocks=BLOCKS, threads=THREADS,
                   cases=[], scope="Short intermittent probes only. No long-term stability claim.")
@@ -265,7 +278,7 @@ def main():
         print(row["index"], row["ok"], row.get("sm_count"), row.get("error", ""), flush=True)
 
     try:
-        schedule(isolated, record)
+        schedule(lambda i, token, timeout: isolated(i, token, timeout, target), record)
         result["ok"] = len(result["cases"]) == SAMPLES
     except (Exception, KeyboardInterrupt) as exc:
         result["error"] = str(exc) if isinstance(exc, Stop) else type(exc).__name__

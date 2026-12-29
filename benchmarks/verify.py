@@ -7,7 +7,7 @@ import numpy as np
 from kernels import program
 I,U,Q,P,S,B=c.c_int,c.c_uint,c.c_uint64,c.c_void_p,c.c_size_t,c.byref
 here=Path(__file__).resolve().parent
-sys32=Path(os.environ['SystemRoot'])/'System32'
+sys32=Path(os.environ.get('SystemRoot', r'C:\Windows'))/'System32'
 now=lambda: datetime.now().astimezone().isoformat(timespec='milliseconds')
 def ck(code):
     if code: raise RuntimeError(f'CUDA/NVML result {code}')
