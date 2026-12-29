@@ -1,0 +1,80 @@
+{
+  "archive": "https://github.com/carter-0/nvunlocker/blob/88d8c8f81332feb3db53f47f9a20c8fac0068509/research/evidence/files/oct18/work/ad103-topology/remote/",
+  "order_sha256": "8d189cb41145dccaf1112f41d949829d75e5e61fb935719f76738161303a375c",
+  "mask_sha256": "30108b3185d108e9922d9178d785360a71cfe158c44360ee44ce81e57f363a18",
+  "algorithm_commit": "49a49e0bb5042a14f9b6b86e142dee6ddd3deb16",
+  "model_sha256": {
+    "scg_order.py": "6691ab17b25f9772fbfe9e62be93fc0740e4833f1a24124e4dfe781393fbcfb7",
+    "pes_order.py": "6002edd37a540effa526547d23f108e35f4ace81d6a44e7abab8ecc87283e257",
+    "tpc_rank.py": "3a258c059a2f015a42d1875fc8277aeb83b5e99178ab93e3877d596f3dfa8165"
+  },
+  "known": {
+    "sm_rows": 66,
+    "tpc_pairs": 33,
+    "counts": [
+      5,
+      5,
+      5,
+      6,
+      6,
+      6
+    ],
+    "gpc_status": 3976,
+    "status": [
+      1,
+      1,
+      1,
+      63,
+      0,
+      0,
+      0
+    ],
+    "opt": [
+      1,
+      1,
+      0,
+      15,
+      0,
+      0,
+      0
+    ]
+  },
+  "assumed_widths": [
+    6,
+    6,
+    6,
+    4,
+    6,
+    6,
+    6
+  ],
+  "active_by_logical_group": [
+    62,
+    62,
+    62,
+    63,
+    63,
+    63
+  ],
+  "position_to_pes": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+  ],
+  "first_rotate_longest_virtual": {
+    "g_by_q": "345012345012345012345012345012345",
+    "k_short": "13024",
+    "k_full": "024135"
+  },
+  "last": {
+    "g_by_q": "543210543210543210543210543543210",
+    "k_short": "42310",
+    "k_full": "531420"
+  },
+  "v_by_k_short": "01324",
+  "v_by_k_full": "031425",
+  "evaluation": "Order by global TPC ID q. Require two agreeing adjacent SMs per q, compare (g,k) at each q with no alignment, and compare virtual ranks by (g,k) independently. A shared signature cannot distinguish the four models."
+}

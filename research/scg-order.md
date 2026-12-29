@@ -1,5 +1,7 @@
 # A four-label test for the order of TPCs across GPCs
 
+**Follow-up.** [A 33-TPC AD103 observation](ad103-order.md) matches the local AD102 software coordinates at 33 representative positions. The two 38-TPC profiles below still need matching observations.
+
 **The published SCG score puts every GA106 pair in the right GPC. Scanning by increasing local TPC ID still gets 9 of 14 pair positions wrong.** All three groups violate a necessary condition for that scan. Changing the PES assignments alone cannot fix it.
 
 Using a virtual index to break ties fits the six available tables, as do the two [earlier queue models](ga106-counterexample.md). We found a way to separate their predictions using just four group labels. The test needs a matching AD103 table, which we do not have. This is an offline comparison of numbering rules. It supplies no additional working SM or change in STATUS.

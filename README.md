@@ -8,6 +8,8 @@
 
 ## Can TPC masks predict the order of SM pairs?
 
+**[The 33 TPC representatives from an AD103 match our AD102 software coordinates](research/ad103-order.md).** A repeated first-SM table cannot verify odd SMs. In two separate AD102 comparisons, the models place a newly active bit at global TPC index 0 through 3, conditional on the ordering assumptions. The post-change order is still unmeasured.
+
 **[Four group labels could distinguish three ordering models on AD103](research/scg-order.md).** A replay of the published SCG score exposes a local numbering assumption that fails on every GA106 group. A variant using a virtual index fits the known pairs. The four-label test is a prediction, with no matching AD103 observation yet.
 
 **[A GA106 record with a missing middle bit breaks both predictions](research/ga106-counterexample.md).** The even-first rule missed 6 of 14 pairs, and the counts-only alternative missed 4. Two new descriptions using PES groups fit the observations, but both leave eight possible missing-bit triples on our AD102. The [4090 signatures](research/ga106-counterexample.md#a-prospective-test-on-ad102) show how another observation could distinguish them.

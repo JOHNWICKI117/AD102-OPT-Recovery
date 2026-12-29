@@ -1,5 +1,7 @@
 # Attribution and scope
 
+The [AD103 study](research/ad103-order.md) credits [carter-0's public research](https://github.com/carter-0/nvunlocker/blob/88d8c8f81332feb3db53f47f9a20c8fac0068509/research/notes/other-attempts.md#L17-L23). Its [distribution terms](https://github.com/carter-0/nvunlocker/blob/88d8c8f81332feb3db53f47f9a20c8fac0068509/README.md#L116) remain unspecified. We include our own numerical analysis and source references only. The linked files and their contents are outside the license of this repository.
+
 The [SCG comparison](research/scg-order.md) credits the Linux Nouveau and NVIDIA nvgpu contributors for the scoring methods and NVIDIA for its published virtual-ID examples. The Python implementation is an independent numerical model. No driver code, patent figures or new captures are included.
 
 Original code and documentation in this repository are available under the [GNU General Public License version 2 only](LICENSE). Copyright 2026 AD102-OPT-Recovery contributors. The warranty disclaimer in the license applies.
