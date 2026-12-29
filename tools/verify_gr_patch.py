@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT/'references/downloads/source-tree/tools/ssdiag/main.rs'
 PATCH = ROOT/'patches/ssdiag-gr-order.patch'
 SOURCE_HASH = '8efd7d03b09d67192c4ab3f969fd2ee76754da0680a6062acc124be643ce819c'
-PATCH_HASH = '0f15d818780a7dac29f92d847ef4c9f11c2a5182b0c06446a157256065c9720b'
+PATCH_HASH = 'ec2def272459cab82c3eebe03af7b81a7fa7e501bfec34cf6cdb31b8e6b3acf4'
 
 
 def read_fixed(path, pin):
@@ -43,12 +43,13 @@ def core(text):
 
 def test_code(patched):
     samples = json.loads((ROOT/'references/community/gr-order.json').read_bytes())
+    samples.extend(json.loads((ROOT/'references/community/gr-followup.json').read_bytes()))
     h = json.loads((ROOT/'experiments/gr-history.json').read_bytes())['snapshot']['gr']
     samples.append(dict(arch='AD102', boot0_hex='192000a1', gr_topo_hex=f"{h['gr_topo_word']:08x}",
                         status=h['status'], stat_gpc=h['stat_gpc'], units_words=h['units_words'],
                         reported_warnings=[]))
     cases = []
-    for sample in samples:
+    for index, sample in enumerate(samples):
         die = sample['arch']
         if die not in ('AD102','AD103','GA102'):
             raise ValueError('unexpected fixture')
@@ -61,7 +62,7 @@ def test_code(patched):
         want = [f'GR unit GPC{i} TPC_COUNT={a} != STATUS_OPT_TPC_GPC active={b}' for i, a, b in warnings]
         cases.append(f"""
 #[test]
-fn integrated_{die.lower()}() {{
+fn integrated_{die.lower()}_{index}() {{
     let status: &[u32] = &{status};
     let units: &[u32] = &{units};
     let mut words = std::collections::BTreeMap::<u32,u32>::new();

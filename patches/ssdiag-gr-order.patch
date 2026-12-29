@@ -1,32 +1,47 @@
 diff --git a/tools/ssdiag/main.rs b/tools/ssdiag/main.rs
 --- a/tools/ssdiag/main.rs
 +++ b/tools/ssdiag/main.rs
-@@ -9680,6 +9680,32 @@
+@@ -9680,6 +9680,47 @@
      )
  }
  
-+// Compare complete, all-active count vectors. Sorting copies preserves both
-+// reported orders and makes no inference about the physical GPC mapping.
++// Dense GR units vs STATUS in physical slot order. Drop only the zero
++// placeholders supplied for known disabled slots. Sorting copies leaves
++// the original labels and per-GPC comparisons intact.
 +fn topo_tpc_order_note(
 +    gr: &[Option<u32>],
 +    status: &[Option<u32>],
 +    gr_gpcs: Option<u32>,
 +    disabled_mask: Option<u32>,
 +) -> Option<&'static str> {
-+    if disabled_mask != Some(0)
++    let mask = disabled_mask?;
++    let slots = status.len();
++    if !(1..=32).contains(&slots)
++        || (slots < 32 && mask >> slots != 0)
++        || gr.len() != slots - mask.count_ones() as usize
 +        || gr_gpcs != Some(gr.len() as u32)
-+        || gr.len() != status.len()
-+        || gr == status
-+        || gr.iter().chain(status).any(|v| v.unwrap_or(0) == 0)
 +    {
 +        return None;
 +    }
-+    let mut a = gr.to_vec();
-+    let mut b = status.to_vec();
-+    a.sort_unstable();
-+    b.sort_unstable();
-+    (a == b).then_some(concat!(
-+        "GR unit and STATUS TPC counts differ by position and match after sorting. ",
++    let mut active = Vec::with_capacity(gr.len());
++    for (slot, &count) in status.iter().enumerate() {
++        let n = count?;
++        let disabled = mask & (1u32 << slot) != 0;
++        if disabled != (n == 0) {
++            return None;
++        }
++        if !disabled {
++            active.push(n);
++        }
++    }
++    let mut dense = gr.iter().copied().collect::<Option<Vec<_>>>()?;
++    if dense.contains(&0) || dense == active {
++        return None;
++    }
++    dense.sort_unstable();
++    active.sort_unstable();
++    (dense == active).then_some(concat!(
++        "GR unit and active STATUS TPC counts differ by position and match after sorting. ",
 +        "Physical GPC correspondence remains unresolved. Per-GPC warnings still apply."
 +    ))
 +}
@@ -34,7 +49,7 @@ diff --git a/tools/ssdiag/main.rs b/tools/ssdiag/main.rs
  fn analyze_topology(rd: &dyn Fn(u32) -> u32, boot0: u32, fam: &str) -> TopologyReport {
      let die_id = (boot0 >> 20) & 0xfff;
      let family = topology_family(boot0, fam);
-@@ -10142,6 +10168,17 @@
+@@ -10142,6 +10183,17 @@
                      .to_string(),
              );
          }
@@ -52,7 +67,7 @@ diff --git a/tools/ssdiag/main.rs b/tools/ssdiag/main.rs
          for u in &gr_units {
              if let (Some(gt), Some(Some(st))) =
                  (u.tpc_count, status_active_per_gpc.get(u.gpc))
-@@ -17071,6 +17108,57 @@
+@@ -17071,6 +17123,115 @@
  mod tests {
      use super::*;
  
@@ -69,6 +84,62 @@ diff --git a/tools/ssdiag/main.rs b/tools/ssdiag/main.rs
 +    }
 +
 +    #[test]
++    fn topo_tpc_order_ad102_disabled_slot() {
++        let gr = [5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6].map(Some);
++        for (disabled, first, second) in [(1, 4, 7), (10, 2, 9)] {
++            let mut status = [Some(6); 12];
++            status[disabled] = Some(0);
++            status[first] = Some(5);
++            status[second] = Some(5);
++            assert!(topo_tpc_order_note(&gr, &status, Some(11), Some(1 << disabled)).is_some());
++        }
++    }
++
++    #[test]
++    fn topo_tpc_order_preserves_order_across_multiple_holes() {
++        let status = [0, 6, 0, 5, 6, 0].map(Some);
++        let mask = Some(0b100101);
++        let same = [6, 5, 6].map(Some);
++        let permuted = [5, 6, 6].map(Some);
++        assert_eq!(topo_tpc_order_note(&same, &status, Some(3), mask), None);
++        assert!(topo_tpc_order_note(&permuted, &status, Some(3), mask).is_some());
++    }
++
++    #[test]
++    fn topo_tpc_order_rejects_incomplete_or_conflicting_slots() {
++        let gr = [5, 6].map(Some);
++        let status = [6, 0, 5].map(Some);
++        let mask = Some(2);
++        for (slot, value) in [(0, None), (1, None), (1, Some(6)), (2, Some(0))] {
++            let mut broken = status;
++            broken[slot] = value;
++            assert_eq!(topo_tpc_order_note(&gr, &broken, Some(2), mask), None);
++        }
++        for missing in [None, Some(0)] {
++            let broken = [missing, Some(6)];
++            assert_eq!(topo_tpc_order_note(&broken, &status, Some(2), mask), None);
++        }
++        assert_eq!(topo_tpc_order_note(&gr[..1], &status, Some(1), mask), None);
++        assert_eq!(topo_tpc_order_note(&gr, &status, Some(3), mask), None);
++        assert_eq!(topo_tpc_order_note(&gr, &status, Some(2), Some(1)), None);
++    }
++
++    #[test]
++    fn topo_tpc_order_checks_mask_width() {
++        let gr = [5, 6].map(Some);
++        let status = [6, 0, 5].map(Some);
++        assert_eq!(topo_tpc_order_note(&gr, &status, Some(2), Some(10)), None);
++        let mut gr = [Some(6); 31];
++        gr[0] = Some(5);
++        let mut status = [Some(6); 32];
++        status[1] = Some(5);
++        status[31] = Some(0);
++        assert!(topo_tpc_order_note(&gr, &status, Some(31), Some(1 << 31)).is_some());
++        let too_wide = [Some(6); 33];
++        assert_eq!(topo_tpc_order_note(&gr, &too_wide, Some(31), Some(3)), None);
++    }
++
++    #[test]
 +    fn topo_tpc_order_requires_a_nontrivial_permutation() {
 +        let gr = [4, 6, 6].map(Some);
 +        assert_eq!(topo_tpc_order_note(&gr, &gr, Some(3), Some(0)), None);
@@ -82,10 +153,12 @@ diff --git a/tools/ssdiag/main.rs b/tools/ssdiag/main.rs
 +        let gr = [4, 5, 5, 5, 6].map(Some);
 +        let status = [4, 4, 5, 6, 6].map(Some);
 +        assert_eq!(topo_tpc_order_note(&gr, &status, Some(5), Some(0)), None);
++        let with_hole = [4, 4, 0, 5, 6, 6].map(Some);
++        assert_eq!(topo_tpc_order_note(&gr, &with_hole, Some(5), Some(4)), None);
 +    }
 +
 +    #[test]
-+    fn topo_tpc_order_skips_partial_or_disabled_groups() {
++    fn topo_tpc_order_skips_partial_or_inconsistent_groups() {
 +        let gr = [Some(5), Some(6)];
 +        let status = [Some(6), Some(5)];
 +        for (count, mask) in [

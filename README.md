@@ -8,6 +8,8 @@
 
 ## Could 68 SMs identify a yellow OFF recovery?
 
+[Three AD102 field records rule out a shared fixed GR slot order](research/gr-followup.md). Slots 2 and 4 remain active in two reports, but the recorded counts force opposite orders. The expanded Rust test reproduces all 16 positional warnings across seven external records and a local control.
+
 **Counts alone leave six possible cases here.** Two independent public diagnostics on GA102 and AD103 produced five positional warnings even though the counts agree after sorting. We reproduced these warnings with the original Rust analysis function. For the two archived AD102 layouts, either OPT position and the RECONF position all predict the same counts under an increasing-count model. [Evidence and six simulations](research/gr-order.md) · [Candidate diagnostic patch and tests](patches/gr-order-draft.md)
 
 ## Direct affinity observations on one AD102

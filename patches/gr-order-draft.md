@@ -4,7 +4,7 @@
 
 On [AD103](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8163994795) and [GA102](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8168093897), totals agree and all in-range GPCs are enabled. There are three and two positional warnings respectively. Both sets of GR counts match the corresponding STATUS counts after sorting. The current positional warnings are valuable because the true assignment remains unresolved.
 
-[Proposed patch](ssdiag-gr-order.patch) against [3a2144d](https://github.com/physicsdolphin/nv-uefi-unlocker/tree/3a2144d24ebd7118f0087cd62a22d58d1f9511b3) adds a contextual note for this case. It retains the original order, labels and all warnings. It requires dense indexing, complete positive values, no disabled GPC in range and the observed GR group count matching both vectors. Equal totals alone are insufficient. No additional device access is introduced.
+[Proposed patch](ssdiag-gr-order.patch) against [3a2144d](https://github.com/physicsdolphin/nv-uefi-unlocker/tree/3a2144d24ebd7118f0087cd62a22d58d1f9511b3) adds a contextual note for this case. It retains the original order, labels and all warnings. It requires dense indexing and complete positive active counts. The analyzer already limits the mask to the die width. The helper removes zero placeholders only at confirmed disabled slots, checks the observed GR count and compares multiplicities. Equal totals alone are insufficient. No additional device access is introduced.
 
 ### Verification
 
@@ -15,4 +15,4 @@ python -B tools/gr_order.py --check
 python -B tools/verify_gr_patch.py
 ```
 
-Rust 1.98.1 ran three original and seven patched tests successfully. All five positional warnings survived and both reordered cases gained a note. The AD102 control emitted no new note. [Full analysis](../research/gr-order.md) includes the remaining ambiguity and a count-only negative control. No issue or pull request has been submitted.
+The updated run also includes [five additional reports](../references/community/gr-followup.json). Rust 1.98.1 ran eight original tests, eight patched integration tests and eight helper tests successfully. All 16 positional warnings survived. The five records with a permutation gained a note. The three controls emitted no new note. See [the initial analysis](../research/gr-order.md) and [the AD102 counterexample](../research/gr-followup.md). No issue or pull request has been submitted.

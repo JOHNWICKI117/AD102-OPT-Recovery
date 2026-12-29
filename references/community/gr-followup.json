@@ -1,0 +1,335 @@
+[
+  {
+    "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8156510705",
+    "attachment": "https://github.com/user-attachments/files/36936173/ssdiag_RTX_4090_PALIT_GAMEROCK_OC.txt",
+    "arch": "AD102",
+    "boot0_hex": "192000a1",
+    "gr_topo_hex": "0c06000b",
+    "widths": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "stat_gpc": 2,
+    "status": [
+      0,
+      63,
+      0,
+      0,
+      8,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units_words": [
+      4456453,
+      4456453,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454
+    ],
+    "printed_tpc_counts": [
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "reported_warnings": [
+      [
+        0,
+        5,
+        6
+      ],
+      [
+        2,
+        5,
+        6
+      ],
+      [
+        4,
+        6,
+        5
+      ],
+      [
+        7,
+        6,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/370#issuecomment-8174393917",
+    "arch": "AD102",
+    "boot0_hex": "192000a1",
+    "gr_topo_hex": "0c06000b",
+    "widths": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "stat_gpc": 1024,
+    "status": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      63,
+      0
+    ],
+    "units_words": [
+      4456453,
+      4456453,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454
+    ],
+    "printed_tpc_counts": [
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "reported_warnings": [
+      [
+        0,
+        5,
+        6
+      ],
+      [
+        1,
+        5,
+        6
+      ],
+      [
+        2,
+        6,
+        5
+      ],
+      [
+        9,
+        6,
+        5
+      ]
+    ]
+  },
+  {
+    "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8159115112",
+    "attachment": "https://github.com/user-attachments/files/36938794/ssdiag_4090_redacted.txt",
+    "arch": "AD102",
+    "boot0_hex": "192000a1",
+    "gr_topo_hex": "0c06000b",
+    "widths": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "stat_gpc": 64,
+    "status": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      63,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "units_words": [
+      4456453,
+      4456453,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454
+    ],
+    "printed_tpc_counts": [
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "reported_warnings": []
+  },
+  {
+    "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/368",
+    "arch": "GA102",
+    "boot0_hex": "b72000a1",
+    "gr_topo_hex": "0a050006",
+    "widths": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "stat_gpc": 16,
+    "status": [
+      1,
+      1,
+      0,
+      0,
+      63,
+      0,
+      0
+    ],
+    "units_words": [
+      4456453,
+      4456453,
+      4456454,
+      4456454,
+      4456454,
+      4456454
+    ],
+    "printed_tpc_counts": [
+      5,
+      5,
+      6,
+      6,
+      6,
+      6
+    ],
+    "reported_warnings": []
+  },
+  {
+    "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8160966353",
+    "attachment": "https://github.com/user-attachments/files/36940685/ssdiag_4080_dump.txt",
+    "arch": "AD103",
+    "boot0_hex": "193000a1",
+    "gr_topo_hex": "08040007",
+    "widths": [
+      6,
+      6,
+      6,
+      4,
+      6,
+      6,
+      6
+    ],
+    "stat_gpc": 3968,
+    "status": [
+      1,
+      4,
+      0,
+      48,
+      0,
+      0,
+      0
+    ],
+    "units_words": [
+      4456452,
+      4456453,
+      4456453,
+      4456454,
+      4456454,
+      4456454,
+      4456454
+    ],
+    "printed_tpc_counts": [
+      4,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6
+    ],
+    "reported_warnings": [
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        2,
+        5,
+        6
+      ],
+      [
+        3,
+        6,
+        4
+      ]
+    ]
+  }
+]

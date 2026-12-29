@@ -44,7 +44,9 @@ def analyze(sample):
     check(gr == sample['printed_tpc_counts'], 'printed counts disagree')
     comparison = reconcile(gr, active)
     if 'reported_warnings' in sample:
-        check(comparison['mismatch_rows'] == sample['reported_warnings'], 'reported warning differs')
+        # The warning prints the mapped STATUS slot, not the dense row index.
+        mapped = [[slots[i], a, b] for i, a, b in comparison['mismatch_rows']]
+        check(mapped == sample['reported_warnings'], 'reported warning differs')
     return dict(arch=sample['arch'], enabled_slots=slots, status_counts=active, gr_counts=gr,
                 **comparison)
 

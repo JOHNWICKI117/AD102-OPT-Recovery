@@ -30,7 +30,7 @@ Even a change confined to affinity label 2 would be ambiguous under this model. 
 
 ## Reproduce
 
-Run `python -B tools/gr_order.py --check` for the [six scenarios and comparison](../experiments/gr-order.json). The [candidate diagnostic patch](../patches/ssdiag-gr-order.patch) keeps all existing warnings. It adds a note when complete positive vectors on all-active dense groups have equal counts after sorting and different positional order. See the [draft and Rust replay](../patches/gr-order-draft.md).
+Run `python -B tools/gr_order.py --check` for the [six scenarios and comparison](../experiments/gr-order.json). The [candidate diagnostic patch](../patches/ssdiag-gr-order.patch) keeps all existing warnings. It adds a note when complete active vectors in dense mode have equal counts after sorting and different positional order. See the [draft and Rust replay](../patches/gr-order-draft.md) and [the follow-up across three AD102 layouts](gr-followup.md).
 
 ## 中文结论
 
