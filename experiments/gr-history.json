@@ -1,0 +1,122 @@
+{
+  "scope": "Historical evidence. Dense labels depend on the STATUS mask. No live register data.",
+  "snapshot": {
+    "gr": {
+      "stat_gpc": 543,
+      "status": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        1,
+        1,
+        1,
+        0,
+        63,
+        0,
+        0
+      ],
+      "labels_derived_from_mask": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "gr_topo_word": 134479878,
+      "printed_group_count": 6,
+      "units_words": [
+        4456453,
+        4456453,
+        4456453,
+        4456454,
+        4456454,
+        4456454
+      ],
+      "printed_tpc_counts": [
+        5,
+        5,
+        5,
+        6,
+        6,
+        6
+      ],
+      "printed_gr_sum": 33,
+      "readable": 6,
+      "reported_groups": 6,
+      "printed_status_sum": 33
+    },
+    "device": {
+      "pci": "10de:2689",
+      "subsys": "41621458",
+      "vbios": "95.02.6c.00.32",
+      "driver": "621.24",
+      "die": "AD102",
+      "revision": "A1"
+    },
+    "boot_clock_matches_to_second": true,
+    "metadata_and_counts_consistent": true,
+    "same_boot_proven_by_gr_log": false,
+    "historical_cuda_sm": 66,
+    "historical_nvapi_nvml_cores": 8448
+  },
+  "decoded_tpc": [
+    5,
+    5,
+    5,
+    6,
+    6,
+    6
+  ],
+  "total_tpc": 33,
+  "expected_sm": 66,
+  "comparisons": {
+    "local-history": {
+      "sha256": "6058d2ed5965b0abca3ed483e12bf970ab6b53b13d8221b13fbaa1796298828c",
+      "stat_gpc": "0x21f",
+      "active_gpc": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "dense_tpc": [
+        5,
+        5,
+        5,
+        6,
+        6,
+        6
+      ],
+      "same_dense_counts": true,
+      "same_mask_and_status": true
+    },
+    "screenshot": {
+      "sha256": "5094b615942d49b14b69c237f967c84cd9ce0f505efee4e421a0a39e6e297068",
+      "stat_gpc": "0x3f",
+      "active_gpc": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "dense_tpc": [
+        5,
+        5,
+        5,
+        6,
+        6,
+        6
+      ],
+      "same_dense_counts": true,
+      "same_mask_and_status": false
+    }
+  },
+  "layouts_matching_dense_counts": 2
+}

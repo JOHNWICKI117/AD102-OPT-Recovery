@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "driver": "621.24",
+    "tiles": 40960,
+    "checked": 5242880,
+    "mismatches": 0,
+    "index_errors": 0,
+    "sampled_sm_each": 66,
+    "peak_sample_C": 47,
+    "live_registers": null,
+    "verdict": "baseline only",
+    "hashes": [
+      "6d2bd266916bb27190039529633b2c5f4d894b35fbc2597dfc509fbcd77ff3e5",
+      "08135ca0f0ea444f13ef3b8b363d7b012e412e0f587cce149c2dd048ab02b8a7",
+      "93a237ea584a572c412e8427465a854af9ed5754d84d8ebb086e299124c5d591",
+      "aed0e33e2dc683413b6462142e5fa90d3f489f9798210a052f7ae48c920f2720",
+      "9021a5f5e4dd98f7e6c0c7387d3cf86f62bb54ac84bd9a9c0f5cf6ea0cbdc184"
+    ]
+  }
+}

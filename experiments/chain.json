@@ -1,0 +1,437 @@
+{
+  "scope": "Public decoded fields vs reported live fields on the same samples. Shared mappings and copies provide no independent hardware trials or proof of physical fuses.",
+  "method": "Primary pairs use chain_field_by_gpc and reported_live_by_gpc. Group membership follows provenance. Layout positions cover common active groups only. Cross-checks do not contribute to totals. Coordinates are physical [GPC,TPC].",
+  "inputs_sha256": {
+    "references/provenance-review.json": "3cf08cc51a32cc4916200f2f7c97f5d46a78ac80f54a350b01aa4ac7659d7323",
+    "experiments/layouts.json": "15164d91edf82cb5bad77c7a9d0d2e1755d7f3e3772ab02f40dd961569406d9a"
+  },
+  "upstream": {
+    "repo": "binulahi/ad102-fuse-map",
+    "commit": "e9ba354b4056525ecb3665e7beada29d8d8b7cc1",
+    "commit_utc": "2026-12-13T12:40:31Z"
+  },
+  "fields": {
+    "DISABLE": {
+      "active": {
+        "bits": 144,
+        "chain_ones": 8,
+        "live_ones": 8,
+        "both_one": 8,
+        "both_zero": 136,
+        "chain_only": 0,
+        "live_only": 0,
+        "xor_bits": 0,
+        "matches": 144
+      },
+      "disabled": {
+        "bits": 144,
+        "chain_ones": 144,
+        "live_ones": 144,
+        "both_one": 144,
+        "both_zero": 0,
+        "chain_only": 0,
+        "live_only": 0,
+        "xor_bits": 0,
+        "matches": 144
+      },
+      "all": {
+        "bits": 288,
+        "chain_ones": 152,
+        "live_ones": 152,
+        "both_one": 152,
+        "both_zero": 136,
+        "chain_only": 0,
+        "live_only": 0,
+        "xor_bits": 0,
+        "matches": 288
+      }
+    },
+    "RECONFIG": {
+      "active": {
+        "bits": 144,
+        "chain_ones": 4,
+        "live_ones": 4,
+        "both_one": 4,
+        "both_zero": 140,
+        "chain_only": 0,
+        "live_only": 0,
+        "xor_bits": 0,
+        "matches": 144
+      },
+      "disabled": {
+        "bits": 144,
+        "chain_ones": 0,
+        "live_ones": 0,
+        "both_one": 0,
+        "both_zero": 144,
+        "chain_only": 0,
+        "live_only": 0,
+        "xor_bits": 0,
+        "matches": 144
+      },
+      "all": {
+        "bits": 288,
+        "chain_ones": 4,
+        "live_ones": 4,
+        "both_one": 4,
+        "both_zero": 284,
+        "chain_only": 0,
+        "live_only": 0,
+        "xor_bits": 0,
+        "matches": 288
+      }
+    }
+  },
+  "totals": {
+    "active": {
+      "bits": 288,
+      "chain_ones": 12,
+      "live_ones": 12,
+      "both_one": 12,
+      "both_zero": 276,
+      "chain_only": 0,
+      "live_only": 0,
+      "xor_bits": 0,
+      "matches": 288
+    },
+    "disabled": {
+      "bits": 288,
+      "chain_ones": 144,
+      "live_ones": 144,
+      "both_one": 144,
+      "both_zero": 144,
+      "chain_only": 0,
+      "live_only": 0,
+      "xor_bits": 0,
+      "matches": 288
+    },
+    "all": {
+      "bits": 576,
+      "chain_ones": 156,
+      "live_ones": 156,
+      "both_one": 156,
+      "both_zero": 420,
+      "chain_only": 0,
+      "live_only": 0,
+      "xor_bits": 0,
+      "matches": 576
+    }
+  },
+  "differences": [],
+  "cross_checks": {
+    "chain_field_vs_bit_export": {
+      "bits": 576,
+      "xor_bits": 0,
+      "differences": []
+    },
+    "reported_live_vs_gpc_csv": {
+      "bits": 576,
+      "xor_bits": 0,
+      "differences": []
+    },
+    "gpc_csv_vs_layout": {
+      "bits": 288,
+      "xor_bits": 0,
+      "differences": []
+    }
+  },
+  "layout_group_differences": [],
+  "samples": {
+    "M1": {
+      "active_gpcs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "DISABLE": {
+        "chain_active_ones": [
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "live_active_ones": [
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "xor_by_gpc": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "RECONFIG": {
+        "chain_active_ones": [
+          [
+            8,
+            0
+          ]
+        ],
+        "live_active_ones": [
+          [
+            8,
+            0
+          ]
+        ],
+        "xor_by_gpc": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "M2": {
+      "active_gpcs": [
+        1,
+        2,
+        4,
+        5,
+        10,
+        11
+      ],
+      "DISABLE": {
+        "chain_active_ones": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "live_active_ones": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "xor_by_gpc": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "RECONFIG": {
+        "chain_active_ones": [
+          [
+            4,
+            0
+          ]
+        ],
+        "live_active_ones": [
+          [
+            4,
+            0
+          ]
+        ],
+        "xor_by_gpc": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "M3": {
+      "active_gpcs": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "DISABLE": {
+        "chain_active_ones": [
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "live_active_ones": [
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "xor_by_gpc": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "RECONFIG": {
+        "chain_active_ones": [
+          [
+            8,
+            0
+          ]
+        ],
+        "live_active_ones": [
+          [
+            8,
+            0
+          ]
+        ],
+        "xor_by_gpc": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "M4": {
+      "active_gpcs": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "DISABLE": {
+        "chain_active_ones": [
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "live_active_ones": [
+          [
+            5,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "xor_by_gpc": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "RECONFIG": {
+        "chain_active_ones": [
+          [
+            8,
+            0
+          ]
+        ],
+        "live_active_ones": [
+          [
+            8,
+            0
+          ]
+        ],
+        "xor_by_gpc": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

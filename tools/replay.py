@@ -1,0 +1,28 @@
+"""Offline public evidence replay. Standard library, no hardware access."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+from topology import analyze
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    for path, label in (("dumps/history/local-tpc.txt", "local-history"),
+                        ("experiments/screenshot.txt", "screenshot")):
+        observed = analyze((ROOT / path).read_bytes())
+        saved = json.loads((ROOT / f"experiments/{label}.json").read_bytes())
+        if observed != saved or not observed["consistent"]:
+            raise ValueError("evidence mismatch in " + label)
+        print(label, observed["blocks"][0]["active_tpc"], "active TPCs", flush=True)
+    for name in ("validate_gr", "check_community", "check_sample_c", "compare_layouts", "paired_status",
+                 "check_chain", "summarize_repeats", "render_evidence"):
+        flags = [] if name in {"check_sample_c","validate_gr"} else ["--check"]
+        subprocess.run([sys.executable, "-B", "-X", "utf8", f"tools/{name}.py", *flags],
+                       check=True, cwd=ROOT)
+    print("PASS  Published numerical evidence reproduced offline")
+
+
+if __name__ == "__main__":
+    main()

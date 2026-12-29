@@ -1,0 +1,353 @@
+{
+  "question": "At each previously STATUS-off position, what did STATUS report later?",
+  "limits": "Positions are not independent trials. No claim of functioning hardware. Missing planes are null.",
+  "sources": {
+    "A": "experiments/community-a.json",
+    "C": "references/community/c-paired.json",
+    "T": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/tu106-1f11-windows-tpc-1225/README.md#L22-L36",
+    "T_readme_git_blob": "01158337e9f17d6bbe235d31ea8c6d10fa1897a7"
+  },
+  "results": {
+    "T": {
+      "cells": [
+        {
+          "slot": "GPC0.TPC0",
+          "before_class": "OPT",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 1,
+            "OVR": null,
+            "RECONF": null,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 0,
+            "OVR": null,
+            "RECONF": null,
+            "STATUS": 0
+          },
+          "status_became_active": true,
+          "opt_changed": true,
+          "protection_known": false,
+          "reconf_known": false
+        },
+        {
+          "slot": "GPC1.TPC0",
+          "before_class": "OPT",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 1,
+            "OVR": null,
+            "RECONF": null,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 0,
+            "OVR": null,
+            "RECONF": null,
+            "STATUS": 0
+          },
+          "status_became_active": true,
+          "opt_changed": true,
+          "protection_known": false,
+          "reconf_known": false
+        },
+        {
+          "slot": "GPC2.TPC0",
+          "before_class": "OPT",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 1,
+            "OVR": null,
+            "RECONF": null,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 0,
+            "OVR": null,
+            "RECONF": null,
+            "STATUS": 0
+          },
+          "status_became_active": true,
+          "opt_changed": true,
+          "protection_known": false,
+          "reconf_known": false
+        }
+      ],
+      "status_changes": [
+        {
+          "slot": "GPC0.TPC0",
+          "was_off": 1,
+          "now_off": 0
+        },
+        {
+          "slot": "GPC1.TPC0",
+          "was_off": 1,
+          "now_off": 0
+        },
+        {
+          "slot": "GPC2.TPC0",
+          "was_off": 1,
+          "now_off": 0
+        }
+      ],
+      "model_exceptions": [],
+      "excluded_or_changed_whole_groups": [],
+      "group_mask_supplied": false,
+      "counts": {
+        "OPT": {
+          "observed": 3,
+          "status_became_active": 3,
+          "opt_changed": 3
+        },
+        "RECONF": {
+          "observed": 0,
+          "status_became_active": 0,
+          "opt_changed": 0
+        }
+      },
+      "active_by_status": [
+        15,
+        18
+      ]
+    },
+    "A": {
+      "cells": [
+        {
+          "slot": "GPC6.TPC0",
+          "before_class": "OPT",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 1,
+            "OVR": 0,
+            "RECONF": 0,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 1,
+            "OVR": 0,
+            "RECONF": 0,
+            "STATUS": 1
+          },
+          "status_became_active": false,
+          "opt_changed": false,
+          "protection_known": false,
+          "reconf_known": true
+        },
+        {
+          "slot": "GPC7.TPC0",
+          "before_class": "OPT",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 1,
+            "OVR": 0,
+            "RECONF": 0,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 1,
+            "OVR": 0,
+            "RECONF": 0,
+            "STATUS": 1
+          },
+          "status_became_active": false,
+          "opt_changed": false,
+          "protection_known": false,
+          "reconf_known": true
+        },
+        {
+          "slot": "GPC8.TPC0",
+          "before_class": "RECONF",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 0,
+            "OVR": 0,
+            "RECONF": 1,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": null,
+            "DISABLE_CP": null,
+            "OPT": 0,
+            "OVR": 1,
+            "RECONF": 1,
+            "STATUS": 0
+          },
+          "status_became_active": true,
+          "opt_changed": false,
+          "protection_known": false,
+          "reconf_known": true
+        }
+      ],
+      "status_changes": [
+        {
+          "slot": "GPC8.TPC0",
+          "was_off": 1,
+          "now_off": 0
+        }
+      ],
+      "model_exceptions": [],
+      "excluded_or_changed_whole_groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "group_mask_supplied": false,
+      "counts": {
+        "OPT": {
+          "observed": 2,
+          "status_became_active": 0,
+          "opt_changed": 0
+        },
+        "RECONF": {
+          "observed": 1,
+          "status_became_active": 1,
+          "opt_changed": 0
+        }
+      },
+      "active_by_status": [
+        33,
+        34
+      ]
+    },
+    "C": {
+      "cells": [
+        {
+          "slot": "GPC4.TPC0",
+          "before_class": "OPT",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": 0,
+            "DISABLE_CP": 0,
+            "OPT": 1,
+            "OVR": 0,
+            "RECONF": 0,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": 0,
+            "DISABLE_CP": 0,
+            "OPT": 1,
+            "OVR": 0,
+            "RECONF": 0,
+            "STATUS": 1
+          },
+          "status_became_active": false,
+          "opt_changed": false,
+          "protection_known": true,
+          "reconf_known": true
+        },
+        {
+          "slot": "GPC5.TPC0",
+          "before_class": "OPT",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": 0,
+            "DISABLE_CP": 0,
+            "OPT": 1,
+            "OVR": 0,
+            "RECONF": 0,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": 0,
+            "DISABLE_CP": 0,
+            "OPT": 1,
+            "OVR": 0,
+            "RECONF": 0,
+            "STATUS": 1
+          },
+          "status_became_active": false,
+          "opt_changed": false,
+          "protection_known": true,
+          "reconf_known": true
+        },
+        {
+          "slot": "GPC6.TPC0",
+          "before_class": "RECONF",
+          "before": {
+            "CTRL": 0,
+            "DEFECTIVE": 0,
+            "DISABLE_CP": 0,
+            "OPT": 0,
+            "OVR": 0,
+            "RECONF": 1,
+            "STATUS": 1
+          },
+          "after": {
+            "CTRL": 0,
+            "DEFECTIVE": 0,
+            "DISABLE_CP": 0,
+            "OPT": 0,
+            "OVR": 1,
+            "RECONF": 1,
+            "STATUS": 0
+          },
+          "status_became_active": true,
+          "opt_changed": false,
+          "protection_known": true,
+          "reconf_known": true
+        }
+      ],
+      "status_changes": [
+        {
+          "slot": "GPC6.TPC0",
+          "was_off": 1,
+          "now_off": 0
+        }
+      ],
+      "model_exceptions": [],
+      "excluded_or_changed_whole_groups": [],
+      "group_mask_supplied": true,
+      "counts": {
+        "OPT": {
+          "observed": 2,
+          "status_became_active": 0,
+          "opt_changed": 0
+        },
+        "RECONF": {
+          "observed": 1,
+          "status_became_active": 1,
+          "opt_changed": 0
+        }
+      },
+      "active_by_status": [
+        33,
+        34
+      ]
+    }
+  }
+}

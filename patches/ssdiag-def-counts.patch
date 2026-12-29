@@ -1,0 +1,48 @@
+diff --git a/tools/diag-unlock.py b/tools/diag-unlock.py
+--- a/tools/diag-unlock.py
++++ b/tools/diag-unlock.py
+@@ -2490,5 +2490,5 @@
+             f"{defect_tpcs} protected defect DEF")
+     if gpc_disabled_tpcs > 0:
+-        cuts += f", {gpc_disabled_tpcs} TPC in GPC-disabled rows"
++        cuts += f", {gpc_disabled_tpcs} TPC in GPC-disabled rows (DEF counted separately)"
+     if unknown_prot_tpcs > 0:
+         cuts += f", {unknown_prot_tpcs} OFF in DEF/CP-unmapped GPCs"
+@@ -2729,5 +2729,5 @@
+         extra = ""
+         if matrix["gpc_disabled_tpcs"] > 0:
+-            extra += f", {matrix['gpc_disabled_tpcs']} in GPC-disabled rows"
++            extra += f", {matrix['gpc_disabled_tpcs']} in GPC-disabled rows (DEF counted separately)"
+         if matrix["unknown_prot_tpcs"] > 0:
+             extra += f", {matrix['unknown_prot_tpcs']} OFF with DEF/CP map n/a"
+@@ -4517,5 +4517,5 @@
+           f"[{matrix['fuse_off_tpcs']} fuse/OFF yellow, {matrix['reconf_off_tpcs']} RECONF orange], "
+           f"{matrix['defect_tpcs']} DEF protected, {matrix['gpc_disabled_tpcs']} TPC "
+-          f"in GPC-disabled rows, {matrix['unknown_prot_tpcs']} DEF/CP-unmapped")
++          f"in GPC-disabled rows (DEF counted separately), {matrix['unknown_prot_tpcs']} DEF/CP-unmapped")
+     if matrix["disable_off_tpcs"] > 0:
+         print("      OFF = STATUS-off TPC with no DEF/CP marker -> candidate surface; "
+diff --git a/tools/ssdiag/main.rs b/tools/ssdiag/main.rs
+--- a/tools/ssdiag/main.rs
++++ b/tools/ssdiag/main.rs
+@@ -7843,5 +7843,5 @@
+         if scan.matrix.gpc_disabled_tpcs > 0 {
+             extra.push_str(&format!(
+-                ", {} in GPC-disabled rows",
++                ", {} in GPC-disabled rows (DEF counted separately)",
+                 scan.matrix.gpc_disabled_tpcs
+             ));
+@@ -8387,5 +8387,5 @@
+     }
+     println!(
+-        "  experimentability: {} OFF candidate(s) [{} fuse/OFF yellow, {} RECONF orange], {} DEF protected, {} TPC in GPC-disabled rows, {} DEF/CP-unmapped",
++        "  experimentability: {} OFF candidate(s) [{} fuse/OFF yellow, {} RECONF orange], {} DEF protected, {} TPC in GPC-disabled rows (DEF counted separately), {} DEF/CP-unmapped",
+         scan.matrix.disable_off_tpcs,
+         scan.matrix.fuse_off_tpcs,
+@@ -8962,5 +8962,5 @@
+     );
+     if gpc_disabled_tpcs > 0 {
+-        cuts.push_str(&format!(", {gpc_disabled_tpcs} TPC in GPC-disabled rows"));
++        cuts.push_str(&format!(", {gpc_disabled_tpcs} TPC in GPC-disabled rows (DEF counted separately)"));
+     }
+     if unknown_prot_tpcs > 0 {

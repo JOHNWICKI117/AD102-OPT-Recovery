@@ -1,0 +1,78 @@
+{
+  "package": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.614.1/microsoft.direct3d.d3d12.1.614.1.nupkg",
+  "sha256": "9880aa91602dd51dd6cf7911a2bca7a2323513b15338573cde014b3356eeaff2",
+  "signatures": [
+    {
+      "file": "nvapi64.dll",
+      "scope": "system",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher",
+      "status": "Valid",
+      "version": "32.0.16.2124",
+      "sha256": "DC81BE6EC6A3BA82438AC392462C747A538A14E59AE379B57F5DF12E30CF3F0F"
+    },
+    {
+      "file": "nvml.dll",
+      "scope": "system",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher",
+      "status": "Valid",
+      "version": "8.17.16.2124",
+      "sha256": "FBD1D3AE6DEE92A859E3A8EA87EC221974C269D4F789FC717A90BB3D9A798C88"
+    },
+    {
+      "file": "nvcuda.dll",
+      "scope": "system",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher",
+      "status": "Valid",
+      "version": "32.0.16.2124",
+      "sha256": "54BB799FE1530514B4DC7A79051229139BE25CCB03B8578CB885730B313F5895"
+    },
+    {
+      "file": "vulkan-1.dll",
+      "scope": "system",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher",
+      "status": "Valid",
+      "version": "1.4.357.0",
+      "sha256": "8F46ECAAE97BA00B2A42A5D8371A4FFCCA3CBB0DC9795A6880A21F942EE59E1A"
+    },
+    {
+      "file": "d3d12.dll",
+      "scope": "system",
+      "signer": "Microsoft Windows",
+      "status": "Valid",
+      "version": "10.0.22621.3672 (WinBuild.160101.0800)",
+      "sha256": "77B7073C9E459CDC9B42B10B7671B48B7BD53E66417A5AE51A8E174178716E32"
+    },
+    {
+      "file": "D3D12Core.dll",
+      "scope": "system",
+      "signer": "Microsoft Windows",
+      "status": "Valid",
+      "version": "10.0.22621.3672 (WinBuild.160101.0800)",
+      "sha256": "949B4BB1E6FCBE67B5C758C63C3BD2EC640443632DD8272EA80E9CAAE8C5FFF5"
+    },
+    {
+      "file": "dxgi.dll",
+      "scope": "system",
+      "signer": "Microsoft Windows",
+      "status": "Valid",
+      "version": "10.0.22621.4036 (WinBuild.160101.0800)",
+      "sha256": "10DD8A8CC7CD802CB6FABD4198167420C9A1B2E9A5B7B45EEF35B34ABB55402C"
+    },
+    {
+      "file": "nvidia-smi.exe",
+      "scope": "system",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher",
+      "status": "Valid",
+      "version": "8.17.16.2124",
+      "sha256": "F3725F7E5BC234D9C6BAA0E5F845040004FFDAF9E6C8FF28F338056E7554005F"
+    },
+    {
+      "file": "D3D12Core.dll",
+      "scope": "app",
+      "signer": "Microsoft Corporation",
+      "status": "Valid",
+      "version": "1.614.1.0.20240716.3",
+      "sha256": "8A23D826B25B4329522FF451CB52B7F2B34D7F2913CFEB878371CE8BD765FE2D"
+    }
+  ]
+}

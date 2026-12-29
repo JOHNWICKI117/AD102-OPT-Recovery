@@ -1,0 +1,911 @@
+{
+  "meaning": "Zero-based rank among enabled physical GPCs in ascending order. Not a hardware ID.",
+  "scope": "H/S/C pre-state plus four partial public CSV comparisons and five decode excerpts. No independence claim.",
+  "inputs_sha256": {
+    "experiments/local-history.json": "6058d2ed5965b0abca3ed483e12bf970ab6b53b13d8221b13fbaa1796298828c",
+    "experiments/screenshot.json": "5094b615942d49b14b69c237f967c84cd9ce0f505efee4e421a0a39e6e297068",
+    "references/community/c-paired.json": "3ccdbb7b1a30be2dc57eee172ef4bdfa8a339bf8b91660399dbe9530ee8a7a07"
+  },
+  "public_csv": {
+    "per_gpc": {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_gpc.csv",
+      "git_blob_sha1": "f0fe71af0aeb6a1cf6ec692bc6fbee9163b4658e"
+    },
+    "per_die": {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_die.csv",
+      "git_blob_sha1": "cad121dfda64e731afdae662904b6e97b4cfd25c"
+    },
+    "fields": "tpc_disable and tpc_reconfig treated as position proxies, not full planes"
+  },
+  "public_decode": {
+    "summary": {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/summary.md",
+      "git_blob_sha1": "7dd75c901f4f61c2fcdb82142ec5c778c17a5b79"
+    },
+    "text": {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/decode.txt",
+      "git_blob_sha1": "a24bbed094629d37cf31618bb62ba7287065c6ab"
+    }
+  },
+  "records": {
+    "H": {
+      "group_disable": "0x21f",
+      "active_gpcs": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          7,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "control_rank_tpc": [],
+      "override_rank_tpc": [],
+      "effective_off_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "active_tpc": 33,
+      "source": "historical text"
+    },
+    "S": {
+      "group_disable": "0x03f",
+      "active_gpcs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          8,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "control_rank_tpc": [],
+      "override_rank_tpc": [],
+      "effective_off_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "active_tpc": 33,
+      "source": "manual transcription"
+    },
+    "C": {
+      "group_disable": "0x90f",
+      "active_gpcs": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          6,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "control_rank_tpc": [],
+      "override_rank_tpc": [],
+      "effective_off_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "active_tpc": 33,
+      "source": "pre_ssdiag_0.9.12-ad102.1",
+      "cuda_attribute_16": 66
+    },
+    "M1": {
+      "group_disable": "0x03f",
+      "active_gpcs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          8,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "source": "per_gpc.csv and per_die.csv only",
+      "card": "MSI AD102 RTX 4070 Ti SUPER",
+      "vbios": "95.02.6C.00.3E",
+      "per_die_line": 2,
+      "per_gpc_lines": [
+        2,
+        13
+      ],
+      "stated_active_tpc": 33
+    },
+    "M2": {
+      "group_disable": "0x3c9",
+      "active_gpcs": [
+        1,
+        2,
+        4,
+        5,
+        10,
+        11
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          4,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "source": "per_gpc.csv and per_die.csv only",
+      "card": "ASUS PRIME-RTX4070TIS",
+      "vbios": "95.02.6C.00.94",
+      "per_die_line": 3,
+      "per_gpc_lines": [
+        14,
+        25
+      ],
+      "stated_active_tpc": 33
+    },
+    "M3": {
+      "group_disable": "0x05f",
+      "active_gpcs": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          5,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          8,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "source": "per_gpc.csv and per_die.csv only",
+      "card": "GALAX AD102 RTX 4070 Ti SUPER",
+      "vbios": "95.02.6C.00.A5",
+      "per_die_line": 4,
+      "per_gpc_lines": [
+        26,
+        37
+      ],
+      "stated_active_tpc": 33
+    },
+    "M4": {
+      "group_disable": "0x05f",
+      "active_gpcs": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          5,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          8,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "source": "per_gpc.csv and per_die.csv only",
+      "card": "GALAX AD102 RTX 4070 Ti SUPER",
+      "vbios": "95.02.6C.00.82",
+      "per_die_line": 5,
+      "per_gpc_lines": [
+        38,
+        49
+      ],
+      "stated_active_tpc": 33
+    },
+    "N3": {
+      "source": "summary.md and decode.txt excerpts",
+      "summary_line": 9,
+      "decode_lines": [
+        241,
+        249
+      ],
+      "group_disable": "0x03f",
+      "cut_lines": {
+        "DISABLE": [
+          247,
+          248
+        ],
+        "RECONFIG": 249
+      },
+      "active_gpcs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          8,
+          0
+        ]
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "stated_sm": 66,
+      "matches_rank_pattern": true
+    },
+    "N4": {
+      "source": "summary.md and decode.txt excerpts",
+      "summary_line": 10,
+      "decode_lines": [
+        126,
+        134
+      ],
+      "group_disable": "0x03f",
+      "cut_lines": {
+        "DISABLE": [
+          132,
+          133
+        ],
+        "RECONFIG": 134
+      },
+      "active_gpcs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          8,
+          0
+        ]
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "stated_sm": 66,
+      "matches_rank_pattern": true
+    },
+    "N5": {
+      "source": "summary.md and decode.txt excerpts",
+      "summary_line": 11,
+      "decode_lines": [
+        206,
+        214
+      ],
+      "group_disable": "0x81f",
+      "cut_lines": {
+        "DISABLE": [
+          212,
+          213
+        ],
+        "RECONFIG": 214
+      },
+      "active_gpcs": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          7,
+          0
+        ]
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "stated_sm": 66,
+      "matches_rank_pattern": true
+    },
+    "N6": {
+      "source": "summary.md and decode.txt excerpts",
+      "summary_line": 12,
+      "decode_lines": [
+        90,
+        98
+      ],
+      "group_disable": "0x03f",
+      "cut_lines": {
+        "DISABLE": [
+          96,
+          97
+        ],
+        "RECONFIG": 98
+      },
+      "active_gpcs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          8,
+          0
+        ]
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "stated_sm": 66,
+      "matches_rank_pattern": true
+    },
+    "N7": {
+      "source": "summary.md and decode.txt excerpts",
+      "summary_line": 13,
+      "decode_lines": [
+        159,
+        167
+      ],
+      "group_disable": "0x837",
+      "cut_lines": {
+        "DISABLE": [
+          165,
+          166
+        ],
+        "RECONFIG": 167
+      },
+      "active_gpcs": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          7,
+          0
+        ]
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "stated_sm": 66,
+      "matches_rank_pattern": true
+    }
+  },
+  "C_post_repeats_excluded_from_counts": [
+    {
+      "group_disable": "0x90f",
+      "active_gpcs": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          6,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "control_rank_tpc": [],
+      "override_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "effective_off_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "active_tpc": 34,
+      "source": "post_ssdiag_0.9.12-ad102.1",
+      "cuda_attribute_16": 68
+    },
+    {
+      "group_disable": "0x90f",
+      "active_gpcs": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "opt_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "reconf_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "opt_physical_gpc_tpc": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "reconf_physical_gpc_tpc": [
+        [
+          6,
+          0
+        ]
+      ],
+      "active_protection_rank_tpc": [],
+      "matches_rank_pattern": true,
+      "control_rank_tpc": [],
+      "override_rank_tpc": [
+        [
+          2,
+          0
+        ]
+      ],
+      "effective_off_rank_tpc": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "active_tpc": 34,
+      "source": "post_ssdiag_0.9.13",
+      "cuda_attribute_16": 68
+    }
+  ],
+  "mask_groups": {
+    "0x21f": [
+      "H"
+    ],
+    "0x03f": [
+      "S",
+      "M1",
+      "N3",
+      "N4",
+      "N6"
+    ],
+    "0x90f": [
+      "C"
+    ],
+    "0x3c9": [
+      "M2"
+    ],
+    "0x05f": [
+      "M3",
+      "M4"
+    ],
+    "0x81f": [
+      "N5"
+    ],
+    "0x837": [
+      "N7"
+    ]
+  },
+  "distinct_masks": 7,
+  "distinct_physical_cut_layouts": 6,
+  "counterexamples": [],
+  "excluded": [
+    "A overlaps S layout",
+    "B overlaps H layout",
+    "Reddit ES narrative only"
+  ],
+  "conditional_counts": {
+    "group_masks": 924,
+    "distinct_physical_triples": 84,
+    "masks_per_triple_by_third_gpc": {
+      "2": 84,
+      "3": 56,
+      "4": 35,
+      "5": 20,
+      "6": 10,
+      "7": 4,
+      "8": 1
+    },
+    "fixed_mask_two_opt_one_rec_distinct_gpcs_tpc0": 60,
+    "fixed_mask_if_tpc_index_free": 12960
+  }
+}

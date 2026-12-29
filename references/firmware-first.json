@@ -1,0 +1,204 @@
+{
+  "nvidia_smi": {
+    "driver_version": "621.24",
+    "gpus": [
+      {
+        "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+        "gsp_firmware_version": "N/A"
+      }
+    ],
+    "mode": [
+      {
+        "current": "[N/A]",
+        "default": "[N/A]"
+      }
+    ]
+  },
+  "files": [
+    {
+      "filename": "gsp_ga10x.bin",
+      "bytes": 18282648,
+      "sha256": "51986d61f02528aae859857228eb9014476805b61b1ebec401c8b12818a50f26",
+      "format": "ELF64",
+      "endianness": "little",
+      "e_machine": 243,
+      "e_type": 1,
+      "section_count": 19,
+      "sections": [
+        {
+          "name": "",
+          "size_bytes": 0
+        },
+        {
+          "name": ".fwimage",
+          "size_bytes": 18231296
+        },
+        {
+          "name": ".note.gnu.build-id",
+          "size_bytes": 36
+        },
+        {
+          "name": ".fwversion",
+          "size_bytes": 10
+        },
+        {
+          "name": ".fwsignature_cc_gr10x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_gr10x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_gb20y",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_cc_gb20x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_gb20x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_cc_gb10x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_gb10y",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_gb10x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_cc_gh100",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_gh100",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_ad10x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_ga10x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".symtab",
+          "size_bytes": 96
+        },
+        {
+          "name": ".strtab",
+          "size_bytes": 466
+        },
+        {
+          "name": ".shstrtab",
+          "size_bytes": 306
+        }
+      ],
+      "ascii_case_insensitive_counts": {
+        "floorsweep": 0,
+        "tpcMask": 0,
+        "gpcMask": 0,
+        "globalSmOrder": 0,
+        "OPT_TPC": 0,
+        "OPT_GPC": 0,
+        "resense": 0,
+        "fuse_shadow": 0
+      }
+    },
+    {
+      "filename": "gsp_tu10x.bin",
+      "bytes": 16696208,
+      "sha256": "0a74aa0ee5a83761c9ca3f5af1b15d439cac90145d774a23c4bfba237186c839",
+      "format": "ELF64",
+      "endianness": "little",
+      "e_machine": 243,
+      "e_type": 1,
+      "section_count": 10,
+      "sections": [
+        {
+          "name": "",
+          "size_bytes": 0
+        },
+        {
+          "name": ".fwimage",
+          "size_bytes": 16682456
+        },
+        {
+          "name": ".note.gnu.build-id",
+          "size_bytes": 36
+        },
+        {
+          "name": ".fwversion",
+          "size_bytes": 10
+        },
+        {
+          "name": ".fwsignature_ga100",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_tu11x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".fwsignature_tu10x",
+          "size_bytes": 4096
+        },
+        {
+          "name": ".symtab",
+          "size_bytes": 96
+        },
+        {
+          "name": ".strtab",
+          "size_bytes": 493
+        },
+        {
+          "name": ".shstrtab",
+          "size_bytes": 123
+        }
+      ],
+      "ascii_case_insensitive_counts": {
+        "floorsweep": 1,
+        "tpcMask": 0,
+        "gpcMask": 0,
+        "globalSmOrder": 0,
+        "OPT_TPC": 0,
+        "OPT_GPC": 0,
+        "resense": 0,
+        "fuse_shadow": 0
+      }
+    },
+    {
+      "filename": "nv_dispi.inf",
+      "bytes": 701703,
+      "sha256": "fb7c304a09980e4fa1ab39e7ec8bf29875219cf12d75ea44cb616afa68121c46"
+    },
+    {
+      "filename": "nvlddmkm.sys",
+      "bytes": 102265064,
+      "sha256": "445b9ebdd42a69a11e96bf9bd8629360529684b601c4ce41a84c321b64293122"
+    },
+    {
+      "filename": "ucodes_ga10x.bin",
+      "bytes": 56128512,
+      "sha256": "bbd68cb1b51f074e2d91107ed3dd10e813bbeadc6947859690f92331625cf58c",
+      "format": "not ELF at offset zero",
+      "magic4": "4e565543"
+    },
+    {
+      "filename": "ucodes_tu10x.bin",
+      "bytes": 12532480,
+      "sha256": "ea49202bbab8edd513d532d6b6c5ca1d88475311fb224e0ac9bdba61035060b5",
+      "format": "not ELF at offset zero",
+      "magic4": "4e565543"
+    }
+  ],
+  "scope": "Configured driver files only. Loaded firmware not inferred."
+}

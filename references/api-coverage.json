@@ -1,0 +1,175 @@
+{
+  "review_date": "2026-12-29",
+  "scope": "Windows user-space API review only. No tools invoked against hardware. Current device support not tested. URLs without a pinned revision can change.",
+  "nvapi": {
+    "commit": "51e5aae4bc40c3ccd3fb7d4dfd94256e7bfc496e",
+    "sha256": {
+      "nvapi.h": "9f301d0b362a017143d833ccb64d55b2d9cbd6a5c9705c11032c1d74335a6858",
+      "nvapi_interface.h": "57dc6d5651b5811b5e76e3ad07b37b40dc1a16b50da571f262f20ae3f31326bb"
+    }
+  },
+  "sources": [
+    {
+      "id": "nvapi",
+      "scope": "GPU aggregate quantities",
+      "url": "https://github.com/NVIDIA/nvapi/blob/51e5aae4bc40c3ccd3fb7d4dfd94256e7bfc496e/nvapi.h#L1785-L1831",
+      "field": "NvAPI_GPU_GetShaderSubPipeCount and NvAPI_GPU_GetGpuCoreCount"
+    },
+    {
+      "id": "nvinfo",
+      "scope": "GPU aggregate quantities",
+      "url": "https://github.com/NVIDIA/nvapi/blob/51e5aae4bc40c3ccd3fb7d4dfd94256e7bfc496e/nvapi.h#L4469-L4478",
+      "field": "NV_GPU_INFO_V2.rayTracingCores, tensorCores"
+    },
+    {
+      "id": "nv12",
+      "scope": "Architecture versions",
+      "url": "https://github.com/NVIDIA/nvapi/blob/51e5aae4bc40c3ccd3fb7d4dfd94256e7bfc496e/nvapi.h#L17061-L17072",
+      "field": "NV_D3D12_GRAPHICS_CAPS_V1"
+    },
+    {
+      "id": "nvmap",
+      "scope": "Public interface index",
+      "url": "https://github.com/NVIDIA/nvapi/blob/51e5aae4bc40c3ccd3fb7d4dfd94256e7bfc496e/nvapi_interface.h",
+      "field": "Public symbol table"
+    },
+    {
+      "id": "cuda",
+      "scope": "SM count and derived CUDA cores",
+      "url": "https://github.com/NVIDIA/cuda-samples/blob/master/cpp/1_Utilities/deviceQuery/deviceQuery.cpp",
+      "field": "multiProcessorCount and _ConvertSMVer2Cores"
+    },
+    {
+      "id": "ptx",
+      "scope": "SM execution sample and identifier bound",
+      "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html",
+      "field": "Special Registers %smid, %nsmid"
+    },
+    {
+      "id": "cusm",
+      "scope": "Resource co-scheduling",
+      "url": "https://docs.nvidia.com/cuda/cuda-driver-api/cuda_driver_api/structCUdevSmResource.html",
+      "field": "smCount, smCoscheduledAlignment"
+    },
+    {
+      "id": "cupti",
+      "scope": "Logical TPC allocation",
+      "url": "https://docs.nvidia.com/cupti/api/structCUpti__ActivityGreenContext2.html",
+      "field": "numTpcs, logicalTpcMaskSize, logicalTpcMask"
+    },
+    {
+      "id": "cuold",
+      "scope": "Event API not applicable on Ada",
+      "url": "https://docs.nvidia.com/cupti/api/group__CUPTI__RESULT__API.html",
+      "field": "Legacy cupti_events.h, cupti_metrics.h"
+    },
+    {
+      "id": "ncu",
+      "scope": "Aggregation and instance semantics",
+      "url": "https://docs.nvidia.com/nsight-compute/ProfilingGuide/",
+      "field": "Metrics Structure, Metrics Decoder, gpc and tpc unit definitions"
+    },
+    {
+      "id": "vk",
+      "scope": "SM and warp execution identity",
+      "url": "https://docs.vulkan.org/refpages/latest/refpages/source/VK_NV_shader_sm_builtins.html",
+      "field": "SMIDNV, WarpIDNV"
+    },
+    {
+      "id": "vkcount",
+      "scope": "SM counts",
+      "url": "https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderSMBuiltinsPropertiesNV.html",
+      "field": "shaderSMCount, shaderWarpsPerSM"
+    },
+    {
+      "id": "vksub",
+      "scope": "Subgroup operations",
+      "url": "https://docs.vulkan.org/refpages/latest/refpages/source/VK_NV_shader_subgroup_partitioned.html",
+      "field": "VK_SUBGROUP_FEATURE_PARTITIONED_BIT_NV"
+    },
+    {
+      "id": "vkpci",
+      "scope": "Adapter matching",
+      "url": "https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevicePCIBusInfoPropertiesEXT.html",
+      "field": "pciDomain, pciBus, pciDevice, pciFunction"
+    },
+    {
+      "id": "vkheap",
+      "scope": "Memory visibility",
+      "url": "https://docs.vulkan.org/spec/latest/chapters/memory.html",
+      "field": "VkMemoryType, VkMemoryHeap and memory property flags"
+    },
+    {
+      "id": "vktool",
+      "scope": "Open-source enumeration tool",
+      "url": "https://github.com/KhronosGroup/Vulkan-Tools/blob/main/vulkaninfo/vulkaninfo.md",
+      "field": "Vulkan device properties, Windows distribution"
+    },
+    {
+      "id": "ngx",
+      "scope": "AI feature availability",
+      "url": "https://docs.nvidia.com/ngx/latest/ngx-release-notes/overview.html",
+      "field": "NGX Overview"
+    },
+    {
+      "id": "dxwave",
+      "scope": "SIMD lane count",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/d3d12/ns-d3d12-d3d12_feature_data_d3d12_options1",
+      "field": "TotalLaneCount"
+    },
+    {
+      "id": "dxheap",
+      "scope": "GPU upload heap support",
+      "url": "https://microsoft.github.io/DirectX-Specs/d3d/D3D12GPUUploadHeaps.html",
+      "field": "D3D12_FEATURE_DATA_D3D12_OPTIONS16.GPUUploadHeapSupported"
+    },
+    {
+      "id": "dxnv",
+      "scope": "NVIDIA discrete desktop VRAM visibility",
+      "url": "https://developer.nvidia.com/blog/optimizing-dx12-resource-uploads-to-the-gpu-using-gpu-upload-heaps/",
+      "field": "GPU upload heaps and Resizable BAR"
+    },
+    {
+      "id": "bar",
+      "scope": "BAR1 usage and size",
+      "url": "https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html",
+      "field": "nvmlDeviceGetBAR1MemoryInfo"
+    },
+    {
+      "id": "winbar",
+      "scope": "OS negotiation",
+      "url": "https://learn.microsoft.com/en-us/windows/hardware/drivers/display/resizable-bar-support",
+      "field": "WDDM re-negotiation following firmware initialization"
+    },
+    {
+      "id": "pnp",
+      "scope": "Device-resource association",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-pnpallocatedresource",
+      "field": "Win32_PnPAllocatedResource"
+    },
+    {
+      "id": "range",
+      "scope": "Device memory range",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-devicememoryaddress",
+      "field": "StartingAddress and EndingAddress"
+    },
+    {
+      "id": "panel",
+      "scope": "Driver-reported ReBAR state",
+      "url": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-30-series-resizable-bar-support/",
+      "field": "NVIDIA Control Panel System Information"
+    },
+    {
+      "id": "smi",
+      "scope": "Health indicator when supported",
+      "url": "https://docs.nvidia.com/deploy/nvidia-smi/",
+      "field": "TPC Repair Pending"
+    },
+    {
+      "id": "xid",
+      "scope": "Conditional evidence for fault localization",
+      "url": "https://docs.nvidia.com/deploy/xid-errors/620/analyzing-xid-catalog.html",
+      "field": "WORKFLOW_XID_13"
+    }
+  ]
+}

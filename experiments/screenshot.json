@@ -1,0 +1,303 @@
+{
+  "source_sha256": "0d6748a22790953037ae1406610f129149a6465fa56b44767f96ddc2f2bd29a5",
+  "block_count": 1,
+  "same_masks": true,
+  "consistent": true,
+  "blocks": [
+    {
+      "active_tpc": 33,
+      "expected_sm": 66,
+      "whole_gpcs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "opt_only": [
+        "GPC6.TPC0",
+        "GPC7.TPC0"
+      ],
+      "reconf_only": [
+        "GPC8.TPC0"
+      ],
+      "protected": [],
+      "rows": [
+        {
+          "gpc": 0,
+          "whole_disabled": true,
+          "active_tpc": 0,
+          "expected_sm": 0,
+          "cells": [
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP"
+          ]
+        },
+        {
+          "gpc": 1,
+          "whole_disabled": true,
+          "active_tpc": 0,
+          "expected_sm": 0,
+          "cells": [
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP"
+          ]
+        },
+        {
+          "gpc": 2,
+          "whole_disabled": true,
+          "active_tpc": 0,
+          "expected_sm": 0,
+          "cells": [
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP"
+          ]
+        },
+        {
+          "gpc": 3,
+          "whole_disabled": true,
+          "active_tpc": 0,
+          "expected_sm": 0,
+          "cells": [
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP"
+          ]
+        },
+        {
+          "gpc": 4,
+          "whole_disabled": true,
+          "active_tpc": 0,
+          "expected_sm": 0,
+          "cells": [
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP"
+          ]
+        },
+        {
+          "gpc": 5,
+          "whole_disabled": true,
+          "active_tpc": 0,
+          "expected_sm": 0,
+          "cells": [
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP",
+            "GROUP"
+          ]
+        },
+        {
+          "gpc": 6,
+          "whole_disabled": false,
+          "active_tpc": 5,
+          "expected_sm": 10,
+          "cells": [
+            "OPT",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ]
+        },
+        {
+          "gpc": 7,
+          "whole_disabled": false,
+          "active_tpc": 5,
+          "expected_sm": 10,
+          "cells": [
+            "OPT",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ]
+        },
+        {
+          "gpc": 8,
+          "whole_disabled": false,
+          "active_tpc": 5,
+          "expected_sm": 10,
+          "cells": [
+            "REC",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ]
+        },
+        {
+          "gpc": 9,
+          "whole_disabled": false,
+          "active_tpc": 6,
+          "expected_sm": 12,
+          "cells": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ]
+        },
+        {
+          "gpc": 10,
+          "whole_disabled": false,
+          "active_tpc": 6,
+          "expected_sm": 12,
+          "cells": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ]
+        },
+        {
+          "gpc": 11,
+          "whole_disabled": false,
+          "active_tpc": 6,
+          "expected_sm": 12,
+          "cells": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ]
+        }
+      ],
+      "issues": [],
+      "raw": {
+        "STATUS": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "OPT": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "CTRL": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "DEFECTIVE": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "DISABLE_CP": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "RECONF": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "OVR": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "STAT_GPC": 63,
+        "OPT_GPC_DISABLE": 63,
+        "OPT_GPC_DEFECTIVE": 0
+      },
+      "line": 3
+    }
+  ]
+}

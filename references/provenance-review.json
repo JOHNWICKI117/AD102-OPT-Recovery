@@ -1,0 +1,1173 @@
+{
+  "reviewed_utc": "2026-12-29 16:33:08 UTC",
+  "scope": "Static comparison of published field values, source text and redacted project records. No hardware run. Numeric device identifiers omitted.",
+  "versions": {
+    "m": {
+      "repo": "binulahi/ad102-fuse-map",
+      "commit": "e9ba354b4056525ecb3665e7beada29d8d8b7cc1",
+      "commit_utc": "2026-12-13T12:40:31Z"
+    },
+    "n": {
+      "repo": "nvmmonkey/ad102-fuse-map",
+      "commit": "5579f71a637ac442b36b5fc9d8a1543d4d6780f5",
+      "commit_utc": "2026-12-28T12:18:16Z"
+    },
+    "ssdiag": {
+      "repo": "physicsdolphin/nv-uefi-unlocker",
+      "commit": "3a2144d24ebd7118f0087cd62a22d58d1f9511b3",
+      "commit_utc": "2026-12-29T11:55:20Z"
+    }
+  },
+  "findings": {
+    "pre_records": 12,
+    "unique_group_masks": 7,
+    "unique_physical_triples": 6,
+    "unique_4070_family_public_identifiers_across_M_N": 9,
+    "cross_project_equal_identifiers": 0,
+    "identity_verified_independently": false,
+    "random_sample": false,
+    "observed_forced_active_rank_assignment_in_reviewed_emitters": false,
+    "local_N_previous_summary_assumed_tpc0": true,
+    "M_chain_comparison": {
+      "measure": "Equal values in previously decoded public reports. Shared mapping, not independent measurements of physical permutability.",
+      "DISABLE_matches_out_of_288": 288,
+      "RECONFIG_matches_out_of_288": 288,
+      "marked_DISABLE_in_enabled_groups_equal": 8,
+      "marked_RECONFIG_in_enabled_groups_equal": 4,
+      "field_sources": [
+        "chain1_bits.csv",
+        "chain1_floorsweep.csv",
+        "per_gpc.csv"
+      ],
+      "rows": [
+        {
+          "id": "M1",
+          "DISABLE": {
+            "field_export_line": 8,
+            "bit_csv_lines": [
+              145,
+              216
+            ],
+            "fields_equal": true,
+            "all_bits_compared": 72,
+            "nonzero_in_active_groups": [
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "chain_field_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reported_live_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "chain_bits_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "per_gpc_csv_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "RECONFIG": {
+            "field_export_line": 14,
+            "bit_csv_lines": [
+              356,
+              427
+            ],
+            "fields_equal": true,
+            "all_bits_compared": 72,
+            "nonzero_in_active_groups": [
+              [
+                8,
+                0
+              ]
+            ],
+            "chain_field_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "reported_live_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "chain_bits_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "per_gpc_csv_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "physical_gpc_order": "0..11",
+          "disabled_gpcs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "active_gpcs": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "id": "M2",
+          "DISABLE": {
+            "field_export_line": 22,
+            "bit_csv_lines": [
+              145,
+              216
+            ],
+            "fields_equal": true,
+            "all_bits_compared": 72,
+            "nonzero_in_active_groups": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "chain_field_by_gpc": [
+              63,
+              1,
+              1,
+              63,
+              0,
+              0,
+              63,
+              63,
+              63,
+              63,
+              0,
+              0
+            ],
+            "reported_live_by_gpc": [
+              63,
+              1,
+              1,
+              63,
+              0,
+              0,
+              63,
+              63,
+              63,
+              63,
+              0,
+              0
+            ],
+            "chain_bits_by_gpc": [
+              63,
+              1,
+              1,
+              63,
+              0,
+              0,
+              63,
+              63,
+              63,
+              63,
+              0,
+              0
+            ],
+            "per_gpc_csv_by_gpc": [
+              63,
+              1,
+              1,
+              63,
+              0,
+              0,
+              63,
+              63,
+              63,
+              63,
+              0,
+              0
+            ]
+          },
+          "RECONFIG": {
+            "field_export_line": 28,
+            "bit_csv_lines": [
+              356,
+              427
+            ],
+            "fields_equal": true,
+            "all_bits_compared": 72,
+            "nonzero_in_active_groups": [
+              [
+                4,
+                0
+              ]
+            ],
+            "chain_field_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reported_live_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "chain_bits_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "per_gpc_csv_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "physical_gpc_order": "0..11",
+          "disabled_gpcs": [
+            0,
+            3,
+            6,
+            7,
+            8,
+            9
+          ],
+          "active_gpcs": [
+            1,
+            2,
+            4,
+            5,
+            10,
+            11
+          ]
+        },
+        {
+          "id": "M3",
+          "DISABLE": {
+            "field_export_line": 36,
+            "bit_csv_lines": [
+              145,
+              216
+            ],
+            "fields_equal": true,
+            "all_bits_compared": 72,
+            "nonzero_in_active_groups": [
+              [
+                5,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "chain_field_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              63,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reported_live_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              63,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "chain_bits_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              63,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "per_gpc_csv_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              63,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "RECONFIG": {
+            "field_export_line": 42,
+            "bit_csv_lines": [
+              356,
+              427
+            ],
+            "fields_equal": true,
+            "all_bits_compared": 72,
+            "nonzero_in_active_groups": [
+              [
+                8,
+                0
+              ]
+            ],
+            "chain_field_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "reported_live_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "chain_bits_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "per_gpc_csv_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "physical_gpc_order": "0..11",
+          "disabled_gpcs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "active_gpcs": [
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "id": "M4",
+          "DISABLE": {
+            "field_export_line": 50,
+            "bit_csv_lines": [
+              145,
+              216
+            ],
+            "fields_equal": true,
+            "all_bits_compared": 72,
+            "nonzero_in_active_groups": [
+              [
+                5,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "chain_field_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              63,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reported_live_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              63,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "chain_bits_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              63,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "per_gpc_csv_by_gpc": [
+              63,
+              63,
+              63,
+              63,
+              63,
+              1,
+              63,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "RECONFIG": {
+            "field_export_line": 56,
+            "bit_csv_lines": [
+              356,
+              427
+            ],
+            "fields_equal": true,
+            "all_bits_compared": 72,
+            "nonzero_in_active_groups": [
+              [
+                8,
+                0
+              ]
+            ],
+            "chain_field_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "reported_live_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "chain_bits_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "per_gpc_csv_by_gpc": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "physical_gpc_order": "0..11",
+          "disabled_gpcs": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "active_gpcs": [
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "N_caveat": "Sparse JSON lists nonzero values only. 18 of the selected 37 fields per N3-N7 are absent. Reproducing published zeros by convention is not confirmation of actual zero.",
+    "sample_selection": "N1/N2 are outside the 2689 cohort. C post-state records, A/B, reposts, synthetic tests and combinatorial enumerations are excluded."
+  },
+  "local_evidence": [
+    {
+      "name": "H",
+      "source": "experiments/local-history.json",
+      "raw_lines": "662-666,669-683",
+      "mask": "0x21f"
+    },
+    {
+      "name": "S",
+      "source": "experiments/screenshot.txt",
+      "lines": "3-9",
+      "mask": "0x03f",
+      "device_identity": "unconfirmed"
+    },
+    {
+      "name": "C",
+      "source": "references/community/c-paired.json",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8189344115",
+      "sha256": "3ccdbb7b1a30be2dc57eee172ef4bdfa8a339bf8b91660399dbe9530ee8a7a07",
+      "pre_attachment_lines": [
+        639,
+        653,
+        654,
+        655,
+        656,
+        672,
+        673
+      ],
+      "mask": "0x90f"
+    },
+    {
+      "source": "tools/compare_layouts.py",
+      "ranges": "65-88,91-129,132-162,174-232",
+      "sha256": "415c761ec4cffcc53341c750bc6050d57bf9ecda093894150d7ffada8684d161"
+    },
+    {
+      "source": "experiments/layouts.json",
+      "sha256": "f6c992f5187200b541a168064009b00acbffa91db1e066ac09d92f734e9dc0d9"
+    },
+    {
+      "source": "tests/test_layouts.py",
+      "ranges": "41-80"
+    }
+  ],
+  "selected_fields": "GPC disabled mask plus 12 physical entries each for TPC disable, reconfiguration and status. opt and rec pairs are active-row [GPC,TPC] only.",
+  "public_observations": [
+    {
+      "id": "M1",
+      "raw_git_blob_sha1": "eeb2bff102998b58e8f246c6e46e65a98ecbceb7",
+      "explicit_of_37": 37,
+      "mask": "0x03f",
+      "opt": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          8,
+          0
+        ]
+      ],
+      "per_gpc_csv_lines": [
+        2,
+        13
+      ],
+      "raw_window_line": 2605
+    },
+    {
+      "id": "M2",
+      "raw_git_blob_sha1": "1812cc21e7a9b94b48a2d1291eff731a22c0936b",
+      "explicit_of_37": 37,
+      "mask": "0x3c9",
+      "opt": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          4,
+          0
+        ]
+      ],
+      "per_gpc_csv_lines": [
+        14,
+        25
+      ],
+      "raw_window_line": 2614
+    },
+    {
+      "id": "M3",
+      "raw_git_blob_sha1": "e11fc7c5a60ec0d1754bb335e3be12a7e9575d51",
+      "explicit_of_37": 37,
+      "mask": "0x05f",
+      "opt": [
+        [
+          5,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          8,
+          0
+        ]
+      ],
+      "per_gpc_csv_lines": [
+        26,
+        37
+      ],
+      "raw_window_line": 2602
+    },
+    {
+      "id": "M4",
+      "raw_git_blob_sha1": "f67d64accfcb40755468f54b7a0a123bd63ab447",
+      "explicit_of_37": 37,
+      "mask": "0x05f",
+      "opt": [
+        [
+          5,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          8,
+          0
+        ]
+      ],
+      "per_gpc_csv_lines": [
+        38,
+        49
+      ],
+      "raw_window_line": 2598
+    },
+    {
+      "id": "N1",
+      "raw_git_blob_sha1": "8f70e9dc136ad048b654f8a1d93b90ca92db84b4",
+      "explicit_of_37": 7,
+      "mask": "0x004",
+      "opt": [],
+      "rec": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "summary_line": 7,
+      "decoder_file_ordinal": 1,
+      "decode_vector_lines": [
+        11,
+        12,
+        13
+      ],
+      "explicit_nonzero_positions": true
+    },
+    {
+      "id": "N2",
+      "raw_git_blob_sha1": "5dd05d5081c7e215ba9a1074b322878605bcc138",
+      "explicit_of_37": 7,
+      "mask": "0x400",
+      "opt": [
+        [
+          2,
+          1
+        ]
+      ],
+      "rec": [
+        [
+          0,
+          0
+        ]
+      ],
+      "summary_line": 8,
+      "decoder_file_ordinal": 2,
+      "decode_vector_lines": [
+        45,
+        46,
+        47
+      ],
+      "explicit_nonzero_positions": true
+    },
+    {
+      "id": "N6",
+      "raw_git_blob_sha1": "c93b91827538618fe8a089d2798ae52b5930a725",
+      "explicit_of_37": 19,
+      "mask": "0x03f",
+      "opt": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          8,
+          0
+        ]
+      ],
+      "summary_line": 12,
+      "decoder_file_ordinal": 3,
+      "decode_vector_lines": [
+        80,
+        81,
+        82
+      ],
+      "explicit_nonzero_positions": true
+    },
+    {
+      "id": "N4",
+      "raw_git_blob_sha1": "1ad58e69b901238a13d40571176b9636ae8b46b2",
+      "explicit_of_37": 19,
+      "mask": "0x03f",
+      "opt": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          8,
+          0
+        ]
+      ],
+      "summary_line": 10,
+      "decoder_file_ordinal": 4,
+      "decode_vector_lines": [
+        116,
+        117,
+        118
+      ],
+      "explicit_nonzero_positions": true
+    },
+    {
+      "id": "N7",
+      "raw_git_blob_sha1": "74b5dc320e20c1923c266156d8f9a10786b955a7",
+      "explicit_of_37": 19,
+      "mask": "0x837",
+      "opt": [
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          7,
+          0
+        ]
+      ],
+      "summary_line": 13,
+      "decoder_file_ordinal": 5,
+      "decode_vector_lines": [
+        149,
+        150,
+        151
+      ],
+      "explicit_nonzero_positions": true
+    },
+    {
+      "id": "N5",
+      "raw_git_blob_sha1": "0a053c3a907d4f36774588addaa31d6846fe8ece",
+      "explicit_of_37": 19,
+      "mask": "0x81f",
+      "opt": [
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          7,
+          0
+        ]
+      ],
+      "summary_line": 11,
+      "decoder_file_ordinal": 6,
+      "decode_vector_lines": [
+        196,
+        197,
+        198
+      ],
+      "explicit_nonzero_positions": true
+    },
+    {
+      "id": "N3",
+      "raw_git_blob_sha1": "f88f2c66dce53ed46e22eee55c67493774cf495d",
+      "explicit_of_37": 19,
+      "mask": "0x03f",
+      "opt": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "rec": [
+        [
+          8,
+          0
+        ]
+      ],
+      "summary_line": 9,
+      "decoder_file_ordinal": 7,
+      "decode_vector_lines": [
+        231,
+        232,
+        233
+      ],
+      "explicit_nonzero_positions": true
+    }
+  ],
+  "references": [
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/chain1_floorsweep.csv",
+      "git_blob_sha1": "f73b293876a2bb5014d65e2064032d1ef69a6f73",
+      "lines": 57,
+      "ranges": "8,14,22,28,36,42,50,56"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/chain1_bits.csv",
+      "git_blob_sha1": "727a7a8214b25163afaad62a30f793ae1306f4ee",
+      "lines": 428,
+      "ranges": "145-216,356-427"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_gpc.csv",
+      "git_blob_sha1": "f0fe71af0aeb6a1cf6ec692bc6fbee9163b4658e",
+      "lines": 49,
+      "ranges": "2-49"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_die.csv",
+      "git_blob_sha1": "cad121dfda64e731afdae662904b6e97b4cfd25c",
+      "lines": 5,
+      "ranges": "2-5"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/empirical_registers.csv",
+      "git_blob_sha1": "28586369bc2710694c81d92bec69e63c572479b3",
+      "lines": 281,
+      "ranges": "49,88-103,106-108,114-125,194-195,202-203,211"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/tools/analyze_cards.py",
+      "git_blob_sha1": "af2534fde33da2278c55940490fd4b514d16b05a",
+      "lines": 307,
+      "ranges": "32-35,46-73,148-150,184-186,259"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/tools/export_maps.py",
+      "git_blob_sha1": "d3583d5695134d74061d8ce653812f56b3d6cea4",
+      "lines": 307,
+      "ranges": "43-46,147-161,198-221"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/tools/empirical_schema.py",
+      "git_blob_sha1": "7988232ae083929844d0a67419b63c07ac670fd4",
+      "lines": 402,
+      "ranges": "84-99,304-309,344-380"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/tools/verify_card.py",
+      "git_blob_sha1": "c7a48eded29059d10c721192b9cb243be782f9ca",
+      "lines": 205,
+      "ranges": "61-77,145-159"
+    },
+    {
+      "url": "https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/docs/12-related-work.md",
+      "git_blob_sha1": "6255ea7e5735ee21842c64d83476ba99b633084c",
+      "lines": 36,
+      "ranges": "3-19,29-36"
+    },
+    {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/decode.txt",
+      "git_blob_sha1": "a24bbed094629d37cf31618bb62ba7287065c6ab",
+      "lines": 256,
+      "ranges": "45-47,80-82,116-118,149-151,196-198,231-233"
+    },
+    {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/summary.md",
+      "git_blob_sha1": "7dd75c901f4f61c2fcdb82142ec5c778c17a5b79",
+      "lines": 33,
+      "ranges": "7-13"
+    },
+    {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/docs/findings.md",
+      "git_blob_sha1": "826b1ec11b0d78f8768cf5669bd7a967a389a6c7",
+      "lines": 270,
+      "ranges": "249-262"
+    },
+    {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/docs/methodology.md",
+      "git_blob_sha1": "f898be25ce989c5755e9a2c157948aa44ac1b121",
+      "lines": 140,
+      "ranges": "82-96"
+    },
+    {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/scripts/ad102_fusemap.py",
+      "git_blob_sha1": "5a6806cb2d59226ea961617e85e26983f4950bea",
+      "lines": 296,
+      "ranges": "121-151,191-216,219-235,258-274"
+    },
+    {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/scripts/ad102_decode.py",
+      "git_blob_sha1": "694e48e107b13e455c549dfa2e884e7efe1f348a",
+      "lines": 138,
+      "ranges": "39-49,79-90,95-107,121-132"
+    },
+    {
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/scripts/ad102_collect.py",
+      "git_blob_sha1": "6be6db8e62447637bfc2b9fb826649b4f7e7ccd5",
+      "lines": 162,
+      "ranges": "17-19,98-106,119-122"
+    }
+  ],
+  "refutation": "Retain every versioned genuine pre-state 2689 record with unambiguous identity, complete readable fields and device geometry. Flag any other TPC index, group rank or category pattern. Classify incomplete observations separately."
+}

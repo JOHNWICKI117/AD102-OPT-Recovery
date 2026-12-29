@@ -1,0 +1,99 @@
+{
+  "scope": "Public AD102 sample A only. The first scan is not an independent cold baseline.",
+  "commit": "3a2144d24ebd7118f0087cd62a22d58d1f9511b3",
+  "source_hash_reference": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue237-2689-gpc8-ovr-race-1228/README.md#L40-L41",
+  "format": "1-based source lines, zero-based physical GPC, decimal CSV values, ASCII LF",
+  "fields": [
+    "OPT",
+    "RECONF",
+    "CTRL",
+    "OVR",
+    "STATUS"
+  ],
+  "model": "STATUS = OPT | CTRL | (RECONF & ~OVR)",
+  "sources": {
+    "before": {
+      "file": "AD102_ovr_race.txt",
+      "source_lines": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "sha256": "1bb7f189e51d62ec5ad27822459c8e5cf532ed0a1dade5a9294d1ee12bc80421",
+      "git_blob_sha1": "acbcc9b3828373b3b5d6ac0df83273322ae63275",
+      "csv_sha256": "7a459b8ffd477407d89fc67f8290733c42308fc93c84ab23447cc43f84ac0113",
+      "source_url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue237-2689-gpc8-ovr-race-1228/AD102_ovr_race.txt",
+      "csv": "references/community/community-a-before.csv",
+      "active_tpc_by_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6
+      ],
+      "total_tpc_by_status": 33,
+      "model_mismatch_gpcs": []
+    },
+    "after": {
+      "file": "AD102_post_unlock.txt",
+      "source_lines": [
+        628,
+        630
+      ],
+      "sha256": "22397b291e05cccc6a9f54d0625dfbc0800d9d0dedd26de4143d902d3b872bb4",
+      "git_blob_sha1": "213f3b1f1c6cf87bd2ceb145254b7cc77de57b85",
+      "csv_sha256": "dfbadd995f6d0665bab1669304a7f77224173ef449fd998ce32a74ecc4bcc0a7",
+      "source_url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue237-2689-gpc8-ovr-race-1228/AD102_post_unlock.txt",
+      "csv": "references/community/community-a-after.csv",
+      "active_tpc_by_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6
+      ],
+      "total_tpc_by_status": 34,
+      "model_mismatch_gpcs": []
+    }
+  },
+  "words_compared": 60,
+  "words_changed": 2,
+  "changes": [
+    {
+      "gpc": 8,
+      "field": "OVR",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "gpc": 8,
+      "field": "STATUS",
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "limitations": "Five fields only. No statement about defect flags, local topology, CUDA execution, or stability."
+}

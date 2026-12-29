@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AD102 · Topology evidence</title><style>
+:root{--ink:#142f3c;--green:#006154;--light:#d3e1df;--faint:#f1f5f3;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#edf1ed;color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:1100px;margin:24px auto;background:#fffefa;box-shadow:0 12px 40px #172c3010}
+header,section,footer{padding:32px 5%}
+header{background:#122e38;color:white;border-top:5px solid #6bd6b6}
+.mast,footer{font:13px/1.6 var(--mono);letter-spacing:1px;color:#aedfd0}
+.mast span,footer span{float:right}
+h1{font:normal clamp(35px,5vw,53px)/1.05 Georgia,serif;letter-spacing:-1px;margin:26px 0 12px}
+header p{color:#daebe8;max-width:780px;margin:0}
+section{border-bottom:1px solid var(--light)}h2{font-size:23px;line-height:1.25;margin:0 0 12px}
+em{font:16px var(--mono);color:var(--green);padding-right:14px}
+p{margin:8px 0 14px;max-width:88ch}
+.muted,.view p,details p{font-size:14px;color:#465d66}
+fieldset{border:0;padding:0;margin:20px 0 10px;min-width:0}
+legend,input{width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden}
+label{display:inline-block;border:1px solid #94aaa7;padding:7px 18px;cursor:pointer;font-size:14px;
+font-weight:600;border-radius:5px}input:checked+label{background:var(--green);border-color:var(--green);color:white}
+label:hover{border-color:var(--green)}input:focus-visible+label,:focus-visible{outline:3px solid #429eda;outline-offset:2px}
+#physical:checked~.ranked,#rank:checked~.physical{display:none}
+.view p{margin:12px 0 5px}.scroll{overflow-x:auto}
+table{width:100%;font:14px/1.4 var(--mono);text-align:center;border-collapse:collapse}
+.map{border-collapse:separate;border-spacing:3px;table-layout:fixed;min-width:820px}
+.ranked table{min-width:600px}
+.map th:first-child{width:65px;text-align:left}.map thead th:last-child{width:178px;text-align:left;padding-left:8px}
+.map td{height:40px;font-weight:600;border-radius:3px}
+thead th{font:600 13px "Segoe UI",sans-serif;color:#4f626b;padding:8px 0}
+.OPT{background:#ffe4a3;color:#634506}.REC{background:#cabff0;color:#41296c}
+.other{background:#e1efe8;color:var(--green);font-size:18px}
+.off{background:repeating-linear-gradient(135deg,#e7ebea,#e7ebea 2px,#f0f3f2 2px,#f0f3f2 6px);color:#52636b}
+.partial .OPT,.partial .REC{outline:1px dashed currentColor;outline-offset:-3px}
+.ids{text-align:left;padding-left:8px;white-space:nowrap}
+.direct,.proxy{display:inline-block;padding:2px 4px;font:13px var(--mono);border-radius:3px}
+.direct{background:var(--green);color:white;border:1px solid var(--green)}
+.proxy{color:#435961;border:1px dashed #5c7174}
+.map tbody tr:hover th{text-decoration:underline;text-underline-offset:4px}
+small{display:block;font:12px/1.2 var(--mono)}
+.key{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:13px;margin:12px 0 20px}
+.key b,.pairs b{padding:3px 6px;font:bold 13px var(--mono);border-radius:3px}
+.callout{padding:14px 18px;border-left:3px solid var(--green);background:var(--faint);max-width:none;font-size:14px}
+.pairs{min-width:550px}
+.pairs td,.pairs th,.raw td,.raw th{border-bottom:1px solid #dce6e3;padding:9px 7px}
+.pairs th:first-child,.raw th:first-child{text-align:left}
+.pairs th[rowspan]{width:25%;font:600 15px "Segoe UI",Arial,sans-serif}
+.pairs small{margin-top:5px;font-size:14px}
+.pairs thead,.raw thead{background:var(--faint)}
+.pairs tbody tr:nth-child(3n) td,.pairs th[rowspan]{border-bottom:2px solid #adc1bd}
+.changed{background:#d7f1e3;color:#00573c;font-weight:bold}
+details{border-block:1px solid var(--light);margin:18px 0;padding:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+.raw{white-space:nowrap;font-size:13px}
+a{color:var(--green);text-underline-offset:3px}code{overflow-wrap:anywhere}
+footer{color:#4b6165;font-size:12px}
+@media(max-width:700px){main{margin:0}section,header{padding:24px 5%}.mast,footer{letter-spacing:0;font-size:11px}
+footer span{display:block;float:none}label{padding:6px 12px}.key{gap:10px 12px}
+.map th:first-child{position:sticky;left:0;background:#fffefa}h2{font-size:20px}}
+@media print{body{background:white;font-size:10pt;print-color-adjust:exact}main{box-shadow:none;margin:0}
+header,section,footer{padding:10px 0}header{background:white;color:var(--ink)}header p,.mast{color:#344}label{display:none}
+.scroll{overflow:visible}table.map,table.pairs,table.raw{min-width:0;font-size:10px}
+table.map td{height:25px}table.map thead th:last-child{width:145px}table.map th:first-child{width:55px}
+.proxy,.direct{font-size:10px}section,table{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><div class="mast"><strong>AD102</strong> / TOPOLOGY STUDY <span>10DE · 2689</span></div>
+<h1>Seven masks, one observed order</h1>
+<p>Across six physical layouts, two OPT positions and one RECONF position line up at TPC0
+in the first three enabled groups. Nine of the twelve records supply only partial evidence.</p></header>
+<section>
+<h2><em>01</em>Where the positions align</h2>
+<p>Switch to active rank to remove disabled groups and number the rest from zero.
+Rank describes this ordering only. It is not a hardware identifier.</p>
+<fieldset><legend>Coordinate system</legend>
+<input type="radio" id="physical" name="coordinates" checked>
+<label for="physical">Physical GPC</label>
+<input type="radio" id="rank" name="coordinates">
+<label for="rank">Active rank</label>
+<div class="view physical"><p>Physical GPC index, from 0 to 11. Each cell describes TPC0 only.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Physical GPC index, from 0 to 11. Each cell describes TPC0 only.">
+    <table class="map"><thead><tr><th>Mask</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th>Sources</th></tr></thead>
+    <tbody><tr class="observed"><th scope="row">0x21f</th><td class="off" title="GPC0 · whole group off">×</td><td class="off" title="GPC1 · whole group off">×</td><td class="off" title="GPC2 · whole group off">×</td><td class="off" title="GPC3 · whole group off">×</td><td class="off" title="GPC4 · whole group off">×</td><td class="OPT" title="GPC5 · rank 0">OPT</td><td class="OPT" title="GPC6 · rank 1">OPT</td><td class="REC" title="GPC7 · rank 2">REC</td><td class="other" title="GPC8 · rank 3">·</td><td class="off" title="GPC9 · whole group off">×</td><td class="other" title="GPC10 · rank 4">·</td><td class="other" title="GPC11 · rank 5">·</td><td class="ids"><span class="direct">H</span></td></tr><tr class="observed"><th scope="row">0x03f</th><td class="off" title="GPC0 · whole group off">×</td><td class="off" title="GPC1 · whole group off">×</td><td class="off" title="GPC2 · whole group off">×</td><td class="off" title="GPC3 · whole group off">×</td><td class="off" title="GPC4 · whole group off">×</td><td class="off" title="GPC5 · whole group off">×</td><td class="OPT" title="GPC6 · rank 0">OPT</td><td class="OPT" title="GPC7 · rank 1">OPT</td><td class="REC" title="GPC8 · rank 2">REC</td><td class="other" title="GPC9 · rank 3">·</td><td class="other" title="GPC10 · rank 4">·</td><td class="other" title="GPC11 · rank 5">·</td><td class="ids"><span class="direct">S</span> <span class="proxy">M1</span> <span class="proxy">N3</span> <span class="proxy">N4</span> <span class="proxy">N6</span></td></tr><tr class="observed"><th scope="row">0x90f</th><td class="off" title="GPC0 · whole group off">×</td><td class="off" title="GPC1 · whole group off">×</td><td class="off" title="GPC2 · whole group off">×</td><td class="off" title="GPC3 · whole group off">×</td><td class="OPT" title="GPC4 · rank 0">OPT</td><td class="OPT" title="GPC5 · rank 1">OPT</td><td class="REC" title="GPC6 · rank 2">REC</td><td class="other" title="GPC7 · rank 3">·</td><td class="off" title="GPC8 · whole group off">×</td><td class="other" title="GPC9 · rank 4">·</td><td class="other" title="GPC10 · rank 5">·</td><td class="off" title="GPC11 · whole group off">×</td><td class="ids"><span class="direct">C</span></td></tr><tr class="partial"><th scope="row">0x3c9</th><td class="off" title="GPC0 · whole group off">×</td><td class="OPT" title="GPC1 · rank 0">OPT</td><td class="OPT" title="GPC2 · rank 1">OPT</td><td class="off" title="GPC3 · whole group off">×</td><td class="REC" title="GPC4 · rank 2">REC</td><td class="other" title="GPC5 · rank 3">·</td><td class="off" title="GPC6 · whole group off">×</td><td class="off" title="GPC7 · whole group off">×</td><td class="off" title="GPC8 · whole group off">×</td><td class="off" title="GPC9 · whole group off">×</td><td class="other" title="GPC10 · rank 4">·</td><td class="other" title="GPC11 · rank 5">·</td><td class="ids"><span class="proxy">M2</span></td></tr><tr class="partial"><th scope="row">0x05f</th><td class="off" title="GPC0 · whole group off">×</td><td class="off" title="GPC1 · whole group off">×</td><td class="off" title="GPC2 · whole group off">×</td><td class="off" title="GPC3 · whole group off">×</td><td class="off" title="GPC4 · whole group off">×</td><td class="OPT" title="GPC5 · rank 0">OPT</td><td class="off" title="GPC6 · whole group off">×</td><td class="OPT" title="GPC7 · rank 1">OPT</td><td class="REC" title="GPC8 · rank 2">REC</td><td class="other" title="GPC9 · rank 3">·</td><td class="other" title="GPC10 · rank 4">·</td><td class="other" title="GPC11 · rank 5">·</td><td class="ids"><span class="proxy">M3</span> <span class="proxy">M4</span></td></tr><tr class="partial"><th scope="row">0x81f</th><td class="off" title="GPC0 · whole group off">×</td><td class="off" title="GPC1 · whole group off">×</td><td class="off" title="GPC2 · whole group off">×</td><td class="off" title="GPC3 · whole group off">×</td><td class="off" title="GPC4 · whole group off">×</td><td class="OPT" title="GPC5 · rank 0">OPT</td><td class="OPT" title="GPC6 · rank 1">OPT</td><td class="REC" title="GPC7 · rank 2">REC</td><td class="other" title="GPC8 · rank 3">·</td><td class="other" title="GPC9 · rank 4">·</td><td class="other" title="GPC10 · rank 5">·</td><td class="off" title="GPC11 · whole group off">×</td><td class="ids"><span class="proxy">N5</span></td></tr><tr class="partial"><th scope="row">0x837</th><td class="off" title="GPC0 · whole group off">×</td><td class="off" title="GPC1 · whole group off">×</td><td class="off" title="GPC2 · whole group off">×</td><td class="OPT" title="GPC3 · rank 0">OPT</td><td class="off" title="GPC4 · whole group off">×</td><td class="off" title="GPC5 · whole group off">×</td><td class="OPT" title="GPC6 · rank 1">OPT</td><td class="REC" title="GPC7 · rank 2">REC</td><td class="other" title="GPC8 · rank 3">·</td><td class="other" title="GPC9 · rank 4">·</td><td class="other" title="GPC10 · rank 5">·</td><td class="off" title="GPC11 · whole group off">×</td><td class="ids"><span class="proxy">N7</span></td></tr></tbody></table></div></div><div class="view ranked"><p>Enabled GPCs, in ascending order. G labels preserve physical indices.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Enabled GPCs, in ascending order. G labels preserve physical indices.">
+    <table class="map"><thead><tr><th>Mask</th><th scope="col">R0</th><th scope="col">R1</th><th scope="col">R2</th><th scope="col">R3</th><th scope="col">R4</th><th scope="col">R5</th><th>Sources</th></tr></thead>
+    <tbody><tr class="observed"><th scope="row">0x21f</th><td class="OPT" title="GPC5 · rank 0">OPT<small>G5</small></td><td class="OPT" title="GPC6 · rank 1">OPT<small>G6</small></td><td class="REC" title="GPC7 · rank 2">REC<small>G7</small></td><td class="other" title="GPC8 · rank 3">·<small>G8</small></td><td class="other" title="GPC10 · rank 4">·<small>G10</small></td><td class="other" title="GPC11 · rank 5">·<small>G11</small></td><td class="ids"><span class="direct">H</span></td></tr><tr class="observed"><th scope="row">0x03f</th><td class="OPT" title="GPC6 · rank 0">OPT<small>G6</small></td><td class="OPT" title="GPC7 · rank 1">OPT<small>G7</small></td><td class="REC" title="GPC8 · rank 2">REC<small>G8</small></td><td class="other" title="GPC9 · rank 3">·<small>G9</small></td><td class="other" title="GPC10 · rank 4">·<small>G10</small></td><td class="other" title="GPC11 · rank 5">·<small>G11</small></td><td class="ids"><span class="direct">S</span> <span class="proxy">M1</span> <span class="proxy">N3</span> <span class="proxy">N4</span> <span class="proxy">N6</span></td></tr><tr class="observed"><th scope="row">0x90f</th><td class="OPT" title="GPC4 · rank 0">OPT<small>G4</small></td><td class="OPT" title="GPC5 · rank 1">OPT<small>G5</small></td><td class="REC" title="GPC6 · rank 2">REC<small>G6</small></td><td class="other" title="GPC7 · rank 3">·<small>G7</small></td><td class="other" title="GPC9 · rank 4">·<small>G9</small></td><td class="other" title="GPC10 · rank 5">·<small>G10</small></td><td class="ids"><span class="direct">C</span></td></tr><tr class="partial"><th scope="row">0x3c9</th><td class="OPT" title="GPC1 · rank 0">OPT<small>G1</small></td><td class="OPT" title="GPC2 · rank 1">OPT<small>G2</small></td><td class="REC" title="GPC4 · rank 2">REC<small>G4</small></td><td class="other" title="GPC5 · rank 3">·<small>G5</small></td><td class="other" title="GPC10 · rank 4">·<small>G10</small></td><td class="other" title="GPC11 · rank 5">·<small>G11</small></td><td class="ids"><span class="proxy">M2</span></td></tr><tr class="partial"><th scope="row">0x05f</th><td class="OPT" title="GPC5 · rank 0">OPT<small>G5</small></td><td class="OPT" title="GPC7 · rank 1">OPT<small>G7</small></td><td class="REC" title="GPC8 · rank 2">REC<small>G8</small></td><td class="other" title="GPC9 · rank 3">·<small>G9</small></td><td class="other" title="GPC10 · rank 4">·<small>G10</small></td><td class="other" title="GPC11 · rank 5">·<small>G11</small></td><td class="ids"><span class="proxy">M3</span> <span class="proxy">M4</span></td></tr><tr class="partial"><th scope="row">0x81f</th><td class="OPT" title="GPC5 · rank 0">OPT<small>G5</small></td><td class="OPT" title="GPC6 · rank 1">OPT<small>G6</small></td><td class="REC" title="GPC7 · rank 2">REC<small>G7</small></td><td class="other" title="GPC8 · rank 3">·<small>G8</small></td><td class="other" title="GPC9 · rank 4">·<small>G9</small></td><td class="other" title="GPC10 · rank 5">·<small>G10</small></td><td class="ids"><span class="proxy">N5</span></td></tr><tr class="partial"><th scope="row">0x837</th><td class="OPT" title="GPC3 · rank 0">OPT<small>G3</small></td><td class="OPT" title="GPC6 · rank 1">OPT<small>G6</small></td><td class="REC" title="GPC7 · rank 2">REC<small>G7</small></td><td class="other" title="GPC8 · rank 3">·<small>G8</small></td><td class="other" title="GPC9 · rank 4">·<small>G9</small></td><td class="other" title="GPC10 · rank 5">·<small>G10</small></td><td class="ids"><span class="proxy">N7</span></td></tr></tbody></table></div></div>
+</fieldset>
+<div class="key"><span><b class="OPT">OPT</b> Disable</span><span><b class="REC">REC</b> Reconfiguration</span>
+<span><b class="off">×</b> Group disabled</span><span><b class="other">·</b> Other position</span></div>
+<p class="callout"><strong>Read the outlines.</strong> Solid labels identify records H, S and C with seven fields.
+Dashed labels identify positional proxies. M uses CSV disable and reconfiguration fields.
+N uses decode excerpts without complete protection data. Neither establishes a STATUS readback.
+Rows with only proxies use dashed colored cells.</p>
+<p class="muted">H and N5 have different group masks but the same physical triple, GPC5, GPC6 and GPC7.
+A overlaps S in layout and B overlaps H. Repeated readings of C count once. Records can overlap.</p>
+</section>
+<section><h2><em>02</em>What changed in the paired records</h2>
+<p>In both Ada reports, STATUS changed at the RECONF position alone.
+All four OPT positions stayed off. T is a Turing comparison from a different architecture.</p>
+<p class="muted">STATUS 1 means off. A change to 0 means the position is reported active.
+The totals use STATUS counts. The rows below use physical coordinates.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Before and after">
+    <table class="pairs"><thead><tr><th>Report</th><th>Position</th><th>Initial</th><th>OPT</th><th>STATUS</th>
+    </tr></thead><tbody><tr><th rowspan="3" scope="rowgroup">T · Turing · TU106<small>15 → 18 TPC</small></th><td>GPC0.TPC0</td><td><b class="OPT">OPT</b></td>
+              <td>1 → 0</td><td class="changed">1 → 0</td></tr><tr><td>GPC1.TPC0</td><td><b class="OPT">OPT</b></td>
+              <td>1 → 0</td><td class="changed">1 → 0</td></tr><tr><td>GPC2.TPC0</td><td><b class="OPT">OPT</b></td>
+              <td>1 → 0</td><td class="changed">1 → 0</td></tr><tr><th rowspan="3" scope="rowgroup">A · Ada · AD102<small>33 → 34 TPC</small></th><td>GPC6.TPC0</td><td><b class="OPT">OPT</b></td>
+              <td>1 → 1</td><td class="unchanged">1 → 1</td></tr><tr><td>GPC7.TPC0</td><td><b class="OPT">OPT</b></td>
+              <td>1 → 1</td><td class="unchanged">1 → 1</td></tr><tr><td>GPC8.TPC0</td><td><b class="REC">REC</b></td>
+              <td>0 → 0</td><td class="changed">1 → 0</td></tr><tr><th rowspan="3" scope="rowgroup">C · Ada · AD102<small>33 → 34 TPC</small></th><td>GPC4.TPC0</td><td><b class="OPT">OPT</b></td>
+              <td>1 → 1</td><td class="unchanged">1 → 1</td></tr><tr><td>GPC5.TPC0</td><td><b class="OPT">OPT</b></td>
+              <td>1 → 1</td><td class="unchanged">1 → 1</td></tr><tr><td>GPC6.TPC0</td><td><b class="REC">REC</b></td>
+              <td>0 → 0</td><td class="changed">1 → 0</td></tr></tbody></table></div>
+    <details><summary>Inspect all seven fields</summary>
+    <p>Each cell lists the earlier and later bit. A dash means the value was unavailable.</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="All fields">
+    <table class="raw"><thead><tr><th>Report · position</th><th>STATUS</th><th>OPT</th><th>RECONF</th><th>OVR</th><th>CTRL</th><th>DEFECTIVE</th><th>DISABLE_CP</th></tr></thead><tbody><tr><th>T · GPC0.TPC0</th><td>1 → 0</td><td>1 → 0</td><td>— → —</td><td>— → —</td><td>0 → 0</td><td>— → —</td><td>— → —</td></tr><tr><th>T · GPC1.TPC0</th><td>1 → 0</td><td>1 → 0</td><td>— → —</td><td>— → —</td><td>0 → 0</td><td>— → —</td><td>— → —</td></tr><tr><th>T · GPC2.TPC0</th><td>1 → 0</td><td>1 → 0</td><td>— → —</td><td>— → —</td><td>0 → 0</td><td>— → —</td><td>— → —</td></tr><tr><th>A · GPC6.TPC0</th><td>1 → 1</td><td>1 → 1</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td><td>— → —</td><td>— → —</td></tr><tr><th>A · GPC7.TPC0</th><td>1 → 1</td><td>1 → 1</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td><td>— → —</td><td>— → —</td></tr><tr><th>A · GPC8.TPC0</th><td>1 → 0</td><td>0 → 0</td><td>1 → 1</td><td>0 → 1</td><td>0 → 0</td><td>— → —</td><td>— → —</td></tr><tr><th>C · GPC4.TPC0</th><td>1 → 1</td><td>1 → 1</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td></tr><tr><th>C · GPC5.TPC0</th><td>1 → 1</td><td>1 → 1</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td></tr><tr><th>C · GPC6.TPC0</th><td>1 → 0</td><td>0 → 0</td><td>1 → 1</td><td>0 → 1</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td></tr></tbody>
+    </table></div></details>
+<p class="callout"><strong>Limits of the comparison.</strong> T lacks RECONF and protection fields.
+A lacks protection fields. Neither supplies a paired group mask.
+C has two later readings of the same state, both reporting 68 SMs through CUDA attribute 16.
+This is not a per-SM computation test.</p></section>
+<section><h2><em>03</em>Evidence and scope</h2>
+<p>These observations do not establish a universal placement rule, independent trials,
+working silicon or successful OPT recovery on Ada.</p>
+<details><summary>Source index · all 12 records</summary>
+    <p>H is a historical transcript, S a manually transcribed screenshot, and C a public pre-state.
+    M records refer to binulahi CSV rows. N records refer to nvmmonkey decode excerpts.
+    All data displayed here are embedded. External citations open only on request.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Source map">
+    <table class="raw"><thead><tr><th>ID</th><th>Mask</th><th>Enabled GPCs</th><th>Origin</th></tr></thead>
+    <tbody><tr><th>H</th><td>0x21f</td><td>5 6 7 8 10 11</td><td>historical text</td></tr><tr><th>S</th><td>0x03f</td><td>6 7 8 9 10 11</td><td>manual transcription</td></tr><tr><th>C</th><td>0x90f</td><td>4 5 6 7 9 10</td><td>pre_ssdiag_0.9.12-ad102.1</td></tr><tr><th>M1</th><td>0x03f</td><td>6 7 8 9 10 11</td><td><a href="https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_gpc.csv#L2-L13" rel="noreferrer">per_gpc.csv L2–13</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_die.csv#L2" rel="noreferrer">per_die.csv L2</a></td></tr><tr><th>M2</th><td>0x3c9</td><td>1 2 4 5 10 11</td><td><a href="https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_gpc.csv#L14-L25" rel="noreferrer">per_gpc.csv L14–25</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_die.csv#L3" rel="noreferrer">per_die.csv L3</a></td></tr><tr><th>M3</th><td>0x05f</td><td>5 7 8 9 10 11</td><td><a href="https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_gpc.csv#L26-L37" rel="noreferrer">per_gpc.csv L26–37</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_die.csv#L4" rel="noreferrer">per_die.csv L4</a></td></tr><tr><th>M4</th><td>0x05f</td><td>5 7 8 9 10 11</td><td><a href="https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_gpc.csv#L38-L49" rel="noreferrer">per_gpc.csv L38–49</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/e9ba354b4056525ecb3665e7beada29d8d8b7cc1/map/per_die.csv#L5" rel="noreferrer">per_die.csv L5</a></td></tr><tr><th>N3</th><td>0x03f</td><td>6 7 8 9 10 11</td><td><a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/decode.txt#L241-L249" rel="noreferrer">decode.txt L241–249</a> · <a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/summary.md#L9" rel="noreferrer">summary.md L9</a></td></tr><tr><th>N4</th><td>0x03f</td><td>6 7 8 9 10 11</td><td><a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/decode.txt#L126-L134" rel="noreferrer">decode.txt L126–134</a> · <a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/summary.md#L10" rel="noreferrer">summary.md L10</a></td></tr><tr><th>N5</th><td>0x81f</td><td>5 6 7 8 9 10</td><td><a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/decode.txt#L206-L214" rel="noreferrer">decode.txt L206–214</a> · <a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/summary.md#L11" rel="noreferrer">summary.md L11</a></td></tr><tr><th>N6</th><td>0x03f</td><td>6 7 8 9 10 11</td><td><a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/decode.txt#L90-L98" rel="noreferrer">decode.txt L90–98</a> · <a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/summary.md#L12" rel="noreferrer">summary.md L12</a></td></tr><tr><th>N7</th><td>0x837</td><td>3 6 7 8 9 10</td><td><a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/decode.txt#L159-L167" rel="noreferrer">decode.txt L159–167</a> · <a href="https://github.com/nvmmonkey/ad102-fuse-map/blob/5579f71a637ac442b36b5fc9d8a1543d4d6780f5/results/summary.md#L13" rel="noreferrer">summary.md L13</a></td></tr></tbody></table></div>
+    <p>Transition sources</p><ul>
+    <li>T · <a href="https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/tu106-1f11-windows-tpc-1225/README.md#L22-L36" rel="noreferrer">TU106 community excerpt, lines 22–36</a></li>
+    <li>A · <code>experiments/community-a.json</code></li>
+    <li>C · <code>references/community/c-paired.json</code></li></ul></details></section>
+<footer>AD102 · OFFLINE REPORT <span>layouts.json &nbsp; / &nbsp; status-transitions.json</span></footer>
+</main></body></html>

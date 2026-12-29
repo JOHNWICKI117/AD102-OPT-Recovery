@@ -1,0 +1,116 @@
+{
+  "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8189344115",
+  "comment_date_utc": "2026-12-29T14:48:54Z",
+  "reviewed_utc": "2026-12-29 16:11:42 UTC",
+  "scope": "只读脱敏摘录，非本机数据。行号从 1 起，哈希覆盖原始 HTTP 附件。",
+  "gpu": {
+    "die": "AD102",
+    "pci_id": "10de:2689",
+    "subsystem": "15007377",
+    "vbios": "95.02.6c.00.8b",
+    "driver": "582.99"
+  },
+  "association": "同一份双卡报告，按目标 BDF 一致性对齐，移除具体 BDF、用户信息和系统标识。",
+  "limitations": [
+    "CUDA attribute 16 是驱动属性查询，未见 SM-ID 作业覆盖或 CPU 逐项校验。",
+    "同一实验的两版后态读回不可视为独立成功。"
+  ],
+  "files": [
+    {
+      "role": "pre_ssdiag_0.9.12-ad102.1",
+      "url": "https://github.com/user-attachments/files/36971529/preflight-20261229-214323-ssdiag-readonly.txt",
+      "sha256": "a137562aa6baabb0df3e42b77398a7b1bff0fdbc73549c608aa2bfc61ba5fcbf",
+      "bytes": 57153,
+      "target_bdf_match": true,
+      "lines_1based": [639,653,654,655,656,672,673],
+      "raw": {
+        "STATUS": [63,63,63,63,1,1,1,0,63,0,0,63],
+        "OPT": [63,63,63,63,1,1,0,0,63,0,0,63],
+        "CTRL": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "DEFECTIVE": [63,0,0,0,0,0,0,0,1,0,0,63],
+        "DISABLE_CP": [40,0,0,0,0,0,0,0,1,0,0,63],
+        "RECONF": [0,0,0,0,0,0,1,0,0,0,0,0],
+        "OVR": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "STAT_GPC": 2319,
+        "OPT_GPC_DISABLE": 2319,
+        "OPT_GPC_DEFECTIVE": 2049
+      },
+      "gr_unit_tpc": 33,
+      "reported_tpc": 33,
+      "reported_sm": 66
+    },
+    {
+      "role": "pre_cuda_attr16",
+      "url": "https://github.com/user-attachments/files/36971537/preflight-20261229-214323-runtime-sm.txt",
+      "sha256": "765e133bb115bf6a9a1e38faedc8c0a3ca2b92da6b61be1bd82d4d6980dc31cd",
+      "bytes": 579,
+      "target_bdf_match": true,
+      "lines_1based": [7],
+      "cuda_sm_count": 66
+    },
+    {
+      "role": "post_ssdiag_0.9.12-ad102.1",
+      "url": "https://github.com/user-attachments/files/36971536/postcheck-20261229-214345-ssdiag-readonly.txt",
+      "sha256": "bad7a4d2bfa16eba0c3514b8d074edcdff720d7c0bbbd3c7491c30b1a12d8b49",
+      "bytes": 57136,
+      "target_bdf_match": true,
+      "lines_1based": [639,653,654,655,656,672,673],
+      "raw": {
+        "STATUS": [63,63,63,63,1,1,0,0,63,0,0,63],
+        "OPT": [63,63,63,63,1,1,0,0,63,0,0,63],
+        "CTRL": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "DEFECTIVE": [63,0,0,0,0,0,0,0,1,0,0,63],
+        "DISABLE_CP": [40,0,0,0,0,0,0,0,1,0,0,63],
+        "RECONF": [0,0,0,0,0,0,1,0,0,0,0,0],
+        "OVR": [0,0,0,0,0,0,1,0,0,0,0,0],
+        "STAT_GPC": 2319,
+        "OPT_GPC_DISABLE": 2319,
+        "OPT_GPC_DEFECTIVE": 2049
+      },
+      "gr_unit_tpc": 34,
+      "reported_tpc": 34,
+      "reported_sm": 68
+    },
+    {
+      "role": "post_cuda_attr16",
+      "url": "https://github.com/user-attachments/files/36971532/postcheck-20261229-214345-runtime-sm.txt",
+      "sha256": "e8149b8dc40e80865c954fc960d1111fd02241b24f6c99100e70e93b7c33dec6",
+      "bytes": 579,
+      "target_bdf_match": true,
+      "lines_1based": [7],
+      "cuda_sm_count": 68
+    },
+    {
+      "role": "post_ssdiag_0.9.13",
+      "url": "https://github.com/user-attachments/files/36971528/postcheck-20261229-214345-ssdiag-0913-readonly.txt",
+      "sha256": "88d996a6b974a42dc54d810f781507cd9451fca5984a6d6aa376253ea37aa202",
+      "bytes": 57365,
+      "target_bdf_match": true,
+      "lines_1based": [655,669,670,671,672,688,689],
+      "raw": {
+        "STATUS": [63,63,63,63,1,1,0,0,63,0,0,63],
+        "OPT": [63,63,63,63,1,1,0,0,63,0,0,63],
+        "CTRL": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "DEFECTIVE": [63,0,0,0,0,0,0,0,1,0,0,63],
+        "DISABLE_CP": [40,0,0,0,0,0,0,0,1,0,0,63],
+        "RECONF": [0,0,0,0,0,0,1,0,0,0,0,0],
+        "OVR": [0,0,0,0,0,0,1,0,0,0,0,0],
+        "STAT_GPC": 2319,
+        "OPT_GPC_DISABLE": 2319,
+        "OPT_GPC_DEFECTIVE": 2049
+      },
+      "gr_unit_tpc": 34,
+      "reported_tpc": 34,
+      "reported_sm": 68
+    },
+    {
+      "role": "post_cuda_json",
+      "url": "https://github.com/user-attachments/files/36971535/runtime-sm-20261229-214348-result.json",
+      "sha256": "b1fe57d8c559b51ab193b549c50e45a4fb7a9c254d7bbb6aaaa4b9d40c4fcaad",
+      "bytes": 1826,
+      "target_bdf_match": true,
+      "lines_1based": [16],
+      "cuda_sm_count": 68
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "scope": "独立样本检索，非全网普查。仅公开文本和网页可核记录。",
+  "checked_utc": "2026-12-29 16:30:38 UTC",
+  "target": "AD102 / 10de:2689 / 4070 Ti SUPER",
+  "hypothesis": "按活动 GPC 的物理编号升序，前三组 TPC0 依次为两处独立 OPT 和一处独立 RECONF。",
+  "criteria": [
+    "设备身份可核且不同于已有报告",
+    "原态十二槽和组掩码齐备，允许等价逐行表",
+    "可复算 STATUS、OPT、CTRL、RECONF、OVR、DEFECTIVE、DISABLE_CP",
+    "每张卡只能计一次。版本复核、摘要、截图转录、同源报道不重复累计。"
+  ],
+  "new_eligible": 0,
+  "new_supporting": 0,
+  "new_counterexamples": 0,
+  "verdict": "无新样本，无法评价外部泛化。",
+  "search": {
+    "web_queries": [
+      "\"AD102\" \"2689\" \"STAT_GPC\" TPC",
+      "\"10de:2689\" \"GPC\" topology \"TPC\" NVIDIA",
+      "\"AD102\" \"2689\" \"DEFECTIVE\" \"GPC\" -site:github.com",
+      "\"2689\" \"GPC\" \"4070 Ti SUPER\" 拓扑 只读 读数",
+      "\"AD102\" \"4070TiSuper\" \"GPC\" 体质 屏蔽 情况 读数 统计",
+      "\"4070 Ti Super\" \"AD102\" \"GPC\" \"TPC\" 只读 拓扑 site:bilibili.com OR site:chiphell.com OR site:tieba.baidu.com",
+      "\"AD102\" \"2689\" \"GPC\" топология RTX 4070 Ti SUPER измерения",
+      "\"AD102\" \"4070 Ti Super\" карта \"TPC\" \"GPC\" скриншот маска чипа",
+      "\"4070 Ti Super\" \"AD102\" GPC TPC \"2689\" site:overclockers.ru OR site:ixbt.com OR site:forums.overclockers.ru",
+      "\"10DE:2689\" \"GPC\" site:github.com -site:github.com/physicsdolphin",
+      "\"2689\" \"AD102\" \"GPC\" \"TPC\" site:gitlab.com OR site:pastebin.com OR site:reddit.com OR site:gist.github.com",
+      "\"AD102\" \"4070 Ti SUPER\" \"TPC\" \"GPC\" \"GPC6\" GPU topology",
+      "site:overclockers.ru \"AD102\" \"4070 Ti SUPER\" чип",
+      "site:ixbt.com \"AD102\" \"4070 Ti SUPER\" процессор",
+      "site:videocardz.com AD102 4070 Ti Super 2689",
+      "site:ithome.com RTX 4070 Ti Super AD102 核心 规格",
+      "site:chiphell.com RTX 4070 Ti SUPER AD102 核心 8448 GPU-Z",
+      "site:mydrivers.com RTX 4070 Ti SUPER AD102 8448 核心",
+      "\"AD102\" \"2689\" nvdriver Fedora RTX 4070 Ti SUPER field report TPC",
+      "site:linux-hardware.org \"10de:2689\" AD102 GPU report",
+      "\"10de:2689\" \"GPC\" -site:github.com -site:githubhelp.com",
+      "site:forums.developer.nvidia.com AD102 2689 RTX 4070 Ti Super SM topology",
+      "site:forums.overclockers.ru AD102 \"2689\" GPC TPC 4070 Super",
+      "site:reddit.com \"AD102\" \"2689\" 4070 TPC topology"
+    ],
+    "github_issues": [
+      "\"10de:2689\" \"GPC\" -repo:physicsdolphin/nv-uefi-unlocker is:public",
+      "\"10de:2689\" \"TPC\" -repo:physicsdolphin/nv-uefi-unlocker is:public",
+      "\"AD102\" \"4070 Ti SUPER\" \"TPC\" in:body -repo:physicsdolphin/nv-uefi-unlocker is:public",
+      "\"10de:2689\" \"status_opt_gpc\" in:body,comments is:public",
+      "\"10de:2689\" \"STAT_GPC\" in:body,comments is:public",
+      "\"10de:2689\" \"ssdiag\" in:body,comments is:public",
+      "\"AD102\" \"4070 Ti SUPER\" \"GPC\" in:body -repo:physicsdolphin/nv-uefi-unlocker is:public",
+      "\"10de:2689\" in:body,comments \"66 SM\" -repo:physicsdolphin/nv-uefi-unlocker is:public"
+    ],
+    "github_code": [
+      "\"AD102\" \"10de:2689\" \"TPC\"",
+      "\"2689\" \"STAT_GPC\" \"AD102\"",
+      "\"2689\" \"GPC\" \"RECONF\" \"AD102\"",
+      "\"10de:2689\" \"GPC\""
+    ],
+    "cap": "每个 GitHub issue 查询最多 40 项，代码索引最多 30 项。裸数字 2689 混入同号 issue，改用完整 PCI ID。",
+    "secondary_sources": [
+      "binulahi/ad102-fuse-map",
+      "nvmmonkey/ad102-fuse-map",
+      "nvdriver/nvdriver"
+    ],
+    "uninspected": "未展开压缩附件、二进制或敏感原始材料。不可访问的页面单列。"
+  },
+  "records": [
+    {
+      "id": "F1",
+      "label": "Fedora 43 现场记录",
+      "url": "https://github.com/nvdriver/nvdriver/blob/2b310448d9d79c011ae5971d832f20125b6e7591/docs/FIELD-REPORT-rtx-4070-ti-super-ad102-fedora.md",
+      "reason": "identity_only",
+      "note": "正文给出 AD102、10de:2689 和 PMC_BOOT_0，未见逐 GPC 矩阵或七数组。",
+      "include": false
+    },
+    {
+      "id": "F2",
+      "label": "上游 #205",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/205",
+      "reason": "identity_only",
+      "note": "正文给出 10de:2689，13 条评论未检出完整拓扑所需的关键字段。",
+      "include": false
+    },
+    {
+      "id": "F3",
+      "label": "社区用户 #3",
+      "url": "https://github.com/JustAResearcher/gpu-unlock-ada/issues/3#issuecomment-6393991765",
+      "reason": "identity_only",
+      "note": "PCI 枚举确认 10de:2689，后续测试意向缺少可复算掩码。",
+      "include": false
+    },
+    {
+      "id": "F4",
+      "label": "开源项目 #112",
+      "url": "https://github.com/JustAResearcher/gpu-unlock-ada/issues/112",
+      "reason": "wrong_die",
+      "note": "同商品名，正文明确 AD103、10de:2705。GPC 关键词出现在时钟描述中。",
+      "include": false
+    },
+    {
+      "id": "F5",
+      "label": "读数征集 #2，2026-12-29 15:29 UTC",
+      "url": "https://github.com/binulahi/ad102-fuse-map/issues/2#issuecomment-8190530774",
+      "reason": "no_matrix",
+      "note": "两张卡的供样意向，未给出每卡拓扑，不能计入两例。",
+      "include": false
+    },
+    {
+      "id": "F6",
+      "label": "读数征集 #2，2026-12-14",
+      "url": "https://github.com/binulahi/ad102-fuse-map/issues/2#issuecomment-7711921869",
+      "reason": "unreviewed_archive",
+      "note": "评论提及压缩附件，未直接列出所需的七数组。此次未展开附件，不判定它是否为新样本。",
+      "include": false
+    },
+    {
+      "id": "F7",
+      "label": "投稿 #1",
+      "url": "https://github.com/nvmmonkey/ad102-fuse-map/issues/1",
+      "reason": "withdrawn",
+      "note": "正文已由作者撤回，不依据标题推导掩码。",
+      "include": false
+    },
+    {
+      "id": "F8",
+      "label": "报告 #158",
+      "url": "https://github.com/JustAResearcher/gpu-unlock-ada/issues/158",
+      "reason": "overlap_risk",
+      "note": "引用同一公开 AD102 映射材料，缺乏与既有资料独立的证据。",
+      "include": false
+    },
+    {
+      "id": "F9",
+      "label": "同商品名 #390",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/390",
+      "reason": "wrong_die",
+      "note": "明确 10de:2705、AD103。",
+      "include": false
+    },
+    {
+      "id": "F10",
+      "label": "AD102 4090D #385",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/385",
+      "reason": "wrong_sku",
+      "note": "其他 AD102 SKU，57/72 TPC，与 2689 目标不同。",
+      "include": false
+    },
+    {
+      "id": "F11",
+      "label": "上游 #237",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237",
+      "reason": "known",
+      "note": "此前已分析 A、B、C 三条报告，后态、引用和发行说明不作为新样本。",
+      "include": false
+    },
+    {
+      "id": "F12",
+      "label": "已知的 2689 汇总 #328",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/328",
+      "reason": "known",
+      "note": "此前已分析的五份 2689 汇总，与 #237 的映射交叉核对重合。",
+      "include": false
+    },
+    {
+      "id": "F13",
+      "label": "板卡报道 · 英文 · 2024-06-26",
+      "url": "https://videocardz.com/newz/colorful-confirms-geforce-rtx-4070-ti-super-with-ad102-gpus",
+      "reason": "sku_only",
+      "note": "Colorful 采用 AD102 的消息，未见逐卡矩阵。",
+      "include": false
+    },
+    {
+      "id": "F14",
+      "label": "板卡报道 · 俄文 · 2024-06-25",
+      "url": "https://www.ixbt.com/news/2024/06/25/rtx-4090-rtx-4070-ti-super-msi-ventus-3x-black.html",
+      "reason": "sku_only",
+      "note": "iXBT 报道 MSI AD102-225-A1 版本，未见逐卡矩阵。",
+      "include": false
+    },
+    {
+      "id": "F15",
+      "label": "板卡报道 · 中文 · 2024-07-04",
+      "url": "https://www.ithome.com/0/779/514.htm",
+      "reason": "sku_only",
+      "note": "IT之家报道零售型号和芯片变化，未见逐卡矩阵。",
+      "include": false
+    },
+    {
+      "id": "F16",
+      "label": "板卡报道 · 中文 · 2024-06-26",
+      "url": "https://www.ithome.com/0/777/897.htm",
+      "reason": "sku_only",
+      "note": "援引英文 Colorful 消息，非独立设备记录。",
+      "include": false
+    },
+    {
+      "id": "F17",
+      "label": "俄文新闻候选",
+      "url": "https://overclockers.ru/blog/Politika/show/165443/Colorful-vozvraschaetsya-s-RTX-4070-Ti-SUPER-iGame-Vulcan-V2-videokarta-na-chipe-AD102",
+      "reason": "not_accessed",
+      "note": "网页工具未返回全文，不判断原页是否含矩阵。",
+      "include": false
+    },
+    {
+      "id": "F18",
+      "label": "Fedora 讨论 192202",
+      "url": "https://discussion.fedoraproject.org/t/nvidia-drivers-for-fedora-44-black-screen-after-boot/192202",
+      "reason": "not_accessed",
+      "note": "检索摘要，正文无法打开。",
+      "include": false
+    },
+    {
+      "id": "F19",
+      "label": "Fedora 讨论 192324",
+      "url": "https://discussion.fedoraproject.org/t/bug-report-for-fedora-44-computer-sleep-disconnects-main-monitor/192324",
+      "reason": "not_accessed",
+      "note": "检索摘要，正文无法打开。",
+      "include": false
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "retrieved_at_utc": "2026-12-29 16:11:21 UTC",
+  "repository": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+  "default_head": "3a2144d24ebd7118f0087cd62a22d58d1f9511b3",
+  "head_committed_utc": "2026-12-29T11:55:20Z",
+  "scope": "公开帖子、评论、发布和仓库文本快照。只按证据范围判断，非全量爬取。",
+  "search": [
+    {
+      "type": "issues",
+      "query": "2689",
+      "sort": "updated desc",
+      "cap": 40,
+      "results": 4
+    },
+    {
+      "type": "issues",
+      "query": "3080",
+      "sort": "updated desc",
+      "cap": 40,
+      "results": 38
+    },
+    {
+      "type": "issues",
+      "query": "AD102 TPC",
+      "sort": "updated desc",
+      "cap": 40,
+      "results": 23
+    },
+    {
+      "type": "issues",
+      "query": "updated:>=2026-12-28",
+      "sort": "updated desc",
+      "cap": 40,
+      "results": 28
+    },
+    {
+      "type": "prs",
+      "query": "updated:>=2026-12-20",
+      "sort": "updated desc",
+      "cap": 40,
+      "results": 9
+    }
+  ],
+  "comments_checked": [
+    {
+      "issue": 237,
+      "count": 125
+    },
+    {
+      "issue": 328,
+      "count": 3
+    },
+    {
+      "issue": 368,
+      "count": 17
+    },
+    {
+      "issue": 169,
+      "count": 33
+    },
+    {
+      "issue": 398,
+      "count": 2
+    },
+    {
+      "issue": 385,
+      "count": 0
+    },
+    {
+      "issue": 404,
+      "count": 0
+    },
+    {
+      "issue": 390,
+      "count": 4
+    },
+    {
+      "issue": 373,
+      "count": 2
+    }
+  ],
+  "strength": {
+    "强": "已核与该条主张对应的原始数列或配对结果。结论仅及已核数据。",
+    "中": "有表格、日志片段或结构化对照，关键证据仍不完备。",
+    "弱": "自述，缺独立复算材料。"
+  },
+  "dedup": "同一帖的重复引用、PR、归档和发布只计作一个报告链。主机和卡数量无从确认，不估计成功率。",
+  "sources": [
+    {
+      "id": "A",
+      "date_utc": "2026-12-28T15:43:01Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8155594357",
+      "strength": "中",
+      "scope": "2689 · GPC8",
+      "observation": "组掩码 0x03f。GPC8.TPC0 的 REC 变化，33→34 TPC。GPC6/7.TPC0 的 OPT 仍然存在。",
+      "limit": "厂态为摘要。后态有寄存器矩阵和 GPU-Z，无完整 CPU 校验。rc6 和归档为同一记录。",
+      "archive": [0,1]
+    },
+    {
+      "id": "B",
+      "date_utc": "2026-12-29T11:58:02Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8184695903",
+      "strength": "弱",
+      "scope": "2689 · GPC7",
+      "observation": "自述组掩码 0x21f，GPC7.TPC0 对应 66→68 SM，五轮采样 68 个 SM，2,621,440 项、0 不符。GPC5/6.TPC0 的 OPT 仍存在。",
+      "limit": "无公开可复算的成对日志或校验输出，无法认定为本机或独立复现。",
+      "archive": []
+    },
+    {
+      "id": "C",
+      "date_utc": "2026-12-29T14:48:54Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8189344115",
+      "strength": "强",
+      "scope": "2689 · GPC6",
+      "observation": "同一 BDF 前后组掩码均为 0x90f，GPC6.TPC0 从 REC 到 ON，33→34 TPC。CUDA 属性 66→68。GPC4/5.TPC0 的 OPT 仍存在。",
+      "limit": "6 个附件为同一组数据。两版后态诊断与属性 JSON 均不能代替实际 SM ID 或数值校验。",
+      "archive": []
+    },
+    {
+      "id": "M",
+      "date_utc": "2026-12-06T23:07:44Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/328",
+      "strength": "中",
+      "scope": "2689 · 多样性",
+      "observation": "作者汇总 5 张 2689 与 2 张 2684，板卡间组禁用分布不同。",
+      "limit": "与 #237 评论 8149686555 的 7 份公开 dump 重叠，不估算样本总量。",
+      "archive": []
+    },
+    {
+      "id": "N",
+      "date_utc": "2026-12-29T08:43:55Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/385",
+      "strength": "中",
+      "scope": "4090D · 其他 AD102",
+      "observation": "展示 57/72 TPC，114/144 SM，9 个黄色 OFF，0 REC，另有 6 个整组关闭。",
+      "limit": "局部矩阵，无前后成对 CUDA 验证。",
+      "archive": []
+    },
+    {
+      "id": "T",
+      "date_utc": "2026-12-28T17:41:37Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8158901444",
+      "strength": "中",
+      "scope": "2684 · 正确性报告",
+      "observation": "自述 128→130 SM，逐 SM 检查 10 分钟零错。",
+      "limit": "缺完整后态日志和原始检查输出，型号与目标不同。",
+      "archive": [5]
+    },
+    {
+      "id": "G1",
+      "date_utc": "2026-12-28T16:19:15Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/368",
+      "strength": "中",
+      "scope": "2206 · FE 10 GB",
+      "observation": "组 4 关闭，组内 TPC3 标记 DEF。GPC0/1.TPC0 各为黄色 OFF，34/42 TPC，68/84 SM。",
+      "limit": "同一讨论内评论 8159640172 报告数量未变，不重复累计。",
+      "archive": []
+    },
+    {
+      "id": "G2",
+      "date_utc": "2026-12-29T12:05:08Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/169#issuecomment-8184875548",
+      "strength": "中",
+      "scope": "2206 · 10 GB",
+      "observation": "GPC0 关闭，GPC1/2.TPC0 关闭。GPC6 RECONF 记录 0x00010301。",
+      "limit": "超出六位字段，GPC6 的 RECONF 归因应保留未知。",
+      "archive": []
+    },
+    {
+      "id": "G3",
+      "date_utc": "2026-12-29T15:32:34Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/404",
+      "strength": "中",
+      "scope": "2206 · 10 GB",
+      "observation": "GPC1 关闭，GPC0/2.TPC0 关闭，报告 34→34 TPC、68→68 SM。",
+      "limit": "公开诊断附件为 0.8.24。不能把其他性能状态当作 SM 增加。",
+      "archive": []
+    },
+    {
+      "id": "G4",
+      "date_utc": "2026-12-29T13:12:08Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/368#issuecomment-8186629844",
+      "strength": "中",
+      "scope": "2216 · 10 GB LHR",
+      "observation": "GPC0 整组关闭，GPC1/2.TPC0 两个 OPT。GR 合计 34 TPC，68 SM。",
+      "limit": "GPC6 报告 0x00010301，末槽 RECONF 不作有效解释。",
+      "archive": []
+    },
+    {
+      "id": "G5",
+      "date_utc": "2026-12-29T03:35:50Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/375",
+      "strength": "强",
+      "scope": "220a · 12 GB，机群第 14 卡",
+      "observation": "GPC1 整组 6 个 DEF，GPC0.TPC0 黄色 OFF。35 TPC，70 SM。完整只读扫描同秒记录 Xid 62/154。",
+      "limit": "原始拓扑可核。Xid 事件为报告者陈述，未证实因果。",
+      "archive": [2,6]
+    },
+    {
+      "id": "G6",
+      "date_utc": "2026-12-29T05:58:34Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/368#issuecomment-8176097187",
+      "strength": "中",
+      "scope": "220a · 12 GB",
+      "observation": "报告 GPC1 整组 DEF，GPC0.TPC0 关闭，35 TPC、70 SM。",
+      "limit": "自述板卡标识不同于机群第 14 卡。只作同型布局旁证。",
+      "archive": []
+    },
+    {
+      "id": "G7",
+      "date_utc": "2026-12-29T14:12:01Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/368#issuecomment-8188290648",
+      "strength": "中",
+      "scope": "3080 · 12 GB，Palit",
+      "observation": "GPC5 整组关闭，GPC0.TPC1 标记 DEF，按 STATUS 推算 35 TPC、70 SM。",
+      "limit": "原文未明确 PCI ID。GPC6 RECONF 超宽。",
+      "archive": []
+    },
+    {
+      "id": "G8",
+      "date_utc": "2026-12-17T08:45:11Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/346",
+      "strength": "中",
+      "scope": "2206 与 2216 · 双卡",
+      "observation": "有 FP16、BF16 吞吐量数据。",
+      "limit": "无同卡锁定对照和系统内拓扑读回。",
+      "archive": [3]
+    },
+    {
+      "id": "X1",
+      "date_utc": "2026-12-29T10:53:42Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/390",
+      "strength": "中",
+      "scope": "2705 · 排除",
+      "observation": "同商品名 4070 Ti SUPER，明确为 AD103，不能并入 AD102。",
+      "limit": "文件名不足以判断型号。",
+      "archive": []
+    },
+    {
+      "id": "X2",
+      "date_utc": "2026-12-29T05:50:26Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/379",
+      "strength": "中",
+      "scope": "2730 · 稳定性反例",
+      "observation": "同一台 AD103 第一次出现 TDR，第二次 bugcheck，第三次观察 67 分钟未报错。",
+      "limit": "PR #378、#380 与归档对应同一报告，短测无错不能代表长期稳定。",
+      "archive": [4]
+    }
+  ],
+  "archive": [
+    {
+      "index": 0,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue237-2689-gpc8-ovr-race-1228/README.md",
+      "git_blob_sha1": "e3bb968411bbe3fdf54c9e02739922531014ae6f"
+    },
+    {
+      "index": 1,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue237-2689-gpc8-ovr-race-1228/AD102_post_unlock.txt",
+      "git_blob_sha1": "213f3b1f1c6cf87bd2ceb145254b7cc77de57b85"
+    },
+    {
+      "index": 2,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/fleet-tpc-tally/README.md",
+      "git_blob_sha1": "f9d5c29df9f6d697403a4e982ab9de7c8d25eea9"
+    },
+    {
+      "index": 3,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue346-dual-3080-2206-2216/README.md",
+      "git_blob_sha1": "3c04ee5e40116d962c025d73559e287fb9e9f522"
+    },
+    {
+      "index": 4,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/ad103-2730-ovr-race-1229/README.md",
+      "git_blob_sha1": "5ee83c2c353cb613fc8ea77c30a30455026817c1"
+    },
+    {
+      "index": 5,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue237-2684-4090-ovr-gpc1-1228/README.md",
+      "git_blob_sha1": "b34c1a91e0332f88bbf90be50294ca01c69674f7"
+    },
+    {
+      "index": 6,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/fleet-tpc-tally/220a-full-redacted.txt",
+      "git_blob_sha1": "df9a2bf9c9fc2b0783fc0743466a6e1289b19d2a"
+    },
+    {
+      "index": 7,
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/8x4090-fuserows/README.md",
+      "git_blob_sha1": "d4ee62e1e0f08effd04211ccb0ad2febd6e92ae6"
+    }
+  ],
+  "other": {
+    "discussion_358": "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/358",
+    "release": "https://github.com/physicsdolphin/nv-uefi-unlocker/releases/tag/v2.3.0-rc6",
+    "release_index": "https://github.com/physicsdolphin/nv-uefi-unlocker/releases",
+    "same_layout_2206": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/368#issuecomment-8159640172",
+    "map": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8149686555",
+    "other_3080Ti": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/169#issuecomment-8184263852",
+    "diagnostic_pr": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/405",
+    "C": "community/c-paired.json",
+    "G3": {
+      "url": "https://github.com/user-attachments/files/36973015/ssdiag.txt",
+      "sha256": "1b1777045419198556f88af103815427415d473b8badb4f7f5133014f518150b",
+      "ssdiag": "0.8.24",
+      "status_first_7": [1,63,1,0,0,0,0],
+      "gpc_mask": "0x02",
+      "reported_tpc": 34
+    }
+  }
+}

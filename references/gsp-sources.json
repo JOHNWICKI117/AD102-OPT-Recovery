@@ -1,0 +1,99 @@
+{
+  "project": "NVIDIA/open-gpu-kernel-modules",
+  "tag": "620.85.02",
+  "commit": "f6913565e860631c94879f463d0f3e0a7e7da9e2",
+  "checked_public_files": [
+    {
+      "path": "README.md",
+      "blob_sha": "c0ba47dd69197e564d5beda572b68eba4afe835a",
+      "commit_matches": true,
+      "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/README.md",
+      "not_found_in_text": [
+        "resense",
+        "fuse_shadow",
+        "shadow_fuse",
+        "OPT_TPC",
+        "OPT_GPC"
+      ]
+    },
+    {
+      "path": "src/nvidia/src/kernel/gpu/gpu.c",
+      "blob_sha": "d1473ae3516c14214339adfff22eb0b15cbf54af",
+      "commit_matches": true,
+      "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/src/nvidia/src/kernel/gpu/gpu.c",
+      "not_found_in_text": [
+        "resense",
+        "fuse_shadow",
+        "shadow_fuse",
+        "OPT_TPC",
+        "OPT_GPC"
+      ]
+    },
+    {
+      "path": "src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c",
+      "blob_sha": "3868e6891b576a8344f4452e0e7411266a8e877c",
+      "commit_matches": true,
+      "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c",
+      "not_found_in_text": [
+        "resense",
+        "fuse_shadow",
+        "shadow_fuse",
+        "OPT_TPC",
+        "OPT_GPC"
+      ]
+    },
+    {
+      "path": "src/nvidia/src/kernel/gpu/gr/kernel_graphics.c",
+      "blob_sha": "967e8edeb24cff15a379abdf3d5d571febd88bed",
+      "commit_matches": true,
+      "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/src/nvidia/src/kernel/gpu/gr/kernel_graphics.c",
+      "not_found_in_text": [
+        "resense",
+        "fuse_shadow",
+        "shadow_fuse",
+        "OPT_TPC",
+        "OPT_GPC"
+      ]
+    },
+    {
+      "path": "src/nvidia/src/kernel/gpu/gr/kernel_graphics_manager.c",
+      "blob_sha": "6f00cf8f96e846f8d0bc1688dda7bac045bbfde0",
+      "commit_matches": true,
+      "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/src/nvidia/src/kernel/gpu/gr/kernel_graphics_manager.c",
+      "not_found_in_text": [
+        "resense",
+        "fuse_shadow",
+        "shadow_fuse",
+        "OPT_TPC",
+        "OPT_GPC"
+      ]
+    },
+    {
+      "path": "src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080internal.h",
+      "blob_sha": "ac0d4d9168b5f35e17ad0400cd5efb1ac472fba3",
+      "commit_matches": true,
+      "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080internal.h",
+      "not_found_in_text": [
+        "resense",
+        "fuse_shadow",
+        "shadow_fuse",
+        "OPT_TPC",
+        "OPT_GPC"
+      ]
+    },
+    {
+      "path": "src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080gr.h",
+      "blob_sha": "e3342de84a44c916b55b7865212ec6e4c18d1eb8",
+      "commit_matches": true,
+      "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080gr.h",
+      "not_found_in_text": [
+        "resense",
+        "fuse_shadow",
+        "shadow_fuse",
+        "OPT_TPC",
+        "OPT_GPC"
+      ]
+    }
+  ],
+  "scope": "Search of listed public files only. No firmware offset or runtime claim. ASCII terms case insensitive."
+}

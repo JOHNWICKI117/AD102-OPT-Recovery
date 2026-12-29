@@ -1,0 +1,60 @@
+{
+  "summary": {
+    "die": "AD102",
+    "revision": "0xa1",
+    "driver": "621.24",
+    "subsystem": "41621458",
+    "vbios": "95.02.6c.00.32",
+    "rt": 66,
+    "tensor": 264,
+    "nvapi_cores": 8448,
+    "nvapi_subpipes": 33,
+    "cuda_sm": 66,
+    "cuda_cc": [
+      8,
+      9
+    ],
+    "cuda_threads_per_sm": 1536,
+    "cuda_warp": 32,
+    "node_mask": 1,
+    "nvml_core_count": 8448,
+    "nvml_core_rc": 0,
+    "bar1_bytes": 17179869184,
+    "graphics": {
+      "vendor": "10DE",
+      "device": "2689",
+      "vk_api": "1.4.357",
+      "vk_sm_count": 66,
+      "vk_warps_per_sm": 48,
+      "vk_node_mask": 1,
+      "dxgi_subsys": "41621458",
+      "dxgi_rev": 161,
+      "dxgi_vram_bytes": 16841179136,
+      "d3d_create": "00000000",
+      "d3d_core": "app",
+      "d3d_node_count": 1,
+      "options16": "00000000",
+      "gpu_upload_heaps": false,
+      "d3d_total_lanes": 8448,
+      "d3d_min_wave": 32,
+      "d3d_max_wave": 32,
+      "dxgi_matched": true,
+      "local_heaps": [
+        {
+          "bytes": 16841179136,
+          "host_visible_type": true
+        }
+      ]
+    },
+    "os_d3d_core": "system",
+    "os_options16": "80070057",
+    "os_gpu_upload_heaps": null,
+    "attributed_physical_gpcs": null,
+    "current_masks": null,
+    "confirmed_recovery": false
+  },
+  "run": 2,
+  "equal_live_luid": true,
+  "equal_live_uuid": true,
+  "uuid_matches_early_smi": true
+}
