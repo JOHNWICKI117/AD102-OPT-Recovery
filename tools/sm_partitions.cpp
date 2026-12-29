@@ -65,6 +65,7 @@ static constexpr char ptx[]=R"PTX(.version 8.0
 struct Sample { unsigned index, entry, exit; float value; };
 static_assert(sizeof(Sample)==16);
 #include "green_math.hpp"
+#include "bound_probe.hpp"
 static void sample(CUfunction fn,CUdeviceptr mem,CUstream stream,int part,uint32_t cid,unsigned seed) {
     const unsigned blocks=(part<0 || part>=100)?2048u:256u;
     std::vector<Sample> out(blocks*32);
@@ -106,6 +107,14 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
     MathFiles files;
     CUmodule math_module{};
     CUfunction math_fn{};
+#ifdef AD102_BOUND
+    CUmodule observer{};
+    CUfunction read_label{};
+    if(mode=="bound") {
+        CUDA_OK(cuModuleLoadData,&observer,affinity_image);
+        CUDA_OK(cuModuleGetFunction,&read_label,observer,"observe");
+    }
+#endif
     const bool arithmetic=mode=="math" || mode=="precision";
     if (arithmetic) {
         files.open(subdir);
@@ -140,6 +149,9 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
         CUDA_OK(cuStreamGetDevResource,stream,&current,CU_DEV_RESOURCE_TYPE_SM);
         if(current.sm.smCount!=2*selected.size()) throw std::runtime_error("unexpected stream SM count");
         sample(fn,mem,stream,i,cid,100+step);
+#ifdef AD102_BOUND
+        if (mode=="bound") measure_label(read_label,mem,stream,unsigned(i),cid);
+#endif
         if (arithmetic) files.launch(math_fn,mem,stream,unsigned(i));
         CUDA_OK(cuStreamDestroy,stream);
         CUDA_OK(cuGreenCtxDestroy,green);
@@ -147,6 +159,9 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
     sample(fn,mem,nullptr,-2,0,71);
     CUDA_OK(cuMemFree,mem);
     if (math_module) CUDA_OK(cuModuleUnload,math_module);
+#ifdef AD102_BOUND
+    if (observer) CUDA_OK(cuModuleUnload,observer);
+#endif
     CUDA_OK(cuModuleUnload,module);
     CUDA_OK(cuCtxSetCurrent,nullptr);
     CUDA_OK(cuDevicePrimaryCtxRelease,dev);
@@ -160,8 +175,12 @@ int main(int argc, char** argv) try {
     const std::string mode(argv[1]);
     const bool arithmetic=mode=="math" || mode=="precision";
     if (arithmetic!=(argc==5)) return 2;
-    if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse" && mode!="pooled" && !arithmetic) return 2;
-    if (mode=="trace" || mode=="reverse" || mode=="pooled" || arithmetic) {
+    bool bound=false;
+#ifdef AD102_BOUND
+    bound=(mode=="bound");
+#endif
+    if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse" && mode!="pooled" && !arithmetic && !bound) return 2;
+    if (mode=="trace" || mode=="reverse" || mode=="pooled" || arithmetic || bound) {
         wchar_t path[4096]{};
         DWORD chars=GetFullPathNameW(L"references/downloads/cuda-13.5.76/bin/x86_64/cupti64_13.dll",4096,path,nullptr);
         if (!chars || chars>=4096) return 3;

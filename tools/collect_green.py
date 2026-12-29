@@ -39,8 +39,8 @@ def check_signatures():
     subprocess.run([str(SYS/'WindowsPowerShell/v1.0/powershell.exe'),'-NoProfile','-NonInteractive',
                     '-Command',cmd],cwd=ROOT,check=True,timeout=60)
 
-def prepare():
-    exe,record=build()
+def prepare(bound=False):
+    exe,record=build(bound)
     check_signatures()
     require(not list(exe.parent.glob('*.dll')),'unexpected app-local driver')
     require(digest(SDK/'bin/x86_64/cupti64_13.dll')==record['headers']['bin/x86_64/cupti64_13.dll'],'tracer changed')
@@ -105,7 +105,7 @@ def capture(mode,bdf,expected,compiled,binding):
 
 def run(mode,bdf,expected):
     bdf=normalize(bdf)
-    compiled=prepare()
+    compiled=prepare(mode=='bound')
     binding=api_calls(bdf)
     check_device(binding[0],expected)
     if mode!='suite':
@@ -128,7 +128,7 @@ def run(mode,bdf,expected):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('info','suite','math','precision',*MODES))
+    parser.add_argument('mode',choices=('info','suite','math','precision','bound',*MODES))
     parser.add_argument('bdf')
     parser.add_argument('--expect-sm',type=int,choices=(66,68),default=66,
                         help='required device observation, never configures the GPU')

@@ -6,6 +6,14 @@
 
 [Explore the offline HTML comparison](research/evidence.html) · [13 intermittent matrix checks](benchmarks/repeatability.md)
 
+## Direct affinity observations on one AD102
+
+**All 33 logical TPCs now have a measured affinity label and a pair of scheduled SM IDs.** The six labels from `SR_AFFINITY` agree with all 24 timing measurements. A separate run matched all 33 triples again in one process using CUPTI and the same CUDA stream per allocation. These labels describe visible units. Both historical physical masks remain compatible with the measured counts.
+
+在本机直接读到六个亲和性值，和时钟分组、CUPTI 分配、逐组实际执行三方面一致。仍为 66 个 SM，尚无黄色 OPT 恢复证据。
+
+[Report / 实验报告](research/affinity.md) · [Interactive HTML / 交互图](research/affinity.html) · [Lane-level replay](experiments/affinity.json) · [Single-process check](experiments/affinity-bound.json)
+
 ## Six groups measured from independent SM clock samples
 
 **24 of 24 launches returned the same six groups** on this AD102. A timing-only reconstruction found three sets of 10 SMs and three sets of 12. We then joined those sets to the previously recorded CUPTI labels. In ascending logical TPC order the group lengths are **5, 5, 5, 6, 6, 6**. The comparison `(SM ID // 2) % 6` correctly predicted group membership for all 2,145 unordered pairs of SM IDs. The timing observations leave the physical GPC numbers unknown.
