@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from build_green import build, ROOT, digest
 from consensus import normalize, api_calls
 from green_sdk import SDK
@@ -64,7 +65,17 @@ def capture(mode,bdf,expected,compiled,binding):
     env=dict(os.environ)
     env.update(PATH=str(SYS),CUDA_MODULE_LOADING="LAZY")
     require(digest(exe)==record['exe_sha256'],"probe changed")
-    proc=subprocess.run([str(exe),mode,bdf,str(expected)],capture_output=True,timeout=22,env=env,cwd=ROOT)
+    args=[str(exe),mode,bdf,str(expected)]
+    if mode=='math':
+        sys.path.insert(0,str(ROOT))
+        from benchmarks.partition_math import make_inputs
+        with (folder/'input.bin').open('xb') as file:
+            for part in range(expected//2):
+                data,_=make_inputs(part)
+                require(data.shape==(256,32,8) and data.dtype.str=='<u4','input layout mismatch')
+                file.write(data.tobytes())
+        args.append(folder.relative_to(ROOT).as_posix())
+    proc=subprocess.run(args,capture_output=True,timeout=22,env=env,cwd=ROOT)
     (folder/'output.jsonl').write_bytes(proc.stdout)
     (folder/'stderr.txt').write_bytes(proc.stderr)
     print(folder,proc.returncode,proc.stderr.decode(errors="replace")[:290])
@@ -74,6 +85,8 @@ def capture(mode,bdf,expected,compiled,binding):
     meta=dict(before=pre,after=post,build=record,mode=mode,output_sha256=digest(folder/'output.jsonl'),
               same_adapter=(after,token,luid2)==binding and pre['driver']==post['driver'],
               rc=proc.returncode)
+    if mode=='math' and proc.returncode==0:
+        meta['io_sha256']={name:digest(folder/name) for name in ('input.bin','output.bin')}
     (folder/'meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf-8')
     require(proc.returncode==0 and meta['same_adapter'] and 0<post['temp_c']<65,"run incomplete")
     rows=[json.loads(line) for line in proc.stdout.splitlines()]
@@ -82,6 +95,11 @@ def capture(mode,bdf,expected,compiled,binding):
     trace=[row for row in rows if 'activity' in row]
     print('jobs',len(jobs),'traces',len(trace))
     if trace: print(rows[-1])
+    if mode=='math':
+        from replay_partition_math import from_capture, replay, save
+        evidence=from_capture(folder)
+        print('Reconstructed',replay(evidence))
+        save(evidence,folder/'math.json')
     return folder
 
 def run(mode,bdf,expected):
@@ -109,7 +127,7 @@ def run(mode,bdf,expected):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('info','suite',*MODES))
+    parser.add_argument('mode',choices=('info','suite','math',*MODES))
     parser.add_argument('bdf')
     parser.add_argument('--expect-sm',type=int,choices=(66,68),default=66,
                         help='required device observation, never configures the GPU')

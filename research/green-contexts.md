@@ -28,6 +28,12 @@ The trace uses [NVIDIA CUPTI GreenContext3](https://docs.nvidia.com/cupti/api/st
 
 Each process also ran two whole-device controls. Each control saw all 66 SM IDs. Across 113 launches, 1,728,512 thread outputs were compared against exact CPU values, including 1,204,224 from selected partitions. A thread computes one FP32 fused multiply-add on a small integer derived from its index and seed. We checked its index, result, and two samples of [PTX %smid](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#special-registers-smid). The output and index checks found zero discrepancies. The two sampled IDs never differed. They cannot exclude migration between reads. These are short functional checks, not a sustained load, performance benchmark or test of disabled units.
 
+## Second sweep
+
+The [second four-process sweep](../experiments/green-repeat.json) checked the selected adapter's identity and CUDA LUID in memory across all four runs as well as within each run. It used [this version](https://github.com/JOHNWICKI117/AD102-OPT-Recovery/tree/cc675034f96dabd65d20621ca6d25e0d34814b04). All 33 TPC assignments and all 33 SM pairs matched the first sweep across another 113 launches. Halving an SM ID did identify the other member of its pair on this system. As a prediction of the CUPTI TPC label that calculation failed for 32 pairs. The CUPTI activities describe allocation. Execution evidence comes from the thread outputs. The [mixed arithmetic run](partition-math.md) sampled both SM IDs of each pair again.
+
+Use `python tools/collect_green.py suite BDF --expect-sm 66` to collect all modes with the added identity checks. The option `--expect-sm 68` requires a device already reporting 68 SMs and changes no device configuration. The 68-SM replay has only synthetic test coverage. On this system the precondition rejected 68. For an offline comparison use `python tools/compare_green.py experiments/green-map.json experiments/green-repeat.json`.
+
 ## Six overlapping groups as a second measurement
 
 For partition index p from 0 to 32 assign the nonzero six-bit code `1 + ((17 * p + 5) % 63)`. Launch k combines the resources whose code has bit k set. The six sizes observed were **30, 32, 36, 36, 34 and 32 SMs**. Each group comes from the same split, and a fresh CUDA resource descriptor is generated for each launch.
@@ -60,4 +66,4 @@ Keep the four run folders printed by the last four commands for replay. The firs
 
 本机 33 个逻辑 TPC 的 SM 对应关系已经逐组实测。正序和逆序各建立 33 个 CUDA 分区，按上下文编号关联本进程的 CUPTI 分配记录与实际执行线程。关闭追踪重复运行后，所有分区对应的 SM 对均未变。六次交叉分组完全不依赖前面生成的配对表，也能从出现在哪几轮中重建相同的 33 对。113 次启动共检查 1,728,512 个线程输出，FP32 结果和索引零差异。
 
-逻辑 TPC 0 实际对应 SM 30、31，逻辑 TPC 15 对应 SM 0、1。直接把 SM 编号除以二在 33 组中会错 32 组。这里的逻辑编号无法定位原始物理 GPC，亦无法说明哪个未分配单元受到哪层屏蔽。**本轮仍为 66 SM，已验证的新增 SM 为零。**
+第二轮完整复测增加了跨进程适配器身份核验，另做 113 次启动，33 对均与第一次相同。混合计算又单独记录了每个 warp 的归属。逻辑 TPC 0 实际对应 SM 30、31，逻辑 TPC 15 对应 SM 0、1。SM 编号整除二能将它们正确配对，但用所得商预测逻辑 TPC 标签会错 32 组。这里的逻辑编号无法定位原始物理 GPC。**本轮仍为 66 SM，已验证的新增 SM 为零。**

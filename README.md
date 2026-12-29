@@ -6,11 +6,15 @@
 
 [Explore the offline HTML comparison](research/evidence.html) · [13 intermittent matrix checks](benchmarks/repeatability.md)
 
+## Do the individual SM pairs return correct results?
+
+Every one of the **66 scheduled SM IDs** appeared in a mixed arithmetic test. CPU reconstruction of all 10,813,440 output bytes matched the original GPU buffer digest. The test checked 1,081,344 matrix values, 270,336 FP32 values and 540,672 FP16 components. [Experiment and limitations](research/partition-math.md) · [Warp assignments and digests](experiments/partition-math.json)
+
 ## Which SMs ran work on each logical TPC?
 
 **We measured the mapping on a 66 SM AD102.** Logical TPC 0 ran work on SMs 30 and 31. Logical TPC 15 ran work on SMs 0 and 1. On this board, integer division of the SM ID by two gives the wrong CUPTI logical TPC for **32 of 33 pairs**. Forward and reverse single-resource runs and an independent six-group reconstruction agreed for all 33 pairs. The untraced control reproduced the partition-to-SM pairing. These logical labels cannot select the physical GPC mask.
 
-[中文与英文实验报告 / Measurement report](research/green-contexts.md) · [Interactive pair map](research/logical-pairs.html) · [All four observations](experiments/green-map.json) · [Empirical ordering model](research/logical-order.md)
+[中文与英文实验报告 / Measurement report](research/green-contexts.md) · [Interactive pair map](research/logical-pairs.html) · [First sweep](experiments/green-map.json) · [Second sweep](experiments/green-repeat.json) · [Empirical ordering model](research/logical-order.md)
 
 ## What actually changed?
 
@@ -44,6 +48,7 @@ The extended tests use NumPy. The Windows adapter-binding tests run only on Wind
 ```sh
 python -m pip install numpy
 python -B tools/replay_matrix.py
+python -B tools/replay_partition_math.py --compare experiments/green-map.json --compare experiments/green-repeat.json
 python -B -m unittest discover -s tests
 ```
 

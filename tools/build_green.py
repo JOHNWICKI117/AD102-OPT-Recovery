@@ -34,6 +34,7 @@ def build():
     if 'warning C' in log:
         print(log[:600])
     return exe, dict(msvc=vc.name,windows_sdk=lib.name,headers=hashes,trace_sha256=digest(src.with_name("trace_green.hpp")),
+                     math_sha256=digest(src.with_name("green_math.hpp")),
                      source_sha256=digest(src),exe_sha256=digest(exe))
 
 if __name__=='__main__':

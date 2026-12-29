@@ -24,7 +24,9 @@ def main():
                        check=True, cwd=ROOT)
     subprocess.run([sys.executable,"-B","tools/replay_green.py","--check","--file",
                     "experiments/green-repeat.json"],check=True,cwd=ROOT)
-    print("PASS  Published numerical evidence reproduced offline")
+    subprocess.run([sys.executable,"-B","tools/compare_green.py","experiments/green-map.json",
+                    "experiments/green-repeat.json"],check=True,cwd=ROOT)
+    print("PASS  Standard-library replay complete. Use tools/replay_partition_math.py and tools/replay_matrix.py for NumPy checks.")
 
 
 if __name__ == "__main__":

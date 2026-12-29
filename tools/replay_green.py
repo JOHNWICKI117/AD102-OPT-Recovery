@@ -160,7 +160,8 @@ def main():
     summary=summarize(saved['runs'])
     require(saved['summary']==summary,'published summary differs')
     if args.local:
-        files=[p.parent for p in (ROOT/'dumps').glob('green-*/meta.json')]
+        files=[p.parent for p in (ROOT/'dumps').glob('green-*/meta.json')
+               if json.loads(p.read_bytes()).get('rc')==0]
         for mode,r in saved['runs'].items():
             require(any(extract(f)==(mode,r) for f in files if
                     json.loads((f/'meta.json').read_bytes())['build']['exe_sha256']==r['build']['exe_sha256']),

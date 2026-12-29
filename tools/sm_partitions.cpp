@@ -64,6 +64,7 @@ static constexpr char ptx[]=R"PTX(.version 8.0
 
 struct Sample { unsigned index, entry, exit; float value; };
 static_assert(sizeof(Sample)==16);
+#include "green_math.hpp"
 static void sample(CUfunction fn,CUdeviceptr mem,CUstream stream,int part,uint32_t cid,unsigned seed) {
     const unsigned blocks=(part<0 || part>=100)?2048u:256u;
     std::vector<Sample> out(blocks*32);
@@ -93,7 +94,7 @@ static void sample(CUfunction fn,CUdeviceptr mem,CUstream stream,int part,uint32
     if (bad || idx || counts.count(0xffffffffu)) throw std::runtime_error("output mismatch");
 }
 
-static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std::string& mode) {
+static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std::string& mode, const char* subdir) {
     CUcontext primary{};
     CUDA_OK(cuDevicePrimaryCtxRetain,&primary,dev);
     CUDA_OK(cuCtxSetCurrent,primary);
@@ -102,6 +103,14 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
     CUdeviceptr mem{};
     CUDA_OK(cuModuleLoadData,&module,ptx);
     CUDA_OK(cuModuleGetFunction,&fn,module,"check_partition");
+    MathFiles files;
+    CUmodule math_module{};
+    CUfunction math_fn{};
+    if(mode=="math") {
+        files.open(subdir);
+        CUDA_OK(cuModuleLoadData,&math_module,math_ptx);
+        CUDA_OK(cuModuleGetFunction,&math_fn,math_module,"partition_math");
+    }
     CUDA_OK(cuMemAlloc,&mem,2048*32*sizeof(Sample));
     sample(fn,mem,nullptr,-1,0,19);
     // In the pooled control the split outputs get distinct, nonzero six-bit
@@ -129,11 +138,13 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
         CUDA_OK(cuStreamGetDevResource,stream,&current,CU_DEV_RESOURCE_TYPE_SM);
         if(current.sm.smCount!=2*selected.size()) throw std::runtime_error("unexpected stream SM count");
         sample(fn,mem,stream,i,cid,100+step);
+        if (mode=="math") files.launch(math_fn,mem,stream,unsigned(i));
         CUDA_OK(cuStreamDestroy,stream);
         CUDA_OK(cuGreenCtxDestroy,green);
     }
     sample(fn,mem,nullptr,-2,0,71);
     CUDA_OK(cuMemFree,mem);
+    if (math_module) CUDA_OK(cuModuleUnload,math_module);
     CUDA_OK(cuModuleUnload,module);
     CUDA_OK(cuCtxSetCurrent,nullptr);
     CUDA_OK(cuDevicePrimaryCtxRelease,dev);
@@ -141,12 +152,13 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
 }
 
 int main(int argc, char** argv) try {
-    if (argc!=4) return 2;
+    if (argc<4 || argc>5) return 2;
     if (std::strcmp(argv[3],"66") && std::strcmp(argv[3],"68")) return 2;
     const int expected=std::atoi(argv[3]);
     const std::string mode(argv[1]);
-    if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse" && mode!="pooled") return 2;
-    if (mode=="trace" || mode=="reverse" || mode=="pooled") {
+    if ((mode=="math")!=(argc==5)) return 2;
+    if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse" && mode!="pooled" && mode!="math") return 2;
+    if (mode=="trace" || mode=="reverse" || mode=="pooled" || mode=="math") {
         wchar_t path[4096]{};
         DWORD chars=GetFullPathNameW(L"references/downloads/cuda-13.5.76/bin/x86_64/cupti64_13.dll",4096,path,nullptr);
         if (!chars || chars>=4096) return 3;
@@ -179,7 +191,7 @@ int main(int argc, char** argv) try {
     for (const auto& r:parts)
         if (r.sm.smCount!=2 || r.sm.smCoscheduledAlignment!=2) return 6;
     std::printf("{\"split\":%u,\"sm_each\":%u,\"alignment_each\":%u}\n",count,parts[0].sm.smCount,parts[0].sm.smCoscheduledAlignment);
-    if(mode!="info") exercise(dev,parts,mode);
+    if(mode!="info") exercise(dev,parts,mode,argc==5?argv[4]:nullptr);
     return 0;
 } catch(const std::exception &e) {
     std::fprintf(stderr,"%s\n",e.what()); return 1;
