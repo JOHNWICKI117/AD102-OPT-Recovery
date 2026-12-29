@@ -6,6 +6,12 @@
 
 [Explore the offline HTML comparison](research/evidence.html) · [13 intermittent matrix checks](benchmarks/repeatability.md)
 
+## Which SMs ran work on each logical TPC?
+
+**We measured the mapping on a 66 SM AD102.** Logical TPC 0 ran work on SMs 30 and 31. Logical TPC 15 ran work on SMs 0 and 1. On this board, integer division of the SM ID by two gives the wrong CUPTI logical TPC for **32 of 33 pairs**. Forward and reverse single-resource runs and an independent six-group reconstruction agreed for all 33 pairs. The untraced control reproduced the partition-to-SM pairing. These logical labels cannot select the physical GPC mask.
+
+[中文与英文实验报告 / Measurement report](research/green-contexts.md) · [Interactive pair map](research/logical-pairs.html) · [All four observations](experiments/green-map.json) · [Empirical ordering model](research/logical-order.md)
+
 ## What actually changed?
 
 | Paired evidence | TPC count by STATUS | Previously OPT-marked positions that became active | Previously RECONF-marked positions that became active |
@@ -15,6 +21,8 @@
 | [C · AD102, seven planes](references/community/c-paired.json) | 33 → 34 | 0 of 2 | 1 of 1 at GPC6.TPC0 |
 
 These are positions in three third-party records. They do not measure the success rate of an OPT-targeted intervention. A has no paired CUDA test. C reports 66 → 68 through a CUDA attribute. Neither demonstrates that a formerly OPT-marked TPC ran correct workloads. [The comparator](tools/paired_status.py) records observed STATUS changes before checking any model. Its tests include a synthetic change in STATUS while OPT stays set.
+
+[Earlier diagnostic A0](research/extra-pair.md) agrees on the 60 available fields with the in-experiment precheck A1. Its extra fields remain separate. In [the two-GPU report C](research/c-identity.md), CUDA and the management tool list the boards in opposite orders. Matching by bus location and device type preserves the 66 → 68 attribute change with the other device at 36 → 36.
 
 **What the physical positions tell us.** Across 12 pre-state records grouped into seven masks, the first two enabled GPCs in ascending physical order each have an individual disable at TPC0. The third has a RECONF marker at TPC0. Three layouts have gaps between those GPC numbers. This pattern was identified retrospectively. The sources overlap, several use shared decoding logic, and the ordering is an analytical convention. [Source locations and qualifications](research/layouts.md)
 
