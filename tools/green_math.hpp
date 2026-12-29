@@ -1,7 +1,8 @@
 // One nonuniform 16x8x16 product per warp plus two separate FMA paths.
-// CPU oracle and fragment packing live in benchmarks/partition_math.py.
+// CPU oracles live in benchmarks/partition_math.py and benchmarks/precision_cases.py.
 #pragma once
-static constexpr char math_ptx[]=R"PTX(.version 8.0
+static std::string make_math_ptx(bool precision) {
+    std::string code=R"PTX(.version 8.0
 .target sm_89
 .address_size 64
 .visible .entry partition_math(.param .u64 inbuf, .param .u64 outbuf, .param .u32 part) {
@@ -23,8 +24,15 @@ static constexpr char math_ptx[]=R"PTX(.version 8.0
  ld.global.f32 %x,[%p+24];
  mov.b32 %bias,0xb8003800;
  fma.rn.f16x2 %packed,%a0,%b0,%bias;
- fma.rn.f32 %fma,%x,0f3fc00000,0fc0800000;
- mov.f32 %zero,0f00000000;
+)PTX";
+    // Reuse the temporary before setting it to zero for the MMA accumulator.
+    if (precision) {
+        code+=" ld.global.f32 %zero,[%p+28];\n"
+              " fma.rn.f32 %fma,%x,0f3fc00000,%zero;\n";
+    } else {
+        code+=" fma.rn.f32 %fma,%x,0f3fc00000,0fc0800000;\n";
+    }
+    code+=R"PTX( mov.f32 %zero,0f00000000;
  mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 {%d0,%d1,%d2,%d3}, {%a0,%a1,%a2,%a3}, {%b0,%b1}, {%zero,%zero,%zero,%zero};
  mov.u32 %sm1,%smid;
  mul.wide.u32 %off,%idx,40;
@@ -38,6 +46,8 @@ static constexpr char math_ptx[]=R"PTX(.version 8.0
  ret;
 }
 )PTX";
+    return code;
+}
 
 struct MathFiles {
     std::FILE *src=nullptr, *dst=nullptr;

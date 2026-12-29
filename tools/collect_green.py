@@ -66,12 +66,13 @@ def capture(mode,bdf,expected,compiled,binding):
     env.update(PATH=str(SYS),CUDA_MODULE_LOADING="LAZY")
     require(digest(exe)==record['exe_sha256'],"probe changed")
     args=[str(exe),mode,bdf,str(expected)]
-    if mode=='math':
+    arithmetic=mode in ('math','precision')
+    if arithmetic:
         sys.path.insert(0,str(ROOT))
-        from benchmarks.partition_math import make_inputs
+        from benchmarks.partition_math import reference_data
         with (folder/'input.bin').open('xb') as file:
             for part in range(expected//2):
-                data,_=make_inputs(part)
+                data,_,_=reference_data(part,mode)
                 require(data.shape==(256,32,8) and data.dtype.str=='<u4','input layout mismatch')
                 file.write(data.tobytes())
         args.append(folder.relative_to(ROOT).as_posix())
@@ -85,7 +86,7 @@ def capture(mode,bdf,expected,compiled,binding):
     meta=dict(before=pre,after=post,build=record,mode=mode,output_sha256=digest(folder/'output.jsonl'),
               same_adapter=(after,token,luid2)==binding and pre['driver']==post['driver'],
               rc=proc.returncode)
-    if mode=='math' and proc.returncode==0:
+    if arithmetic and proc.returncode==0:
         meta['io_sha256']={name:digest(folder/name) for name in ('input.bin','output.bin')}
     (folder/'meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf-8')
     require(proc.returncode==0 and meta['same_adapter'] and 0<post['temp_c']<65,"run incomplete")
@@ -95,11 +96,11 @@ def capture(mode,bdf,expected,compiled,binding):
     trace=[row for row in rows if 'activity' in row]
     print('jobs',len(jobs),'traces',len(trace))
     if trace: print(rows[-1])
-    if mode=='math':
+    if arithmetic:
         from replay_partition_math import from_capture, replay, save
         evidence=from_capture(folder)
         print('Reconstructed',replay(evidence))
-        save(evidence,folder/'math.json')
+        save(evidence,folder/(mode+'.json'))
     return folder
 
 def run(mode,bdf,expected):
@@ -127,7 +128,7 @@ def run(mode,bdf,expected):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('info','suite','math',*MODES))
+    parser.add_argument('mode',choices=('info','suite','math','precision',*MODES))
     parser.add_argument('bdf')
     parser.add_argument('--expect-sm',type=int,choices=(66,68),default=66,
                         help='required device observation, never configures the GPU')

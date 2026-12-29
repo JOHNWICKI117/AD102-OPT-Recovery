@@ -6,9 +6,15 @@
 
 [Explore the offline HTML comparison](research/evidence.html) · [13 intermittent matrix checks](benchmarks/repeatability.md)
 
+## Six groups measured from independent SM clock samples
+
+**24 of 24 launches returned the same six groups** on this AD102. A timing-only reconstruction found three sets of 10 SMs and three sets of 12. We then joined those sets to the previously recorded CUPTI labels. In ascending logical TPC order the group lengths are **5, 5, 5, 6, 6, 6**. The comparison `(SM ID // 2) % 6` correctly predicted group membership for all 2,145 unordered pairs of SM IDs. The timing observations leave the physical GPC numbers unknown.
+
+[Clock measurement and interpretation](research/clock-groups.md) · [Relative timing intervals](experiments/clock-groups.json) · [Offline Python replay](tools/replay_clocks.py)
+
 ## Do the individual SM pairs return correct results?
 
-Every one of the **66 scheduled SM IDs** appeared in a mixed arithmetic test. CPU reconstruction of all 10,813,440 output bytes matched the original GPU buffer digest. The test checked 1,081,344 matrix values, 270,336 FP32 values and 540,672 FP16 components. [Experiment and limitations](research/partition-math.md) · [Warp assignments and digests](experiments/partition-math.json)
+Every one of the **66 scheduled SM IDs** appeared in each of two mixed arithmetic tests. Both CPU reconstructions matched all 10,813,440 output bytes per run. Each run checked 1,081,344 matrix values, 270,336 FP32 values and 540,672 FP16 components. In the second test, every value could distinguish the reference from a specified rounding alternative. All 1,892,352 agreed with the reference. [Method and limitations](research/partition-math.md) · [Integer vectors](experiments/partition-math.json) · [Precision vectors](experiments/partition-precision.json)
 
 ## Which SMs ran work on each logical TPC?
 
@@ -49,6 +55,7 @@ The extended tests use NumPy. The Windows adapter-binding tests run only on Wind
 python -m pip install numpy
 python -B tools/replay_matrix.py
 python -B tools/replay_partition_math.py --compare experiments/green-map.json --compare experiments/green-repeat.json
+python -B tools/replay_partition_math.py --file experiments/partition-precision.json
 python -B -m unittest discover -s tests
 ```
 

@@ -47,12 +47,30 @@ def make_inputs(part: int, warps=WARPS):
     return inp, expected
 
 
+def reference_data(part, mode):
+    """Return inputs, reference words and optional alternative rounding controls."""
+    if mode == "math":
+        inp, expected = make_inputs(part)
+        return inp, expected, None
+    if mode == "precision":
+        from .precision_cases import make_cases
+        return make_cases(part)
+    raise ValueError("unknown arithmetic mode")
+
+
+def _components(words):
+    # Compare each FP16 lane separately even though both share one output word.
+    return {"mma_final_f16": words[:, :, :4],
+            "fp32_split": words[:, :, 4],
+            "fp16_split": words.view("<u2")[:, :, 10:12]}
+
+
 def _histogram(ids):
     values, counts = np.unique(ids, return_counts=True)
     return [[int(value), int(count)] for value, count in zip(values, counts)]
 
 
-def summarize_output(part: int, raw: bytes):
+def summarize_output(part: int, raw: bytes, *, mode="math"):
     """Check the six output words and four metadata words for each thread.
 
     MMA errors count FP32 elements. Half2 errors count individual FP16 elements.
@@ -62,7 +80,7 @@ def summarize_output(part: int, raw: bytes):
     if not isinstance(raw, bytes) or len(raw) != THREADS * 10 * 4:
         raise ValueError("expected 256 warps of 32 ten-word records")
     out = np.frombuffer(raw, dtype="<u4").reshape(WARPS, 32, 10)
-    _, expected = make_inputs(part)
+    _, expected, alternative = reference_data(part, mode)
     observed = out[:, :, :6]
     before, after = out[:, :, 7], out[:, :, 8]
     hist, hist_after = _histogram(before), _histogram(after)
@@ -79,5 +97,16 @@ def summarize_output(part: int, raw: bytes):
     )
     ok = (not any(errors.values()) and cpu == gpu and hist == hist_after
           and len(hist) == 2 and all(sm != 0xffffffff for sm, _ in hist))
-    return dict(partition=part, threads=THREADS, **errors, hist=hist, hist_after=hist_after,
-                cpu_sha256=cpu, gpu_sha256=gpu, ok=ok)
+    row = dict(partition=part, threads=THREADS, **errors, hist=hist, hist_after=hist_after,
+               cpu_sha256=cpu, gpu_sha256=gpu, ok=ok)
+    if alternative is not None:
+        row["control_sha256"] = hashlib.sha256(alternative.tobytes()).hexdigest()
+        row["controls"] = {}
+        exact, measured = _components(expected), _components(observed)
+        for name, other in _components(alternative).items():
+            different = int(np.count_nonzero(exact[name] != other))
+            matched = int(np.count_nonzero(measured[name] == other))
+            row["controls"][name] = dict(different_from_expected=different, matching_observed=matched)
+            if different != other.size or matched:
+                row["ok"] = False
+    return row

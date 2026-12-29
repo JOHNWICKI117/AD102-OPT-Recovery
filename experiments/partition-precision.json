@@ -1,0 +1,3413 @@
+{
+  "schema": "partition-precision-v1",
+  "run": {
+    "driver": "621.24",
+    "build": {
+      "msvc": "14.50.35717",
+      "windows_sdk": "10.0.26100.0",
+      "headers": {
+        "include/cuda.h": "f4250132eae986e244c693f562f81bdaa919c378665228bece23182da33a39b0",
+        "include/cupti_activity.h": "23179160a5bef935511e03d2d6d47ca9d803cf16ca165a320557646db8b73f08",
+        "lib/x64/cuda.lib": "15332b72afd29fcdd32cb2af067aaac148ffbcddfcdfc42b4635bee9663c602a",
+        "bin/x86_64/cupti64_13.dll": "30bb0a83a716d2f6316c9e17900a09f1cff06f2dd44d0be739e6c3d482595e9e"
+      },
+      "trace_sha256": "2f1b5bfcfdb5795e03efa1047c032f17893f82a844a4b578bc106ecddd9b2473",
+      "math_sha256": "3eff5ffe4daf23b63422c5222379ef3bb132cc4b07b680de91d374ab9576fb80",
+      "source_sha256": "0f623ac5c4fdbd5b485c1fefff7d1e8fc635c488788062119b069e1b35495b34",
+      "exe_sha256": "f389683ecaa05a3875db777312e35acb81967d69ad2ab441525904bff05cff8f"
+    },
+    "temperatures_c": [
+      42.23,
+      42.21
+    ],
+    "observations": [
+      {
+        "driver_api": 13050,
+        "sm": 66,
+        "cc": 89,
+        "domains": 1,
+        "domains_rc": 0,
+        "domain_width": 66,
+        "width_rc": 0
+      },
+      {
+        "sm_count": 66,
+        "min_sm": 2,
+        "alignment": 2,
+        "flags": 0
+      },
+      {
+        "count": 33
+      },
+      {
+        "split": 33,
+        "sm_each": 2,
+        "alignment_each": 2
+      },
+      {
+        "partition": -1,
+        "context": 0,
+        "seed": 19,
+        "threads": 65536,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            0,
+            928
+          ],
+          [
+            1,
+            960
+          ],
+          [
+            2,
+            960
+          ],
+          [
+            3,
+            960
+          ],
+          [
+            4,
+            992
+          ],
+          [
+            5,
+            928
+          ],
+          [
+            6,
+            1120
+          ],
+          [
+            7,
+            1056
+          ],
+          [
+            8,
+            1120
+          ],
+          [
+            9,
+            1056
+          ],
+          [
+            10,
+            1152
+          ],
+          [
+            11,
+            1024
+          ],
+          [
+            12,
+            960
+          ],
+          [
+            13,
+            896
+          ],
+          [
+            14,
+            928
+          ],
+          [
+            15,
+            896
+          ],
+          [
+            16,
+            992
+          ],
+          [
+            17,
+            928
+          ],
+          [
+            18,
+            1120
+          ],
+          [
+            19,
+            1056
+          ],
+          [
+            20,
+            1120
+          ],
+          [
+            21,
+            1056
+          ],
+          [
+            22,
+            1088
+          ],
+          [
+            23,
+            1024
+          ],
+          [
+            24,
+            992
+          ],
+          [
+            25,
+            864
+          ],
+          [
+            26,
+            992
+          ],
+          [
+            27,
+            864
+          ],
+          [
+            28,
+            960
+          ],
+          [
+            29,
+            896
+          ],
+          [
+            30,
+            1088
+          ],
+          [
+            31,
+            1056
+          ],
+          [
+            32,
+            1088
+          ],
+          [
+            33,
+            1056
+          ],
+          [
+            34,
+            1088
+          ],
+          [
+            35,
+            1024
+          ],
+          [
+            36,
+            960
+          ],
+          [
+            37,
+            864
+          ],
+          [
+            38,
+            960
+          ],
+          [
+            39,
+            864
+          ],
+          [
+            40,
+            960
+          ],
+          [
+            41,
+            896
+          ],
+          [
+            42,
+            1120
+          ],
+          [
+            43,
+            1056
+          ],
+          [
+            44,
+            1120
+          ],
+          [
+            45,
+            1056
+          ],
+          [
+            46,
+            1088
+          ],
+          [
+            47,
+            992
+          ],
+          [
+            48,
+            992
+          ],
+          [
+            49,
+            832
+          ],
+          [
+            50,
+            992
+          ],
+          [
+            51,
+            864
+          ],
+          [
+            52,
+            960
+          ],
+          [
+            53,
+            896
+          ],
+          [
+            54,
+            1120
+          ],
+          [
+            55,
+            1024
+          ],
+          [
+            56,
+            1120
+          ],
+          [
+            57,
+            1024
+          ],
+          [
+            58,
+            1120
+          ],
+          [
+            59,
+            928
+          ],
+          [
+            60,
+            960
+          ],
+          [
+            61,
+            800
+          ],
+          [
+            62,
+            992
+          ],
+          [
+            63,
+            832
+          ],
+          [
+            64,
+            928
+          ],
+          [
+            65,
+            928
+          ]
+        ]
+      },
+      {
+        "partition": 0,
+        "context": 2,
+        "seed": 100,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            0,
+            4096
+          ],
+          [
+            1,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 1,
+        "context": 3,
+        "seed": 101,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            10,
+            4128
+          ],
+          [
+            11,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 2,
+        "context": 4,
+        "seed": 102,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            20,
+            4096
+          ],
+          [
+            21,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 3,
+        "context": 5,
+        "seed": 103,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            30,
+            4128
+          ],
+          [
+            31,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 4,
+        "context": 6,
+        "seed": 104,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            42,
+            4096
+          ],
+          [
+            43,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 5,
+        "context": 7,
+        "seed": 105,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            54,
+            4096
+          ],
+          [
+            55,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 6,
+        "context": 8,
+        "seed": 106,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            2,
+            4128
+          ],
+          [
+            3,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 7,
+        "context": 9,
+        "seed": 107,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            12,
+            4096
+          ],
+          [
+            13,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 8,
+        "context": 10,
+        "seed": 108,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            22,
+            4128
+          ],
+          [
+            23,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 9,
+        "context": 11,
+        "seed": 109,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            32,
+            4096
+          ],
+          [
+            33,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 10,
+        "context": 12,
+        "seed": 110,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            44,
+            4096
+          ],
+          [
+            45,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 11,
+        "context": 13,
+        "seed": 111,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            56,
+            4096
+          ],
+          [
+            57,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 12,
+        "context": 14,
+        "seed": 112,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            4,
+            4128
+          ],
+          [
+            5,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 13,
+        "context": 15,
+        "seed": 113,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            14,
+            4128
+          ],
+          [
+            15,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 14,
+        "context": 16,
+        "seed": 114,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            24,
+            4096
+          ],
+          [
+            25,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 15,
+        "context": 17,
+        "seed": 115,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            34,
+            4096
+          ],
+          [
+            35,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 16,
+        "context": 18,
+        "seed": 116,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            46,
+            4128
+          ],
+          [
+            47,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 17,
+        "context": 19,
+        "seed": 117,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            58,
+            4096
+          ],
+          [
+            59,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 18,
+        "context": 20,
+        "seed": 118,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            6,
+            4128
+          ],
+          [
+            7,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 19,
+        "context": 21,
+        "seed": 119,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            16,
+            4128
+          ],
+          [
+            17,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 20,
+        "context": 22,
+        "seed": 120,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            26,
+            4096
+          ],
+          [
+            27,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 21,
+        "context": 23,
+        "seed": 121,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            36,
+            4128
+          ],
+          [
+            37,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 22,
+        "context": 24,
+        "seed": 122,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            48,
+            4096
+          ],
+          [
+            49,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 23,
+        "context": 25,
+        "seed": 123,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            60,
+            4096
+          ],
+          [
+            61,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 24,
+        "context": 26,
+        "seed": 124,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            8,
+            4096
+          ],
+          [
+            9,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 25,
+        "context": 27,
+        "seed": 125,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            18,
+            4096
+          ],
+          [
+            19,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 26,
+        "context": 28,
+        "seed": 126,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            28,
+            4064
+          ],
+          [
+            29,
+            4128
+          ]
+        ]
+      },
+      {
+        "partition": 27,
+        "context": 29,
+        "seed": 127,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            38,
+            4096
+          ],
+          [
+            39,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 28,
+        "context": 30,
+        "seed": 128,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            50,
+            4096
+          ],
+          [
+            51,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 29,
+        "context": 31,
+        "seed": 129,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            62,
+            4096
+          ],
+          [
+            63,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": 30,
+        "context": 32,
+        "seed": 130,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            40,
+            4128
+          ],
+          [
+            41,
+            4064
+          ]
+        ]
+      },
+      {
+        "partition": 31,
+        "context": 33,
+        "seed": 131,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            52,
+            4064
+          ],
+          [
+            53,
+            4128
+          ]
+        ]
+      },
+      {
+        "partition": 32,
+        "context": 34,
+        "seed": 132,
+        "threads": 8192,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            64,
+            4096
+          ],
+          [
+            65,
+            4096
+          ]
+        ]
+      },
+      {
+        "partition": -2,
+        "context": 0,
+        "seed": 71,
+        "threads": 65536,
+        "errors": 0,
+        "index_errors": 0,
+        "migrations": 0,
+        "hist": [
+          [
+            0,
+            960
+          ],
+          [
+            1,
+            896
+          ],
+          [
+            2,
+            960
+          ],
+          [
+            3,
+            928
+          ],
+          [
+            4,
+            992
+          ],
+          [
+            5,
+            928
+          ],
+          [
+            6,
+            1184
+          ],
+          [
+            7,
+            1024
+          ],
+          [
+            8,
+            1088
+          ],
+          [
+            9,
+            1056
+          ],
+          [
+            10,
+            1152
+          ],
+          [
+            11,
+            992
+          ],
+          [
+            12,
+            960
+          ],
+          [
+            13,
+            928
+          ],
+          [
+            14,
+            928
+          ],
+          [
+            15,
+            928
+          ],
+          [
+            16,
+            1024
+          ],
+          [
+            17,
+            928
+          ],
+          [
+            18,
+            1152
+          ],
+          [
+            19,
+            1024
+          ],
+          [
+            20,
+            1120
+          ],
+          [
+            21,
+            1024
+          ],
+          [
+            22,
+            1120
+          ],
+          [
+            23,
+            960
+          ],
+          [
+            24,
+            928
+          ],
+          [
+            25,
+            864
+          ],
+          [
+            26,
+            960
+          ],
+          [
+            27,
+            864
+          ],
+          [
+            28,
+            1024
+          ],
+          [
+            29,
+            928
+          ],
+          [
+            30,
+            1152
+          ],
+          [
+            31,
+            992
+          ],
+          [
+            32,
+            1152
+          ],
+          [
+            33,
+            992
+          ],
+          [
+            34,
+            1120
+          ],
+          [
+            35,
+            992
+          ],
+          [
+            36,
+            992
+          ],
+          [
+            37,
+            832
+          ],
+          [
+            38,
+            960
+          ],
+          [
+            39,
+            864
+          ],
+          [
+            40,
+            1024
+          ],
+          [
+            41,
+            928
+          ],
+          [
+            42,
+            1152
+          ],
+          [
+            43,
+            992
+          ],
+          [
+            44,
+            1152
+          ],
+          [
+            45,
+            992
+          ],
+          [
+            46,
+            1120
+          ],
+          [
+            47,
+            992
+          ],
+          [
+            48,
+            960
+          ],
+          [
+            49,
+            832
+          ],
+          [
+            50,
+            992
+          ],
+          [
+            51,
+            832
+          ],
+          [
+            52,
+            992
+          ],
+          [
+            53,
+            928
+          ],
+          [
+            54,
+            1152
+          ],
+          [
+            55,
+            992
+          ],
+          [
+            56,
+            1088
+          ],
+          [
+            57,
+            1024
+          ],
+          [
+            58,
+            1088
+          ],
+          [
+            59,
+            992
+          ],
+          [
+            60,
+            960
+          ],
+          [
+            61,
+            832
+          ],
+          [
+            62,
+            864
+          ],
+          [
+            63,
+            928
+          ],
+          [
+            64,
+            992
+          ],
+          [
+            65,
+            864
+          ]
+        ]
+      },
+      {
+        "activity": 2,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          32768,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 3,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 4,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          256,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 5,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 6,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 7,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 8,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          2097152,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 9,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          131072,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 10,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          8192,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 11,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 12,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          128,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 13,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          512,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 14,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          134217728,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 15,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          8388608,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 16,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          524288,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 17,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          1024,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 18,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          4096,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 19,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          16384,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 20,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 21,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          536870912,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 22,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          33554432,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 23,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          65536,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 24,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          262144,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 25,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          1048576,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 26,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          64,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 27,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 28,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          2147483648,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 29,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          4194304,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 30,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          16777216,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 31,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          67108864,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 32,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          268435456,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 33,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          1073741824,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "activity": 34,
+        "tpcs": 1,
+        "sms": 2,
+        "logical_mask": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "records": 33,
+        "dropped": 0,
+        "errors": 0
+      }
+    ]
+  },
+  "io_sha256": {
+    "input.bin": "dd462bb9fc4687daaba5a7fa831b01d1c7229bfbafd6dcdb2202ecb7acfef154",
+    "output.bin": "be7cf536c501f00a6d3aa3f5330b0865ca659e165462de80fbab2ddf33380d98"
+  },
+  "groups": [
+    {
+      "logical_tpc": 15,
+      "partition": 0,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          0,
+          4160
+        ],
+        [
+          1,
+          4032
+        ]
+      ],
+      "hist_after": [
+        [
+          0,
+          4160
+        ],
+        [
+          1,
+          4032
+        ]
+      ],
+      "cpu_sha256": "4fe8c36654ecd2d72bf9486007d20e7070853d1e995be2b88c2156f324eb4b5d",
+      "gpu_sha256": "4fe8c36654ecd2d72bf9486007d20e7070853d1e995be2b88c2156f324eb4b5d",
+      "ok": true,
+      "control_sha256": "727912afdf6725e27625ecbfcad6bfb3eb88c9139af9cddd182cb1f210d89a9f",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3e1e1e1d1ca3a85538f277574f4a191b49519821f365a32d366c9"
+    },
+    {
+      "logical_tpc": 11,
+      "partition": 1,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          10,
+          4064
+        ],
+        [
+          11,
+          4128
+        ]
+      ],
+      "hist_after": [
+        [
+          10,
+          4064
+        ],
+        [
+          11,
+          4128
+        ]
+      ],
+      "cpu_sha256": "f50cef8a8e5a14e734f73e85d553b32ce84a73cb9fbff44fca963ab060ee6ad0",
+      "gpu_sha256": "f50cef8a8e5a14e734f73e85d553b32ce84a73cb9fbff44fca963ab060ee6ad0",
+      "ok": true,
+      "control_sha256": "e24c761de41baff62c4735866d051b31fefc8e25e50d67238f2447540d5323af",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3746c74743a55593525cd1a4b36ea54baaa9333c5a9966a3655ea"
+    },
+    {
+      "logical_tpc": 8,
+      "partition": 2,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          20,
+          4224
+        ],
+        [
+          21,
+          3968
+        ]
+      ],
+      "hist_after": [
+        [
+          20,
+          4224
+        ],
+        [
+          21,
+          3968
+        ]
+      ],
+      "cpu_sha256": "ec38f558583f8ba4b231ad6d0dcffc911ef4c2a2d174db4e4bd85659b94081cd",
+      "gpu_sha256": "ec38f558583f8ba4b231ad6d0dcffc911ef4c2a2d174db4e4bd85659b94081cd",
+      "ok": true,
+      "control_sha256": "7dfc4c85c741f07d0c896bb69a87f24f2a70bcea7cf2c5dd32892a6b3a971044",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3b2b2b2b2a6c39cc435c7382e3d6233abaa4893a31ce7d019526a"
+    },
+    {
+      "logical_tpc": 0,
+      "partition": 3,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          30,
+          4224
+        ],
+        [
+          31,
+          3968
+        ]
+      ],
+      "hist_after": [
+        [
+          30,
+          4224
+        ],
+        [
+          31,
+          3968
+        ]
+      ],
+      "cpu_sha256": "afe554f9cd1aab44bc0a97a30136447b1bf6cb36d64ccc48d25d73c7b33c22b7",
+      "gpu_sha256": "afe554f9cd1aab44bc0a97a30136447b1bf6cb36d64ccc48d25d73c7b33c22b7",
+      "ok": true,
+      "control_sha256": "cf79db44009b2fa27c1e33bc38db08394ec885264a817bfb1a81eeda63b6cb33",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee327171717aa65caa672145ce36c2a2c55493e94153c5f70243df4"
+    },
+    {
+      "logical_tpc": 2,
+      "partition": 4,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          42,
+          3968
+        ],
+        [
+          43,
+          4224
+        ]
+      ],
+      "hist_after": [
+        [
+          42,
+          3968
+        ],
+        [
+          43,
+          4224
+        ]
+      ],
+      "cpu_sha256": "36317b29894654c0a37c4e8a6784c2fd784c33b905248e378aa74defc95be510",
+      "gpu_sha256": "36317b29894654c0a37c4e8a6784c2fd784c33b905248e378aa74defc95be510",
+      "ok": true,
+      "control_sha256": "7b07186015c4fdb1f548357535147de2de8db494643440c38c10f09404d4a812",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3938b9393aa2bcb65aa6b5cb4c1bd2a4e65e333db8c3aed584cd1"
+    },
+    {
+      "logical_tpc": 4,
+      "partition": 5,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          54,
+          4032
+        ],
+        [
+          55,
+          4160
+        ]
+      ],
+      "hist_after": [
+        [
+          54,
+          4032
+        ],
+        [
+          55,
+          4160
+        ]
+      ],
+      "cpu_sha256": "a5622decf226e060f16548563ccf4bcc49a93609a92939878196222a1a5b66f5",
+      "gpu_sha256": "a5622decf226e060f16548563ccf4bcc49a93609a92939878196222a1a5b66f5",
+      "ok": true,
+      "control_sha256": "3267069363d510f7157bd42e6c0c10bcdd2d1ca9976fa635dd362dae6a771021",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3aa55a9aa6aa3c593664f4c879bacc699b2c93aacaaa7cc5c7266"
+    },
+    {
+      "logical_tpc": 21,
+      "partition": 6,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          2,
+          4096
+        ],
+        [
+          3,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          2,
+          4096
+        ],
+        [
+          3,
+          4096
+        ]
+      ],
+      "cpu_sha256": "3d390ab44e5eca214c9dcfe97d0010b694b44ecd2e90daa01bb89c4c348cc21c",
+      "gpu_sha256": "3d390ab44e5eca214c9dcfe97d0010b694b44ecd2e90daa01bb89c4c348cc21c",
+      "ok": true,
+      "control_sha256": "2ce56ae8bf47babb40ed65017a59974d0404c5a4d63da53e6a95384ae4b631ca",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee31b1b1b1ba5996adc26cb4aa54d4eceda8851b3b29931db1a72ac"
+    },
+    {
+      "logical_tpc": 17,
+      "partition": 7,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          12,
+          4096
+        ],
+        [
+          13,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          12,
+          4096
+        ],
+        [
+          13,
+          4096
+        ]
+      ],
+      "cpu_sha256": "308f53477565c04e040655647700b0a68273c8ab86c39327860442993976b746",
+      "gpu_sha256": "308f53477565c04e040655647700b0a68273c8ab86c39327860442993976b746",
+      "ok": true,
+      "control_sha256": "c7afec11592d4cefdeb021d4e1ea42324d205ad2f7a82515615e55764548b3ab",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3d4d2d4d4aad96871b8f14cad114fd5b14c73b265153bb866ea50"
+    },
+    {
+      "logical_tpc": 13,
+      "partition": 8,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          22,
+          4128
+        ],
+        [
+          23,
+          4064
+        ]
+      ],
+      "hist_after": [
+        [
+          22,
+          4128
+        ],
+        [
+          23,
+          4064
+        ]
+      ],
+      "cpu_sha256": "9888247dbe1299120277672ca525a909355d8b62534f5bfd20ceb25c348213ff",
+      "gpu_sha256": "9888247dbe1299120277672ca525a909355d8b62534f5bfd20ceb25c348213ff",
+      "ok": true,
+      "control_sha256": "06f37a291b7da8ae1b24dfb48c8f29505c653eaee5e18320278671d0df0135d2",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3c3c3a3a3c564a655592e551eadc59196a31c535727c5e978c271"
+    },
+    {
+      "logical_tpc": 5,
+      "partition": 9,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          32,
+          4224
+        ],
+        [
+          33,
+          3968
+        ]
+      ],
+      "hist_after": [
+        [
+          32,
+          4224
+        ],
+        [
+          33,
+          3968
+        ]
+      ],
+      "cpu_sha256": "439479cff2b738a014fc105651f9b977ce3e678175dd8c08ec3c510b7437e87a",
+      "gpu_sha256": "439479cff2b738a014fc105651f9b977ce3e678175dd8c08ec3c510b7437e87a",
+      "ok": true,
+      "control_sha256": "3018f9e18d11aea36a91974e9d2cf9397679945606a32efa22688fa1caf0b063",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3aa556a9a966a2a96c51556b1d30c1a3771bc2c5c9cabc8f01c2b"
+    },
+    {
+      "logical_tpc": 7,
+      "partition": 10,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          44,
+          4224
+        ],
+        [
+          45,
+          3968
+        ]
+      ],
+      "hist_after": [
+        [
+          44,
+          4224
+        ],
+        [
+          45,
+          3968
+        ]
+      ],
+      "cpu_sha256": "92f7ba4572a9a41c62eeb96508ae07df9aae9518f88a9b9ee7adf3daf577bce2",
+      "gpu_sha256": "92f7ba4572a9a41c62eeb96508ae07df9aae9518f88a9b9ee7adf3daf577bce2",
+      "ok": true,
+      "control_sha256": "1f3c7acd1022c97a9d282ee6ecf88ad3cfded648c4924d9278cff545d6408d3d",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3554b4b4d59acaa4adaa04ed52aba30eb6185e9c8d3cc62a55c98"
+    },
+    {
+      "logical_tpc": 9,
+      "partition": 11,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          56,
+          4096
+        ],
+        [
+          57,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          56,
+          4096
+        ],
+        [
+          57,
+          4096
+        ]
+      ],
+      "cpu_sha256": "22584079959752683e24681ac03bcfbb03408167bdd1bc30c0366e11414c54f2",
+      "gpu_sha256": "22584079959752683e24681ac03bcfbb03408167bdd1bc30c0366e11414c54f2",
+      "ok": true,
+      "control_sha256": "2b3e7aba61cd8c2393f74a6487313d236f32d2a01a7cdf657bb00acd404c8cd5",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3d2d2d2d2a62eb658198b2d36cb268fc9936751b9746c98ca65a5"
+    },
+    {
+      "logical_tpc": 27,
+      "partition": 12,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          4,
+          4096
+        ],
+        [
+          5,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          4,
+          4096
+        ],
+        [
+          5,
+          4096
+        ]
+      ],
+      "cpu_sha256": "ce07ec23739bcf11563d44d7428fa64dc2b6dde7b9b67a889e81221d88357970",
+      "gpu_sha256": "ce07ec23739bcf11563d44d7428fa64dc2b6dde7b9b67a889e81221d88357970",
+      "ok": true,
+      "control_sha256": "755b680d73fb2f12d2e631c49c91e9e9e244177fadb360f317cff821ff77b730",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee355555555a92a362bb5cac67ccc685653cb325ced054f9553b4a4"
+    },
+    {
+      "logical_tpc": 23,
+      "partition": 13,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          14,
+          4160
+        ],
+        [
+          15,
+          4032
+        ]
+      ],
+      "hist_after": [
+        [
+          14,
+          4160
+        ],
+        [
+          15,
+          4032
+        ]
+      ],
+      "cpu_sha256": "3496d0e13e4aa0ed4d5c8d6e698ba1339f2e46a39ca5cf033393bb773becfed8",
+      "gpu_sha256": "3496d0e13e4aa0ed4d5c8d6e698ba1339f2e46a39ca5cf033393bb773becfed8",
+      "ok": true,
+      "control_sha256": "10302e86f20eb1a926942058cf7c945534f79f7da6a2ae6aac830529352e3dc9",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3562d55369a519359974ce92c9638a9335e44b39e989a5a973159"
+    },
+    {
+      "logical_tpc": 19,
+      "partition": 14,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          24,
+          4032
+        ],
+        [
+          25,
+          4160
+        ]
+      ],
+      "hist_after": [
+        [
+          24,
+          4032
+        ],
+        [
+          25,
+          4160
+        ]
+      ],
+      "cpu_sha256": "78a043e5bbe8fbc47f62db45952eb3c21ef9839dc5f5c7748d9136077db74111",
+      "gpu_sha256": "78a043e5bbe8fbc47f62db45952eb3c21ef9839dc5f5c7748d9136077db74111",
+      "ok": true,
+      "control_sha256": "8b49729edb3f86c999d6abd9c223aec49151a19a7ed5cae888e714bc51a5f211",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3e4d4d8e45af8a5529b8a3c99b161d34b66b49327b33267956cba"
+    },
+    {
+      "logical_tpc": 10,
+      "partition": 15,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          34,
+          4096
+        ],
+        [
+          35,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          34,
+          4096
+        ],
+        [
+          35,
+          4096
+        ]
+      ],
+      "cpu_sha256": "42cc609ddb79aa9f78e28c47df38e61eef0750c045f7979364d2d14088a8a98b",
+      "gpu_sha256": "42cc609ddb79aa9f78e28c47df38e61eef0750c045f7979364d2d14088a8a98b",
+      "ok": true,
+      "control_sha256": "4fef94a147ab75908dfc37030abde73b854d9d0e9d81738cd7b789cf66f9da99",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee327172717a6aa8ac7a6da6a0abbb272469ce5b10693cbab509c67"
+    },
+    {
+      "logical_tpc": 12,
+      "partition": 16,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          46,
+          4128
+        ],
+        [
+          47,
+          4064
+        ]
+      ],
+      "hist_after": [
+        [
+          46,
+          4128
+        ],
+        [
+          47,
+          4064
+        ]
+      ],
+      "cpu_sha256": "24e4fbcbf757b25fa4c7585be6de2435870ef7142942399d18ebd6f0f97ef7af",
+      "gpu_sha256": "24e4fbcbf757b25fa4c7585be6de2435870ef7142942399d18ebd6f0f97ef7af",
+      "ok": true,
+      "control_sha256": "913204bb41a48e93fa162d474dcc102849296384755cad9f629e78ebdd62cd89",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee31e1e1e1e5653497b301d1e3de9d0334db68b8baac3a2752cc634"
+    },
+    {
+      "logical_tpc": 14,
+      "partition": 17,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          58,
+          4064
+        ],
+        [
+          59,
+          4128
+        ]
+      ],
+      "hist_after": [
+        [
+          58,
+          4064
+        ],
+        [
+          59,
+          4128
+        ]
+      ],
+      "cpu_sha256": "4db2bd56aeae2260f05edc505c098c90da3076fe6f4c1bf40f2910375cfced06",
+      "gpu_sha256": "4db2bd56aeae2260f05edc505c098c90da3076fe6f4c1bf40f2910375cfced06",
+      "ok": true,
+      "control_sha256": "d5010468896af49c0fcc6c391bc0b048cc38007e09b0a62bd4789359ed6535c1",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3a69696a65a8d4b33ceba70991dcb9ca293f84cab8c4e16ab3137"
+    },
+    {
+      "logical_tpc": 1,
+      "partition": 18,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          6,
+          4096
+        ],
+        [
+          7,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          6,
+          4096
+        ],
+        [
+          7,
+          4096
+        ]
+      ],
+      "cpu_sha256": "b9e35cfe513d8d681a8ed0c19dc06ccd8470e5810a02cb1ebec726b2f03ea2ee",
+      "gpu_sha256": "b9e35cfe513d8d681a8ed0c19dc06ccd8470e5810a02cb1ebec726b2f03ea2ee",
+      "ok": true,
+      "control_sha256": "5b79c6e13cb44133b77d691024cddb43d88f30221e0baad1c3f7ae9dbee56f57",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3f0d4caca3a8acec91a17daac322be6d4b26cdc64b9b0bc4a72b8"
+    },
+    {
+      "logical_tpc": 29,
+      "partition": 19,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          16,
+          4000
+        ],
+        [
+          17,
+          4192
+        ]
+      ],
+      "hist_after": [
+        [
+          16,
+          4000
+        ],
+        [
+          17,
+          4192
+        ]
+      ],
+      "cpu_sha256": "3cfbfc92370c3cac6d802fd2aae154e16f4880186bb53b243efceec78d785dee",
+      "gpu_sha256": "3cfbfc92370c3cac6d802fd2aae154e16f4880186bb53b243efceec78d785dee",
+      "ok": true,
+      "control_sha256": "978a905c81b5c458ec569d7fa8c01e869be0713f055a909b2689dc8129a32f41",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee36a6a6a6aa52cad38d54a2de2799a4566af4e63b23ce349e9a667"
+    },
+    {
+      "logical_tpc": 25,
+      "partition": 20,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          26,
+          4000
+        ],
+        [
+          27,
+          4192
+        ]
+      ],
+      "hist_after": [
+        [
+          26,
+          4000
+        ],
+        [
+          27,
+          4192
+        ]
+      ],
+      "cpu_sha256": "0f7a4ac3dcc3ea201d974310c2dbe2e19920a9cac84ad40a7b06c7a59bac0cfe",
+      "gpu_sha256": "0f7a4ac3dcc3ea201d974310c2dbe2e19920a9cac84ad40a7b06c7a59bac0cfe",
+      "ok": true,
+      "control_sha256": "127417a62dc1f8363715702869aeaa3e38183a65f410342af21fba92e861f603",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3b2b2b2b2a69a4956e6f01d9e861dd338ca65dba531f86d1c0eeb"
+    },
+    {
+      "logical_tpc": 16,
+      "partition": 21,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          36,
+          4096
+        ],
+        [
+          37,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          36,
+          4096
+        ],
+        [
+          37,
+          4096
+        ]
+      ],
+      "cpu_sha256": "ff5378c422b7dd1c03931932683dc062e83d404c01aaf82b1f60a914333c3741",
+      "gpu_sha256": "ff5378c422b7dd1c03931932683dc062e83d404c01aaf82b1f60a914333c3741",
+      "ok": true,
+      "control_sha256": "87234cb52918c30f4c0efe3c90fddf9f5aa4676080db66f0f5104b11231e9462",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3caa5caaaa6762abaa53c6d858df22c95233d1e95c1b5342d8cea"
+    },
+    {
+      "logical_tpc": 18,
+      "partition": 22,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          48,
+          4096
+        ],
+        [
+          49,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          48,
+          4096
+        ],
+        [
+          49,
+          4096
+        ]
+      ],
+      "cpu_sha256": "80ad4c070ea0d5509801120566c8cd8c76d444269e139c1e3071c694fa980c5f",
+      "gpu_sha256": "80ad4c070ea0d5509801120566c8cd8c76d444269e139c1e3071c694fa980c5f",
+      "ok": true,
+      "control_sha256": "e7f9146f26f1e43b3fc6b750130bc344ffd3e2e5c97a6488d4252c70028f413c",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3538b9393aac7aa8da355d6c46c8dca19339a2c974765f694eaa0"
+    },
+    {
+      "logical_tpc": 20,
+      "partition": 23,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          60,
+          4064
+        ],
+        [
+          61,
+          4128
+        ]
+      ],
+      "hist_after": [
+        [
+          60,
+          4064
+        ],
+        [
+          61,
+          4128
+        ]
+      ],
+      "cpu_sha256": "45d617ada47b0ebe5e3915924cd9e702e91d78d6fbd47331f35a72e506bfbe81",
+      "gpu_sha256": "45d617ada47b0ebe5e3915924cd9e702e91d78d6fbd47331f35a72e506bfbe81",
+      "ok": true,
+      "control_sha256": "0670b630854a426bbfe3f9f56d1181b8d30dc2539666774c2c5999a6c27b7b6b",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3a3a3a3a3c5c88de3c91a56c6392b1bce66ab988b3a6c5547b599"
+    },
+    {
+      "logical_tpc": 6,
+      "partition": 24,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          8,
+          4128
+        ],
+        [
+          9,
+          4064
+        ]
+      ],
+      "hist_after": [
+        [
+          8,
+          4128
+        ],
+        [
+          9,
+          4064
+        ]
+      ],
+      "cpu_sha256": "3f9c94530000ebc43bf989b377d12e58b8818ea14a1eaab14980546fec517342",
+      "gpu_sha256": "3f9c94530000ebc43bf989b377d12e58b8818ea14a1eaab14980546fec517342",
+      "ok": true,
+      "control_sha256": "0fd6c75443b0c9b5d2a54c6a0a179443ae21a29a13aff0551606cc79de6b59a0",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee36a2d55365aa3161d4f13b5a5d12ed41d4e69aa5361999e444db6"
+    },
+    {
+      "logical_tpc": 3,
+      "partition": 25,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          18,
+          4160
+        ],
+        [
+          19,
+          4032
+        ]
+      ],
+      "hist_after": [
+        [
+          18,
+          4160
+        ],
+        [
+          19,
+          4032
+        ]
+      ],
+      "cpu_sha256": "e530f125e13e090d70f540803d8d8e4c18ffc6fcb04f55891b6f054d47c03c2b",
+      "gpu_sha256": "e530f125e13e090d70f540803d8d8e4c18ffc6fcb04f55891b6f054d47c03c2b",
+      "ok": true,
+      "control_sha256": "b5a79aef347c8ca3b9b508a8a9c9eebda5579c60fff59172df04149eb0839066",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee35c5a9a5a56334ad36a249ce5b2540bcfb45853d155f1cc693c1a"
+    },
+    {
+      "logical_tpc": 31,
+      "partition": 26,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          28,
+          4064
+        ],
+        [
+          29,
+          4128
+        ]
+      ],
+      "hist_after": [
+        [
+          28,
+          4064
+        ],
+        [
+          29,
+          4128
+        ]
+      ],
+      "cpu_sha256": "b15e5727b93282756af2811eebf0d3744bf508126e0e3d7018f86c48614684e0",
+      "gpu_sha256": "b15e5727b93282756af2811eebf0d3744bf508126e0e3d7018f86c48614684e0",
+      "ok": true,
+      "control_sha256": "b2ffb5a6fb6606bd16343beeac5bb7820b1772231829883cda798c39767a5bdc",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee378787878699686cb165b59aaaa6556a5a374c67954b4cb161b9e"
+    },
+    {
+      "logical_tpc": 22,
+      "partition": 27,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          38,
+          4032
+        ],
+        [
+          39,
+          4160
+        ]
+      ],
+      "hist_after": [
+        [
+          38,
+          4032
+        ],
+        [
+          39,
+          4160
+        ]
+      ],
+      "cpu_sha256": "aef316ba0032a3780f86f60559fe0048b6d8ae340ab50c5225a3e0912f7e37c2",
+      "gpu_sha256": "aef316ba0032a3780f86f60559fe0048b6d8ae340ab50c5225a3e0912f7e37c2",
+      "ok": true,
+      "control_sha256": "eafc16e1d30f71ac35a5f43ab56b96a026a2d6cc49c3cd06bb406a639c75167d",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3ab9aaa1aa5995cb4a6d8d6a24679ab9586b97196599a6ae338f1"
+    },
+    {
+      "logical_tpc": 24,
+      "partition": 28,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          50,
+          4064
+        ],
+        [
+          51,
+          4128
+        ]
+      ],
+      "hist_after": [
+        [
+          50,
+          4064
+        ],
+        [
+          51,
+          4128
+        ]
+      ],
+      "cpu_sha256": "b11eb460b579fae9319f1be832c5e866e69961db68ba70cfcc3fbd513d36c40f",
+      "gpu_sha256": "b11eb460b579fae9319f1be832c5e866e69961db68ba70cfcc3fbd513d36c40f",
+      "ok": true,
+      "control_sha256": "148ef8a541d1ad12dedd345c754b0d6a4c4e94d037cab6e4b430333aa1540910",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3554b4b4d59dc74d20a56d33a45e47aa59c78da2c87651d477c6a"
+    },
+    {
+      "logical_tpc": 26,
+      "partition": 29,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          62,
+          4192
+        ],
+        [
+          63,
+          4000
+        ]
+      ],
+      "hist_after": [
+        [
+          62,
+          4192
+        ],
+        [
+          63,
+          4000
+        ]
+      ],
+      "cpu_sha256": "f3b7af6701d485a8b514fed3ea15fa259a0a5270dc3b1d1e9f9eba948d7f6e6b",
+      "gpu_sha256": "f3b7af6701d485a8b514fed3ea15fa259a0a5270dc3b1d1e9f9eba948d7f6e6b",
+      "ok": true,
+      "control_sha256": "65e34847c501967a220adb1bf543e7cdc0cae23ad1c63362ec00395c452569b1",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee36a565a6a5a1ce5860e6b197665248d71d5e814a658ae54adca4f"
+    },
+    {
+      "logical_tpc": 28,
+      "partition": 30,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          40,
+          4224
+        ],
+        [
+          41,
+          3968
+        ]
+      ],
+      "hist_after": [
+        [
+          40,
+          4224
+        ],
+        [
+          41,
+          3968
+        ]
+      ],
+      "cpu_sha256": "b42d949c21589620f060c114fdc03438b496000903523ee2aeecbaf6ce08c3dd",
+      "gpu_sha256": "b42d949c21589620f060c114fdc03438b496000903523ee2aeecbaf6ce08c3dd",
+      "ok": true,
+      "control_sha256": "127d1de96c25512dad167947e724f7a6c1497161ddaf201ca438df00ae83fa78",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee36955a595560e5f299d612d93a634495729b3336b5423cd966884"
+    },
+    {
+      "logical_tpc": 30,
+      "partition": 31,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          52,
+          4096
+        ],
+        [
+          53,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          52,
+          4096
+        ],
+        [
+          53,
+          4096
+        ]
+      ],
+      "cpu_sha256": "1dfcb9ab6b574348bab7136266abaca1ffdef10372d37cc2a9db2ba0ccab5da8",
+      "gpu_sha256": "1dfcb9ab6b574348bab7136266abaca1ffdef10372d37cc2a9db2ba0ccab5da8",
+      "ok": true,
+      "control_sha256": "a3f736e6cbf32bcb17455c1aa1b02b74b291a80efcf26a4af40c5d0924f98b8e",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee3aab2d2d2a6432b178f95a68ae9525bd6a4652cce6333535c8e53"
+    },
+    {
+      "logical_tpc": 32,
+      "partition": 32,
+      "threads": 8192,
+      "mma_errors": 0,
+      "fp32_errors": 0,
+      "half2_errors": 0,
+      "index_errors": 0,
+      "part_errors": 0,
+      "migrations": 0,
+      "hist": [
+        [
+          64,
+          4096
+        ],
+        [
+          65,
+          4096
+        ]
+      ],
+      "hist_after": [
+        [
+          64,
+          4096
+        ],
+        [
+          65,
+          4096
+        ]
+      ],
+      "cpu_sha256": "fd447280c9d5e8d07d566ede1593e43611c879b4298b9e81451bab8fb75b0612",
+      "gpu_sha256": "fd447280c9d5e8d07d566ede1593e43611c879b4298b9e81451bab8fb75b0612",
+      "ok": true,
+      "control_sha256": "6bee663a6fada42944c0027d5cd7c3c347f209138e7db671c01c0cd9725f105a",
+      "controls": {
+        "mma_final_f16": {
+          "different_from_expected": 32768,
+          "matching_observed": 0
+        },
+        "fp32_split": {
+          "different_from_expected": 8192,
+          "matching_observed": 0
+        },
+        "fp16_split": {
+          "different_from_expected": 16384,
+          "matching_observed": 0
+        }
+      },
+      "upper_sm_bits": "388ee3388ee37269696a5aac8ecb915c79e852a9159b7ca295cebab07a68caa8"
+    }
+  ],
+  "summary": {
+    "sm_count": 66,
+    "groups": 33,
+    "min_warps_per_sm": 124,
+    "max_warps_per_sm": 132,
+    "mixed_launches": 33,
+    "control_and_probe_launches": 35,
+    "matrix_tiles": 8448,
+    "mma_values": 1081344,
+    "fp32_fma_values": 270336,
+    "fp16_fma_values": 540672,
+    "checked_values": 1892352,
+    "bit_mismatches": 0,
+    "sampled_id_changes": 0,
+    "physical_coordinates": null,
+    "confirmed_recovery": false,
+    "controls": {
+      "mma_final_f16": {
+        "different_from_expected": 1081344,
+        "matching_observed": 0
+      },
+      "fp32_split": {
+        "different_from_expected": 270336,
+        "matching_observed": 0
+      },
+      "fp16_split": {
+        "different_from_expected": 540672,
+        "matching_observed": 0
+      }
+    }
+  }
+}

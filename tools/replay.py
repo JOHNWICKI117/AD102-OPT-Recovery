@@ -26,6 +26,7 @@ def main():
                     "experiments/green-repeat.json"],check=True,cwd=ROOT)
     subprocess.run([sys.executable,"-B","tools/compare_green.py","experiments/green-map.json",
                     "experiments/green-repeat.json"],check=True,cwd=ROOT)
+    subprocess.run([sys.executable,"-B","tools/replay_clocks.py"],check=True,cwd=ROOT)
     print("PASS  Standard-library replay complete. Use tools/replay_partition_math.py and tools/replay_matrix.py for NumPy checks.")
 
 

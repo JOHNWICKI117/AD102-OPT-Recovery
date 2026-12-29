@@ -106,9 +106,11 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
     MathFiles files;
     CUmodule math_module{};
     CUfunction math_fn{};
-    if(mode=="math") {
+    const bool arithmetic=mode=="math" || mode=="precision";
+    if (arithmetic) {
         files.open(subdir);
-        CUDA_OK(cuModuleLoadData,&math_module,math_ptx);
+        const auto code=make_math_ptx(mode=="precision");
+        CUDA_OK(cuModuleLoadData,&math_module,code.c_str());
         CUDA_OK(cuModuleGetFunction,&math_fn,math_module,"partition_math");
     }
     CUDA_OK(cuMemAlloc,&mem,2048*32*sizeof(Sample));
@@ -138,7 +140,7 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
         CUDA_OK(cuStreamGetDevResource,stream,&current,CU_DEV_RESOURCE_TYPE_SM);
         if(current.sm.smCount!=2*selected.size()) throw std::runtime_error("unexpected stream SM count");
         sample(fn,mem,stream,i,cid,100+step);
-        if (mode=="math") files.launch(math_fn,mem,stream,unsigned(i));
+        if (arithmetic) files.launch(math_fn,mem,stream,unsigned(i));
         CUDA_OK(cuStreamDestroy,stream);
         CUDA_OK(cuGreenCtxDestroy,green);
     }
@@ -156,9 +158,10 @@ int main(int argc, char** argv) try {
     if (std::strcmp(argv[3],"66") && std::strcmp(argv[3],"68")) return 2;
     const int expected=std::atoi(argv[3]);
     const std::string mode(argv[1]);
-    if ((mode=="math")!=(argc==5)) return 2;
-    if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse" && mode!="pooled" && mode!="math") return 2;
-    if (mode=="trace" || mode=="reverse" || mode=="pooled" || mode=="math") {
+    const bool arithmetic=mode=="math" || mode=="precision";
+    if (arithmetic!=(argc==5)) return 2;
+    if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse" && mode!="pooled" && !arithmetic) return 2;
+    if (mode=="trace" || mode=="reverse" || mode=="pooled" || arithmetic) {
         wchar_t path[4096]{};
         DWORD chars=GetFullPathNameW(L"references/downloads/cuda-13.5.76/bin/x86_64/cupti64_13.dll",4096,path,nullptr);
         if (!chars || chars>=4096) return 3;
