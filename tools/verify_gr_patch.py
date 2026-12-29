@@ -13,6 +13,8 @@ SOURCE = ROOT/'references/downloads/source-tree/tools/ssdiag/main.rs'
 PATCH = ROOT/'patches/ssdiag-gr-order.patch'
 SOURCE_HASH = '8efd7d03b09d67192c4ab3f969fd2ee76754da0680a6062acc124be643ce819c'
 PATCH_HASH = 'ec2def272459cab82c3eebe03af7b81a7fa7e501bfec34cf6cdb31b8e6b3acf4'
+FIELD_TEST = ROOT/'patches/ssdiag-gh100-pair.patch'
+FIELD_HASH = 'a9a463eb5ba16022d105fc2d38c0f630cf2d32613faf7ea46046f5a7eb2ff3ba'
 
 
 def read_fixed(path, pin):
@@ -93,6 +95,7 @@ fn integrated_{die.lower()}_{index}() {{
 def main():
     src = read_fixed(SOURCE, SOURCE_HASH)
     diff = read_fixed(PATCH, PATCH_HASH)
+    field = read_fixed(FIELD_TEST, FIELD_HASH)
     rustc = shutil.which('rustc') or str(Path.home()/'.cargo/bin/rustc.exe')
     subprocess.run([rustc, '--version'], check=True)
     directory = ROOT/'build'
@@ -104,12 +107,26 @@ def main():
         target.write_bytes(src.encode('utf8'))
         # git apply can silently skip paths if invoked from a nested worktree folder.
         subprocess.run(['git', 'apply', '--no-index', '--directory='+tmp.relative_to(ROOT).as_posix(), '-'],
+                       cwd=ROOT, check=True, input=field.encode('utf8'))
+        with_test = target.read_text(encoding='utf8')
+        start = with_test.index('    #[test]\n    fn topology_hopper_h200_observed_tpc_order()')
+        end = with_test.index('    #[test]\n    fn topology_blackwell_gb20x_full_die_', start)
+        if with_test[:start] + with_test[end:] != src:
+            raise ValueError('field test changed the analyzer')
+        field_case = with_test[start:end]
+        subprocess.run(['git', 'apply', '--no-index', '--directory='+tmp.relative_to(ROOT).as_posix(), '-'],
                        cwd=ROOT, check=True, input=diff.encode('utf8'))
         changed = target.read_text(encoding='utf8')
         if changed == src or 'fn topo_tpc_order_note(' not in changed:
             raise ValueError('patch was not applied to the isolated copy')
         for label, text in [('original', src), ('patched', changed)]:
-            fixture = core(text) + test_code(label == 'patched')
+            fixture = core(text) + test_code(label == 'patched') + '\n' + field_case
+            if label == 'patched':
+                marker = '        assert_eq!(rep.gr_unit_stride, 0x10000);'
+                if fixture.count(marker) != 1:
+                    raise ValueError('ambiguous field fixture')
+                fixture = fixture.replace(marker, marker +
+                    '\n        assert!(!rep.notes.iter().any(|s| s.contains("match after sorting")));')
             if label == 'patched':
                 extra = text[text.index('    #[test]\n    fn topo_tpc_order_ga102_and_ad103()'):
                              text.index('    #[test]\n    fn mcfg_entry_validation_matches_loader_rules()')]

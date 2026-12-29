@@ -1,0 +1,55 @@
+diff --git a/tools/ssdiag/main.rs b/tools/ssdiag/main.rs
+--- a/tools/ssdiag/main.rs
++++ b/tools/ssdiag/main.rs
+@@ -19992,3 +19992,51 @@
++    #[test]
++    fn topology_hopper_h200_observed_tpc_order() {
++        // docs/evidence/h200-gh100-2335/diag-unlock-0.9.7-2x.txt, lines 604-653.
++        // Equal totals can coexist with two differing positions at the correct stride.
++        let boot0 = 0x1800_00a1;
++        let status = [0, 0x40, 0x40, 0x40, 0x40, 0, 0x40, 0x40];
++        let units = [
++            0x4424_4869, 0x3000_4808, 0x3000_4808, 0x3000_4808,
++            0x3000_4808, 0x3000_4808, 0x3000_4808, 0x3000_4809,
++        ];
++        let ids = [0, 0x0101, 0x2202, 0x2303, 0x2404, 0x0505, 0x0606, 0x2707];
++        let mut regs: Vec<(u32, u32)> = vec![
++            (0, boot0),
++            (GR_TOPO_UNITS, 0x180c_0008),
++            (PTOP_SCAL_NUM_GPCS, 8),
++            (PTOP_SCAL_TPC_GPC, 9),
++            (AMPADA_STATUS_OPT_GPC, 0),
++            (RING_ENUM_GPC, 8),
++        ];
++        for i in 0..8 {
++            let step = i as u32 * GR_GPC_UNIT_STRIDE_PHYSICAL;
++            regs.push((TPC_STATUS_BASE + 4 * i as u32, status[i]));
++            regs.push((GR_GPC_UNIT_BASE + step, units[i]));
++            regs.push((GR_GPC_RED_SWITCH_BASE + step, 0x0a20));
++            regs.push((GR_GPC_MYINDEX_BASE + step, ids[i]));
++        }
++        let rd = |off: u32| {
++            regs.iter().find(|&&(k, _)| k == off).map(|&(_, v)| v).unwrap_or(u32::MAX)
++        };
++        let rep = analyze_topology(&rd, boot0, "hopper");
++        assert_eq!(rep.gr_unit_stride, 0x10000);
++        assert_eq!(rep.status_active_tpcs, Some(66));
++        assert_eq!(rep.gr_tpc_sum, Some(66));
++        assert!(!rep.status_active_tpcs_partial);
++        assert_eq!(rep.gr_units.len(), 8);
++        for (i, row) in rep.gr_units.iter().enumerate() {
++            assert_eq!(row.tpc_count, Some(units[i] & 31));
++            assert_eq!(row.myindex_raw, ids[i]);
++        }
++        let warnings: Vec<_> = rep.warnings.iter().map(String::as_str)
++            .filter(|s| s.starts_with("GR unit GPC") && s.contains("TPC_COUNT="))
++            .collect();
++        assert_eq!(warnings, vec![
++            "GR unit GPC5 TPC_COUNT=8 != STATUS_OPT_TPC_GPC active=9",
++            "GR unit GPC7 TPC_COUNT=9 != STATUS_OPT_TPC_GPC active=8",
++        ]);
++    }
++
+     #[test]
+     fn topology_blackwell_gb20x_full_die_uses_10000_dense_stride() {
+         // Full-die GB203 (RTX 5080 full scan): 7 active GPCs x 6 TPC =

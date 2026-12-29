@@ -16,3 +16,7 @@ python -B tools/verify_gr_patch.py
 ```
 
 The updated run also includes [five additional reports](../references/community/gr-followup.json). Rust 1.98.1 ran eight original tests, eight patched integration tests and eight helper tests successfully. All 16 positional warnings survived. The five records with a permutation gained a note. The three controls emitted no new note. See [the initial analysis](../research/gr-order.md) and [the AD102 counterexample](../research/gr-followup.md). No issue or pull request has been submitted.
+
+### Separate Hopper regression
+
+The [H200 test-only patch](ssdiag-gh100-pair.patch) applies independently to the same upstream revision. It covers a case where totals match and two positions differ even at the corrected stride. The harness asserts that removing the added test restores the original source byte for byte. It then runs the test with both analyzers. The dense-order note must stay off because upstream handles Hopper separately. With this addition, Rust 1.98.1 passed nine tests on the original analyzer and seventeen with the note patch, including eight helper tests. The [comparison](../research/gr-gh100.md) explains why a hard-coded swap of slots 5 and 7 is unwarranted.
