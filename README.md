@@ -35,12 +35,13 @@ The extended tests use NumPy. The Windows adapter-binding tests run only on Wind
 
 ```sh
 python -m pip install numpy
+python -B tools/replay_matrix.py
 python -B -m unittest discover -s tests
 ```
 
-The replay recomputes published numerical evidence. It cannot authenticate original hardware or rerun a historical measurement. All public snapshots omit raw host inventories, GPU UUIDs, user paths and original screenshots. Download the repository to view HTML reports locally.
+The NumPy replay rebuilds matrix products from **17 distinct inputs over 23 launches** with an independent int64 reference. It checks [46 recorded output digests](experiments/matrix-digests.json) against the reconstructed little-endian FP32 results. The archived SM coverage and lane index checks remain reported observations. A numerical replay cannot authenticate original hardware. Public snapshots omit raw host inventories, GPU UUIDs, user paths and original screenshots. Download the repository to view HTML reports locally.
 
-The second command treats 0xfc0 as a hypothetical six-disabled GPC mask. It reads local JSON only and compares the 13 distinct predicted layouts. No actual card with that mask is assumed.
+The `--mask` example treats 0xfc0 as a hypothetical six-disabled GPC mask. It reads local JSON only and compares the 13 distinct predicted layouts. No actual card with that mask is assumed.
 
 ## Optional local measurements on Windows
 
