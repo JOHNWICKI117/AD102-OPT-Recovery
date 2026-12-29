@@ -1,0 +1,132 @@
+{
+  "sample": "A",
+  "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237",
+  "reviewed_utc": "2026-12-29 17:34:41 UTC",
+  "scope": "Two full public diagnostics from separate comments and the distinct five-field precheck in the later experiment. Integer masks use zero-based physical slots.",
+  "capture_times_known": false,
+  "same_boot_proven": false,
+  "simultaneous_precheck": false,
+  "comparison_scope": "changed_words compares only the two complete files. The first is earlier context. Do not impute missing fields to the within-report precheck.",
+  "experiment_precheck": {
+    "role": "A_experiment_precheck_5_fields",
+    "comment": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8155594357",
+    "comment_date_utc": "2026-12-28T15:43:01Z",
+    "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue237-2689-gpc8-ovr-race-1228/AD102_ovr_race.txt#L5-L16",
+    "git_blob_sha1": "acbcc9b3828373b3b5d6ac0df83273322ae63275",
+    "lines_1based": [5,16],
+    "raw": {
+      "OPT": [63,63,63,63,63,63,1,1,0,0,0,0],
+      "RECONF": [0,0,0,0,0,0,0,0,1,0,0,0],
+      "CTRL": [0,0,0,0,0,0,0,0,0,0,0,0],
+      "OVR": [0,0,0,0,0,0,0,0,0,0,0,0],
+      "STATUS": [63,63,63,63,63,63,1,1,1,0,0,0],
+      "DEFECTIVE": null,
+      "DISABLE_CP": null,
+      "STAT_GPC": null,
+      "OPT_GPC_DISABLE": null,
+      "OPT_GPC_DEFECTIVE": null
+    },
+    "shared_values_compared": 60,
+    "shared_values_matching": 60
+  },
+  "gpu": {
+    "die": "AD102",
+    "pci_id": "10de:2689",
+    "subsystem": "41621458",
+    "vbios": "95.02.6c.00.32",
+    "driver": "621.47"
+  },
+  "association": "Same public reporter, same SKU, subsystem, VBIOS, driver and ssdiag version. Hardware identity and boot continuity are not independently established.",
+  "files": [
+    {
+      "role": "pre_ssdiag_0.9.5",
+      "phase": "earlier_separate_diagnostic",
+      "comment_edited_utc": "2026-12-28T14:56:36Z",
+      "comment": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8154116116",
+      "comment_date_utc": "2026-12-28T14:50:41Z",
+      "url": "https://github.com/user-attachments/files/36933297/ssdiag_AD102.txt",
+      "sha256": "cc7a63cb7559812cf9bcd368da356a95c75f7972ade72d0713980ee2843eddfe",
+      "bytes": 51768,
+      "lines_1based": {
+        "metadata": [2,43,45,46],
+        "group_mask": 599,
+        "gr_range": [614,620],
+        "die_and_arrays_range": [633,637],
+        "matrix_and_counts_range": [641,654]
+      },
+      "raw": {
+        "STATUS": [63,63,63,63,63,63,1,1,1,0,0,0],
+        "OPT": [63,63,63,63,63,63,1,1,0,0,0,0],
+        "CTRL": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "DEFECTIVE": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "DISABLE_CP": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "RECONF": [0,0,0,0,0,0,0,0,1,0,0,0],
+        "OVR": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "STAT_GPC": 63,
+        "OPT_GPC_DISABLE": 63,
+        "OPT_GPC_DEFECTIVE": 0
+      },
+      "gr_unit_tpc_by_slot": [5,5,5,6,6,6],
+      "printed_gpcs": [6,7,8,9,10,11],
+      "active_tpc_by_gpc": [0,0,0,0,0,0,5,5,5,6,6,6],
+      "gr_unit_tpc": 33,
+      "reported_tpc": 33,
+      "reported_sm": 66,
+      "cuda_sm_count": null
+    },
+    {
+      "role": "post_ssdiag_0.9.5",
+      "phase": "later_report_post_diagnostic",
+      "comment": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8155594357",
+      "comment_date_utc": "2026-12-28T15:43:01Z",
+      "url": "https://github.com/user-attachments/files/36934911/AD102_post_unlock.txt",
+      "sha256": "22397b291e05cccc6a9f54d0625dfbc0800d9d0dedd26de4143d902d3b872bb4",
+      "bytes": 51173,
+      "lines_1based": {
+        "metadata": [2,43,45,46],
+        "group_mask": 593,
+        "gr_range": [608,614],
+        "die_and_arrays_range": [627,631],
+        "matrix_and_counts_range": [635,648]
+      },
+      "raw": {
+        "STATUS": [63,63,63,63,63,63,1,1,0,0,0,0],
+        "OPT": [63,63,63,63,63,63,1,1,0,0,0,0],
+        "CTRL": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "DEFECTIVE": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "DISABLE_CP": [0,0,0,0,0,0,0,0,0,0,0,0],
+        "RECONF": [0,0,0,0,0,0,0,0,1,0,0,0],
+        "OVR": [0,0,0,0,0,0,0,0,1,0,0,0],
+        "STAT_GPC": 63,
+        "OPT_GPC_DISABLE": 63,
+        "OPT_GPC_DEFECTIVE": 0
+      },
+      "gr_unit_tpc_by_slot": [5,5,6,6,6,6],
+      "printed_gpcs": [6,7,8,9,10,11],
+      "active_tpc_by_gpc": [0,0,0,0,0,0,5,5,6,6,6,6],
+      "gr_unit_tpc": 34,
+      "reported_tpc": 34,
+      "reported_sm": 68,
+      "cuda_sm_count": null
+    }
+  ],
+  "changed_words": [
+    {
+      "field": "STATUS",
+      "gpc": 8,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "field": "OVR",
+      "gpc": 8,
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "post_archive_index": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/docs/evidence/issue237-2689-gpc8-ovr-race-1228/README.md#L38-L42",
+  "limits": [
+    "This extends A. Do not count again as a distinct board or independent S-layout observation.",
+    "GR slot labels follow the tool's ordering. reported_sm is computed from active TPC counts. CUDA enumeration, active SM-ID coverage, numeric correctness, and stability are not demonstrated by these data."
+  ]
+}
