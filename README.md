@@ -8,7 +8,9 @@
 
 ## Can TPC masks predict the order of SM pairs?
 
-[One ordering rule matched 105 of 105 pairs in two additional public tables](research/tpc-rank.md). We fixed the predicted sequences before comparing 41 pairs on an RTX 3090 and 64 on an RTX 4090. The same rule fits our 33 local pairs under an affinity-based interpretation. The test cases all share the same kind of missing bit, leaving open a simpler explanation based on counts. Physical GPC assignment on our card remains unresolved.
+**[A GA106 record with a missing middle bit breaks both predictions](research/ga106-counterexample.md).** The even-first rule missed 6 of 14 pairs, and the counts-only alternative missed 4. Two new descriptions using PES groups fit the observations, but both leave eight possible missing-bit triples on our AD102. The [4090 signatures](research/ga106-counterexample.md#a-prospective-test-on-ad102) show how another observation could distinguish them.
+
+The earlier rule [matched all 105 pairs on an RTX 3090 and an RTX 4090](research/tpc-rank.md). Their short groups all lacked bit 0. Those matches still reproduce. Physical GPC assignment on our card remains unresolved.
 
 ## Could 68 SMs identify a yellow OFF recovery?
 

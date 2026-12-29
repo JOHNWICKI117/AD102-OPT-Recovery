@@ -1,5 +1,7 @@
 # A TPC ordering rule predicts 105 pairs on two other GPUs
 
+**Follow-up.** [A GA106 record](ga106-counterexample.md) with a different gap contradicts both rules below. The original predictions and scores are preserved. The single missing-bit triple inferred below depends on an assumption that failed on the additional record.
+
 **The precomputed sequence matched all 41 pairs in a public RTX 3090 table and all 64 pairs in an RTX 4090 table.** The rule uses enabled TPC positions and the order of logical groups. It also accounts for all 33 pair positions in our 66-SM AD102 experiment under a stated translation between two numbering systems. It does not identify which physical GPC on our board carries a particular mask.
 
 The 3090 and 4090 results are checks against previously published data. We knew the mask and count profiles. We fixed the [rule](../tools/tpc_rank.py) and both [predicted sequences](../experiments/rank-predictions.json) locally before comparing the SM coordinates. A separate researcher had located the tables and reported their sizes. This was a retrospective test, without public preregistration. Both inputs come from one project and driver version. We made no rotation, relabeling or offset adjustment after comparison.

@@ -1,0 +1,51 @@
+[
+  {
+    "arch": "AD104",
+    "tpc_to_pes": [0, 0, 1, 1, 2, 2],
+    "virtual": [0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 0, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5]
+  },
+  {
+    "arch": "GA104",
+    "tpc_to_pes": [0, 0, 1, 1],
+    "virtual": [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 2, 2, 2, 2, 2, 3, 3, 3, 3]
+  },
+  {
+    "arch": "TU116",
+    "tpc_to_pes": [0, 0, 1, 1],
+    "virtual": [0, 0, 1, 1, 1, 0, 2, 2, 2, 3, 3]
+  },
+  {
+    "arch": "GA102",
+    "tpc_to_pes": [0, 0, 1, 1, 2, 2],
+    "virtual": null
+  },
+  {
+    "arch": "AD102",
+    "tpc_to_pes": [0, 0, 1, 1, 2, 2],
+    "virtual": null
+  },
+  {
+    "arch": "GA106",
+    "source": "https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/traces/rpctrace_ga106_boot1.bin",
+    "pair_coordinates": [
+      [1, 0],
+      [2, 0],
+      [0, 0],
+      [1, 2],
+      [2, 2],
+      [0, 2],
+      [1, 4],
+      [2, 4],
+      [0, 3],
+      [1, 1],
+      [2, 1],
+      [0, 1],
+      [1, 3],
+      [2, 3]
+    ],
+    "tpc_to_pes": [0, 0, 1, 1, 2],
+    "virtual": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4],
+    "mask_table_sha256": "43514c58928bc407a127e669a515b9ce13e2ba818db90e1756680330397226d3",
+    "sm_table_sha256": "95d9b2afcb0a104c731e2bc888cc5a8fed55ba3063ec2da7ccc8ffd402b64704"
+  }
+]

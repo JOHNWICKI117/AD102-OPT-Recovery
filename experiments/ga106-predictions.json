@@ -1,0 +1,53 @@
+{
+  "file": "rpctrace_ga106_boot1.bin",
+  "source_sha256": "076aefc48079f19a7e9d1fe624e4be26d5f41286f38d6f5281a6fbc4a8014712",
+  "driver": "580.159.04",
+  "rule_sha256": "3a258c059a2f015a42d1875fc8277aeb83b5e99178ab93e3877d596f3dfa8165",
+  "width": 5,
+  "gpc_mask": 7,
+  "by_slot": [31, 27, 31],
+  "logical_counts": [4, 5, 5],
+  "logical_to_slot": [
+    [1, 0, 2],
+    [1, 2, 0]
+  ],
+  "assumptions": "Test the previously fixed even-first rule with measured masks and, separately, with all gaps assumed low. Score (logical GPC, local TPC) by ascending global TPC, one mismatch per wrong pair. No shifts, regrouping or relabeling. Identical table copies count once.",
+  "measured": {
+    "active": [27, 31, 31],
+    "order": [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [1, 2],
+      [2, 2],
+      [0, 3],
+      [1, 4],
+      [2, 4],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [0, 2],
+      [1, 3],
+      [2, 3]
+    ]
+  },
+  "counts_only": {
+    "active": [30, 31, 31],
+    "order": [
+      [1, 0],
+      [2, 0],
+      [0, 1],
+      [1, 2],
+      [2, 2],
+      [0, 3],
+      [1, 4],
+      [2, 4],
+      [0, 0],
+      [1, 1],
+      [2, 1],
+      [0, 2],
+      [1, 3],
+      [2, 3]
+    ]
+  }
+}
