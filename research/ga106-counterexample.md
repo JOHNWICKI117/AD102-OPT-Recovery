@@ -1,5 +1,7 @@
 # A missing middle TPC breaks both predictions
 
+**Later tests.** Relaxing the local rank assumption admits [two fixed orders that recover all 172 pair coordinates](bit-orders.md). A [separate check of the PES and PPC fields](pes-index.md) finds a mismatch between the index conventions for counts and masks.
+
 **Follow-up.** [The SCG comparison](scg-order.md) tests the scan order independently of the choice of PES members. It also gives a four-label test of inter-group ordering on AD103.
 
 **The RTX 3060 record rejects the even-bit-first rule as a general explanation.** With the reported masks, it misses 6 of 14 pair positions. The alternative that infers a low-bit gap from group counts misses 4. The [earlier 105 matches](tpc-rank.md) still reproduce on the RTX 3090 and 4090, whose short groups all lack bit 0.

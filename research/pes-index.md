@@ -1,0 +1,44 @@
+# When the PES count and mask at one index describe different groups
+
+**中文摘要**　同一条查询里的数量和掩码可能引用不同的 GPC。在公开的 RTX 4070 记录中，索引 1 返回 3 和 0，索引 4 返回 0 和 7。逻辑组 1 实际映射到物理组 2，后者的掩码为 7。六份归档一共 65 个有效或已分配的表位置，六处数量与掩码置位数不同。另有 23 次失败查询，全部排除。这些字段可以查出编号混用，不能确定某个组内逻辑 TPC 对应哪一位。
+
+## A concrete wrong join
+
+On the archived [AD104 RTX 4070](https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/traces/real_ad104/grfs_probe_real_ad104_4070.txt#L119-L143), index 1 has a zero ordinary PPC mask. Logical group 1 has six TPCs. Taking both numbers as properties of the same group would place six TPCs in a group with no active PES. The recorded logical-to-chiplet map sends group 1 to **slot 2**, whose mask is 7. The zero belongs to the disabled physical slot 1. Index 4 illustrates the reverse error. Its PES count is zero but all three bits of the active mask are set.
+
+The [580.159.04 implementation](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/b81d58ee0224d1d290bef1c080592b619e184042/src/nvidia/src/kernel/gpu/subdevice/subdevice_ctrl_gpu_kernel.c#L1930-L1974) warns about the overloaded index. The same integer selects a count from one array and a mask from another. The position-to-PES array is copied from a common source. The ordinary [PPC path](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/b81d58ee0224d1d290bef1c080592b619e184042/src/nvidia/src/kernel/gpu/gr/kernel_graphics.c#L3574-L3612) can read the same mask array. Agreement between these fields cannot serve as two independent observations. The [GRMGR batch query](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/b81d58ee0224d1d290bef1c080592b619e184042/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080grmgr.h#L108-L118) accepts a logical or local index and returns the corresponding physical PPC mask in the relevant cases.
+
+[Kayfabe's upstream analysis](https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/crates/kf-abi/src/grstatic.rs#L161-L177) already identifies logical indexing of the PES counts. We checked the **joint** count, mask, mapping and SM consequences across the same six published captures. There are no new devices in this comparison.
+
+## Reconstruction
+
+| Die | Data used | Indices compared | Indices where count differs from mask population | (count, PPC mask) at those indices |
+|---|---|---:|---|---|
+| AD104 | [Host responses](https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/traces/real_ad104/grfs_probe_real_ad104_4070.txt#L114-L209) | 12 | 1, 4 | (3,0), (0,7) |
+| GA104 | [Host responses](https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/traces/real_ga104/grfs_probe_real_ga104_3060ti.txt#L117-L212) | 7 | 0, 5 | (2,0), (0,3) |
+| TU116 | [Host responses](https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/traces/real_tu116/grfs_probe_real_tu116_1660s.txt#L76-L171) | 6 | none | — |
+| GA102 | [575 tables](https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/traces/ga102_boot1.bin) | 12 | none | — |
+| AD102 | [575 tables](https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/traces/ad102_boot1.bin) | 12 | 0, 11 | (3,0), (0,7) |
+| GA106 | [580 tables](https://github.com/reindertpelsma/kayfabe/blob/921c39444faede8c36e69eef50f8aa5103328378/traces/rpctrace_ga106_boot1.bin) | 16 | none | — |
+
+**Host records.** For each successful index, the parser checks the full [56-byte PES response](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/b81d58ee0224d1d290bef1c080592b619e184042/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080gpu.h#L2201-L2243) against the printed summary and checks the preceding [24-byte PPC response](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/b81d58ee0224d1d290bef1c080592b619e184042/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080gr.h#L1817-L1843). The summary omits the active PES mask on the index sweep. Its underlying response retains it. All 25 valid rows have active PES mask equal to the ordinary PPC mask. The other 23 of 48 probes failed and were excluded. For every one of 12 valid logical GRMGR queries, the result equals the ordinary PPC mask at the recorded chiplet. On each of these boards the nonzero masks are identical, so the PPC results alone cannot recover the chiplet map.
+
+**Archived binary records.** The parser checks the original file hashes and repeated arrays. The PPC payload starts at byte offsets 222856 and 594440 on GA102, 214560 and 576392 on AD102, and 230168 and 641752 on GA106. Each pair has matching command and size fields and identical payloads. The two copies contribute one observation. The [575 layout](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/575.51.03/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080internal.h#L485-L495) has 12 entries per engine, the [580 layout](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/b81d58ee0224d1d290bef1c080592b619e184042/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080internal.h#L483-L499) has 16. Only engine zero contains nonzero entries here. Array capacity includes unused entries. These are 40 allocated positions, with no claim of 40 implemented groups.
+
+The [numeric extract](../references/community/pes-index.json) contains only the count and mask arrays, host comparisons and nonzero counts of auxiliary SM fields. In all six reports, nonzero counts occupy a dense logical prefix. Physical-mask support agrees with the slots carrying enabled TPCs. Mapping enabled bit positions through the common position-to-PES table matches those PPC masks. Every active slot retains every PES in its observed width. This comparison cannot discriminate member orders within a PES.
+
+## What constrains a physical bit?
+
+* Setting a local TPC ID equal to the physical bit number picks a disabled bit in **7 of 172** pair positions. Doing the same with the recorded virtual TPC ID picks a disabled bit in **4 of 67**. The short groups in each report have the same gap within that report, so interchanging same-sized groups cannot fix these contradictions.
+* The [580 SM structure](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/b81d58ee0224d1d290bef1c080592b619e184042/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080gr.h#L1133-L1215) contains a physical CPC field. It is zero in all 134 SM rows where present. The 575 layouts omit that field. Virtual GPC, migratable TPC and uGPU fields are zero in all 344 SM rows examined. A constant field does not distinguish individual members.
+* There is independent **implementation** support for ranking enabled bits in ascending order. NVIDIA's [nvgpu map construction](https://github.com/nvidia-mirror/linux-nvgpu/blob/e2d19ad097705759f616989606ca97b8480aff8e/drivers/gpu/nvgpu/common/gr/gr_config.c#L683-L720) enumerates enabled physical TPC positions from low to high within an already selected physical GPC. Its [ECC code](https://github.com/nvidia-mirror/linux-nvgpu/blob/e2d19ad097705759f616989606ca97b8480aff8e/drivers/gpu/nvgpu/common/gr/gr_ecc.c#L100-L130) uses the resulting physical IDs. The [SM export](https://github.com/nvidia-mirror/linux-nvgpu/blob/e2d19ad097705759f616989606ca97b8480aff8e/drivers/gpu/nvgpu/os/linux/ioctl_ctrl.c#L1173-L1212) can separately translate a PES-aware internal TPC index. The [conversion](https://github.com/nvidia-mirror/linux-nvgpu/blob/e2d19ad097705759f616989606ca97b8480aff8e/drivers/gpu/nvgpu/hal/gr/init/gr_init_gv11b_fusa.c#L339-L364) adds the sizes of earlier PESs and the count of lower members of this PES. [TU104](https://github.com/nvidia-mirror/linux-nvgpu/blob/e2d19ad097705759f616989606ca97b8480aff8e/drivers/gpu/nvgpu/hal/init/hal_tu104.c#L539), [GA100](https://github.com/nvidia-mirror/linux-nvgpu/blob/e2d19ad097705759f616989606ca97b8480aff8e/drivers/gpu/nvgpu/hal/init/hal_ga100.c#L617) and [GA10B](https://github.com/nvidia-mirror/linux-nvgpu/blob/e2d19ad097705759f616989606ca97b8480aff8e/drivers/gpu/nvgpu/hal/init/hal_ga10b.c#L609) bind that conversion. This is a different driver path. It does not establish the meaning of every desktop Ada RM index.
+
+The [permutation comparison](bit-orders.md) tests what happens when the ascending-rank assumption is relaxed. Neither comparison observes a new TPC or ties an execution position to a disabled physical member.
+
+## Reproduce
+
+    python -B tools/pes_coordinates.py --check
+    python -B -m unittest discover -s tests -p "test_pes_coordinates.py"
+    python -B tools/pes_coordinates.py --verify-files DIRECTORY
+
+The optional third command needs the six cited public files together under their original basenames. It checks the earlier [SM and mask projections](tpc-rank.md) before rescoring the additional fields. No driver or GPU is accessed.

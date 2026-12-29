@@ -8,6 +8,10 @@
 
 ## Can TPC masks predict the order of SM pairs?
 
+**[Two global positions could distinguish four explanations](research/bit-orders.md)** on a particular 64-TPC AD102 layout. All four fit the same 172 published pair coordinates. Only the local ranks at positions 20 and 21 together distinguish them with two observations, even if the two short groups exchange physical slots. No matching order table has been observed for that layout.
+
+[Six archived reports show why the index matters](research/pes-index.md). At AD102 index 0 the PES count is three but the PPC mask is zero. Index 11 has the reverse pattern. A logical row and a physical slot can have the same numeric index and refer to different groups.
+
 **[The first 198 block indices reproduce all 33 SM pairs](research/cta-order.md)** in 29 archived full-device launches on one AD102. A displacement of 99 uniquely matches the prior CUPTI grouping. In a separate test, 66 single-pair matrix and FMA launches matched all 3,168 predicted early positions. The sequence breaks down later.
 
 **[Which measurements could locate a newly active TPC?](research/pair-anchors.md)** Under the A/C ordering model, three carefully chosen cross-stage identities can suffice while 22 arbitrary ones can still leave two answers. Without a within-group order, five surviving members of the growing group must be identified. The available software observations lack this independent identity.
