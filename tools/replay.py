@@ -22,6 +22,8 @@ def main():
         flags = [] if name in {"check_sample_c","validate_gr"} else ["--check"]
         subprocess.run([sys.executable, "-B", "-X", "utf8", f"tools/{name}.py", *flags],
                        check=True, cwd=ROOT)
+    subprocess.run([sys.executable,"-B","tools/replay_green.py","--check","--file",
+                    "experiments/green-repeat.json"],check=True,cwd=ROOT)
     print("PASS  Published numerical evidence reproduced offline")
 
 

@@ -104,7 +104,7 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
     CUDA_OK(cuModuleGetFunction,&fn,module,"check_partition");
     CUDA_OK(cuMemAlloc,&mem,2048*32*sizeof(Sample));
     sample(fn,mem,nullptr,-1,0,19);
-    // In the pooled control the 33 split outputs get distinct, nonzero six-bit
+    // In the pooled control the split outputs get distinct, nonzero six-bit
     // membership patterns. Each launch uses all resources with one bit set.
     const bool pooled=mode=="pooled";
     for (int step=0;step<(pooled?6:int(parts.size()));++step) {
@@ -141,7 +141,9 @@ static void exercise(CUdevice dev, std::vector<CUdevResource>& parts, const std:
 }
 
 int main(int argc, char** argv) try {
-    if (argc!=3) return 2;
+    if (argc!=4) return 2;
+    if (std::strcmp(argv[3],"66") && std::strcmp(argv[3],"68")) return 2;
+    const int expected=std::atoi(argv[3]);
     const std::string mode(argv[1]);
     if (mode!="info" && mode!="plain" && mode!="trace" && mode!="reverse" && mode!="pooled") return 2;
     if (mode=="trace" || mode=="reverse" || mode=="pooled") {
@@ -157,7 +159,7 @@ int main(int argc, char** argv) try {
     CUDA_OK(cuDriverGetVersion,&version);
     int n=attribute(dev,CU_DEVICE_ATTRIBUTE_MULTIPROCESSOR_COUNT);
     int arch=10*attribute(dev,CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR)+attribute(dev,CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MINOR);
-    if (n!=66 || arch!=89) throw std::runtime_error("expected 66 SM baseline");
+    if (n!=expected || arch!=89) throw std::runtime_error("unexpected SM count or architecture");
     int domains=-1, width=-1;
     auto drc=cuDeviceGetAttribute(&domains,CU_DEVICE_ATTRIBUTE_LOCALITY_DOMAIN_COUNT,dev);
     auto wrc=cuDeviceGetAttribute(&width,CU_DEVICE_ATTRIBUTE_LOCALITY_DOMAIN_MULTIPROCESSOR_COUNT,dev);
@@ -169,11 +171,11 @@ int main(int argc, char** argv) try {
     unsigned count=0;
     CUDA_OK(cuDevSmResourceSplitByCount,nullptr,&count,&initial,nullptr,0,2);
     std::printf("{\"count\":%u}\n",count);
-    if (count!=33 || sm.smCount!=66 || sm.smCoscheduledAlignment!=2) return 4;
+    if (count!=unsigned(expected/2) || sm.smCount!=unsigned(expected) || sm.smCoscheduledAlignment!=2) return 4;
     std::vector<CUdevResource> parts(count);
     CUdevResource tail{};
     CUDA_OK(cuDevSmResourceSplitByCount,parts.data(),&count,&initial,&tail,0,2);
-    if (count!=33) return 5;
+    if (count!=unsigned(expected/2)) return 5;
     for (const auto& r:parts)
         if (r.sm.smCount!=2 || r.sm.smCoscheduledAlignment!=2) return 6;
     std::printf("{\"split\":%u,\"sm_each\":%u,\"alignment_each\":%u}\n",count,parts[0].sm.smCount,parts[0].sm.smCoscheduledAlignment);

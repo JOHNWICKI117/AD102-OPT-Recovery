@@ -8,6 +8,7 @@ import subprocess
 from build_green import build, ROOT, digest
 from consensus import normalize, api_calls
 from green_sdk import SDK
+from replay_green import MODES, collect
 
 SYS=Path(os.environ['SystemRoot'])/'System32'
 
@@ -37,14 +38,23 @@ def check_signatures():
     subprocess.run([str(SYS/'WindowsPowerShell/v1.0/powershell.exe'),'-NoProfile','-NonInteractive',
                     '-Command',cmd],cwd=ROOT,check=True,timeout=60)
 
-def capture(mode,bdf):
-    bdf=normalize(bdf)
+def prepare():
     exe,record=build()
     check_signatures()
     require(not list(exe.parent.glob('*.dll')),'unexpected app-local driver')
     require(digest(SDK/'bin/x86_64/cupti64_13.dll')==record['headers']['bin/x86_64/cupti64_13.dll'],'tracer changed')
-    live,identity,_=api_calls(bdf)
-    require(live['cuda_sm']==66 and live['cuda_cc']==[8,9] and live['nvml_core_count']==8448,'baseline required')
+    return exe,record
+
+def check_device(observed,expected):
+    require(expected in (66,68) and observed['cuda_sm']==expected and observed['cuda_cc']==[8,9],
+            'expected SM count or compute capability not present')
+    require(observed['nvml_core_rc']==0 and observed['nvml_core_count'] in (8448,8704),'unexpected NVML observation')
+
+def capture(mode,bdf,expected,compiled,binding):
+    exe,record=compiled
+    live,identity,luid=api_calls(bdf)
+    require((live,identity,luid)==binding,'device binding changed between runs')
+    check_device(live,expected)
     pre=monitor(bdf)
     print("before",pre,flush=True)
     require(0<pre['temp_c']<65 and 0<=pre['busy_pct']<50 and pre['free_mib']>=1024,
@@ -54,15 +64,15 @@ def capture(mode,bdf):
     env=dict(os.environ)
     env.update(PATH=str(SYS),CUDA_MODULE_LOADING="LAZY")
     require(digest(exe)==record['exe_sha256'],"probe changed")
-    proc=subprocess.run([str(exe),mode,bdf],capture_output=True,timeout=22,env=env,cwd=ROOT)
+    proc=subprocess.run([str(exe),mode,bdf,str(expected)],capture_output=True,timeout=22,env=env,cwd=ROOT)
     (folder/'output.jsonl').write_bytes(proc.stdout)
     (folder/'stderr.txt').write_bytes(proc.stderr)
     print(folder,proc.returncode,proc.stderr.decode(errors="replace")[:290])
     post=monitor(bdf)
     print("after",post)
-    after,token,_=api_calls(bdf)
+    after,token,luid2=api_calls(bdf)
     meta=dict(before=pre,after=post,build=record,mode=mode,output_sha256=digest(folder/'output.jsonl'),
-              same_adapter=token==identity and live==after and pre['driver']==post['driver'],
+              same_adapter=(after,token,luid2)==binding and pre['driver']==post['driver'],
               rc=proc.returncode)
     (folder/'meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf-8')
     require(proc.returncode==0 and meta['same_adapter'] and 0<post['temp_c']<65,"run incomplete")
@@ -70,13 +80,38 @@ def capture(mode,bdf):
     for row in rows[:4]: print(row)
     jobs=[row for row in rows if 'partition' in row and row['partition']>=0]
     trace=[row for row in rows if 'activity' in row]
-    print('jobs',len(jobs),jobs[:2],'traces',len(trace),trace[:2])
+    print('jobs',len(jobs),'traces',len(trace))
     if trace: print(rows[-1])
     return folder
 
+def run(mode,bdf,expected):
+    bdf=normalize(bdf)
+    compiled=prepare()
+    binding=api_calls(bdf)
+    check_device(binding[0],expected)
+    if mode!='suite':
+        return capture(mode,bdf,expected,compiled,binding)
+    folders=[capture(s,bdf,expected,compiled,binding) for s in MODES]
+    data=collect(folders)
+    count=data['summary']['sm_count']
+    cores=binding[0]['nvml_core_count']
+    data['suite']=dict(sm_attribute=expected,reported_cores=cores,
+                       core_count_agrees=cores==count*128,
+                       cuda_nvml_identity_and_cuda_luid_stable=True,
+                       same_physical_board_across_suites=None)
+    dest=folders[0]/'suite.json'
+    with dest.open('x',encoding='utf-8',newline='\n') as f:
+        json.dump(data,f,indent=2)
+        f.write('\n')
+    print(dest)
+    print('Observed',count,'scheduled SMs. NVML core count agrees:',cores==count*128)
+    return dest
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('info','plain','trace','reverse','pooled'))
+    parser.add_argument('mode',choices=('info','suite',*MODES))
     parser.add_argument('bdf')
+    parser.add_argument('--expect-sm',type=int,choices=(66,68),default=66,
+                        help='required device observation, never configures the GPU')
     args=parser.parse_args()
-    capture(args.mode,args.bdf)
+    run(args.mode,args.bdf,args.expect_sm)

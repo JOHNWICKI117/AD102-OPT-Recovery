@@ -27,7 +27,7 @@ def histogram(job):
     require(len(data)==len(entries) and sum(data.values())==job['threads'],'incomplete histogram')
     return set(data)
 
-def pooled_pairs(pools):
+def pooled_pairs(pools, sm_count=66):
     """Join solely by shared presence across the six launches, without a singleton map."""
     require(len(pools)==6,'six launches needed')
     sm_codes=defaultdict(int)
@@ -35,7 +35,8 @@ def pooled_pairs(pools):
     for bit,(sms,tpcs) in enumerate(pools):
         for x in sms: sm_codes[x] |= 1<<bit
         for x in tpcs: tpc_codes[x] |= 1<<bit
-    require(len(sm_codes)==66 and len(tpc_codes)==33 and len(set(tpc_codes.values()))==33,
+    require(sm_count in (66,68) and len(sm_codes)==sm_count and
+            len(tpc_codes)==len(set(tpc_codes.values()))==sm_count//2,
             'membership coverage or separation failed')
     by_code=defaultdict(set)
     for sm,code in sm_codes.items(): by_code[code].add(sm)
@@ -46,16 +47,19 @@ def pooled_pairs(pools):
 def analyze_run(mode, rows):
     require(mode in MODES,'unexpected run type')
     dev,res,num,split=rows[:4]
-    require(dev['sm']==66 and dev['cc']==89 and res['sm_count']==66 and
-            res['alignment']==2 and res['min_sm']==2 and num['count']==33 and
-            split==dict(split=33,sm_each=2,alignment_each=2),'unexpected resource geometry')
+    n=dev['sm']
+    require(type(n) is int and n in (66,68),'requires 66 or 68 observed SMs')
+    groups=n//2
+    require(dev['cc']==89 and res['sm_count']==n and
+            res['alignment']==2 and res['min_sm']==2 and num['count']==groups and
+            split==dict(split=groups,sm_each=2,alignment_each=2),'unexpected resource geometry')
     rest=rows[4:]
     jobs=[r for r in rest if 'partition' in r]
     acts=[r for r in rest if 'activity' in r]
     stats=[r for r in rest if 'records' in r]
     require(len(jobs)+len(acts)+len(stats)==len(rest),'unexpected record')
     traces={a['activity']:a for a in acts}
-    expected=list(range(100,106)) if mode=='pooled' else list(range(33))
+    expected=list(range(100,106)) if mode=='pooled' else list(range(groups))
     if mode=='reverse': expected.reverse()
     require([j['partition'] for j in jobs]==[-1,*expected,-2], 'incomplete launch order')
     if mode=='plain':
@@ -66,9 +70,9 @@ def analyze_run(mode, rows):
                 'ambiguous process-local activity join')
         require(stats==[dict(records=len(acts),dropped=0,errors=0)],'trace incomplete')
     control=histogram(jobs[0])
-    require(len(control)==66 and control==histogram(jobs[-1]),'full SM control mismatch')
+    require(len(control)==n and control==histogram(jobs[-1]),'full SM control mismatch')
     for j in jobs:
-        require(j['threads']==(8192 if 0<=j['partition']<33 else 65536),'unexpected grid')
+        require(j['threads']==(8192 if 0<=j['partition']<groups else 65536),'unexpected grid')
         require(j['errors']==j['index_errors']==j['migrations']==0,'arithmetic, index or migration discrepancy')
     pairs={}; sm_by_part={}; tpc_by_part={}; pools=[]
     for step,j in enumerate(jobs[1:-1]):
@@ -91,7 +95,7 @@ def analyze_run(mode, rows):
             tpc_by_part[j['partition']]=tpc
     codes={}
     if mode=='pooled':
-        pairs,codes=pooled_pairs(pools)
+        pairs,codes=pooled_pairs(pools,n)
         require(set().union(*pairs.values())==control,'incomplete pooled SM coverage')
     else:
         require(set().union(*sm_by_part.values())==control,'isolated sets overlap or miss SMs')
@@ -108,7 +112,7 @@ def summarize(runs):
     require(a['sm_by_part']==b['sm_by_part']==c['sm_by_part'],'partition SM sets disagree')
     require(a['pairs']==b['pairs']==p['pairs'],'singleton and pooled TPC assignments disagree')
     rows=[]
-    for part in range(33):
+    for part in range(len(a['control'])//2):
         t=a['tpc_by_part'][part]
         code=p['codes'][t]
         require(code==1+(17*part+5)%63,'pooled selection mismatch')
@@ -145,13 +149,14 @@ def main():
     group.add_argument('--record',type=Path,nargs=4,metavar='RUN',help='build a new extract once from four private captures')
     group.add_argument('--check',action='store_true')
     parser.add_argument('--local',action='store_true',help='also match original captures in dumps')
+    parser.add_argument('--file',type=Path,default=OUT,help='read or create a separate observation file')
     args=parser.parse_args()
     if args.record:
         data=collect(args.record)
-        with OUT.open('x',encoding='utf8',newline='\n') as f:
+        with args.file.open('x',encoding='utf8',newline='\n') as f:
             json.dump(data,f,indent=2)
             f.write('\n')
-    saved=json.loads(OUT.read_bytes())
+    saved=json.loads(args.file.read_bytes())
     summary=summarize(saved['runs'])
     require(saved['summary']==summary,'published summary differs')
     if args.local:
