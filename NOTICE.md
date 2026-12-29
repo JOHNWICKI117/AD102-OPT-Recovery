@@ -1,5 +1,7 @@
 # Attribution and scope
 
+The [SCG comparison](research/scg-order.md) credits the Linux Nouveau and NVIDIA nvgpu contributors for the scoring methods and NVIDIA for its published virtual-ID examples. The Python implementation is an independent numerical model. No driver code, patent figures or new captures are included.
+
 Original code and documentation in this repository are available under the [GNU General Public License version 2 only](LICENSE). Copyright 2026 AD102-OPT-Recovery contributors. The warranty disclaimer in the license applies.
 
 The [diagnostic text patch](patches/ssdiag-def-counts.patch) contains context from [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker/tree/3a2144d24ebd7118f0087cd62a22d58d1f9511b3), credited to its respective contributors under [GPL-2.0-only](https://github.com/physicsdolphin/nv-uefi-unlocker/blob/3a2144d24ebd7118f0087cd62a22d58d1f9511b3/Cargo.toml#L19). The proposed change dated 2026-12-30 appends a clarification to six output strings.

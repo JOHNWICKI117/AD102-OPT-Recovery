@@ -19,7 +19,7 @@ def main():
     for name in ("validate_gr", "check_community", "check_sample_c", "compare_layouts", "paired_status",
                  "check_chain", "order_model", "summarize_repeats", "render_evidence",
                  "replay_green", "fit_logical_order", "render_pairs", "gr_order", "gr_followup", "gr_ids",
-                 "gr_gh100", "tpc_rank_check", "pes_order"):
+                 "gr_gh100", "tpc_rank_check", "pes_order", "scg_order"):
         flags = [] if name in {"check_sample_c","validate_gr"} else ["--check"]
         subprocess.run([sys.executable, "-B", "-X", "utf8", f"tools/{name}.py", *flags],
                        check=True, cwd=ROOT)

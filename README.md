@@ -8,6 +8,8 @@
 
 ## Can TPC masks predict the order of SM pairs?
 
+**[Four group labels could distinguish three ordering models on AD103](research/scg-order.md).** A replay of the published SCG score exposes a local numbering assumption that fails on every GA106 group. A variant using a virtual index fits the known pairs. The four-label test is a prediction, with no matching AD103 observation yet.
+
 **[A GA106 record with a missing middle bit breaks both predictions](research/ga106-counterexample.md).** The even-first rule missed 6 of 14 pairs, and the counts-only alternative missed 4. Two new descriptions using PES groups fit the observations, but both leave eight possible missing-bit triples on our AD102. The [4090 signatures](research/ga106-counterexample.md#a-prospective-test-on-ad102) show how another observation could distinguish them.
 
 The earlier rule [matched all 105 pairs on an RTX 3090 and an RTX 4090](research/tpc-rank.md). Their short groups all lacked bit 0. Those matches still reproduce. Physical GPC assignment on our card remains unresolved.
