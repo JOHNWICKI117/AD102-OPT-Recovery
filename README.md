@@ -6,6 +6,10 @@
 
 [Explore the offline HTML comparison](research/evidence.html) · [13 intermittent matrix checks](benchmarks/repeatability.md)
 
+## Could 68 SMs identify a yellow OFF recovery?
+
+**Counts alone leave six possible cases here.** Two independent public diagnostics on GA102 and AD103 produced five positional warnings even though the counts agree after sorting. We reproduced these warnings with the original Rust analysis function. For the two archived AD102 layouts, either OPT position and the RECONF position all predict the same counts under an increasing-count model. [Evidence and six simulations](research/gr-order.md) · [Candidate diagnostic patch and tests](patches/gr-order-draft.md)
+
 ## Direct affinity observations on one AD102
 
 **All 33 logical TPCs now have a measured affinity label and a pair of scheduled SM IDs.** The six labels from `SR_AFFINITY` agree with all 24 timing measurements. A separate run matched all 33 triples again in one process using CUPTI and the same CUDA stream per allocation. These labels describe visible units. Both historical physical masks remain compatible with the measured counts.

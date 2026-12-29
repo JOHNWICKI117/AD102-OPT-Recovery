@@ -1,0 +1,273 @@
+{
+  "field": [
+    {
+      "arch": "AD103",
+      "enabled_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "status_counts": [
+        5,
+        6,
+        6,
+        3,
+        6,
+        6,
+        6
+      ],
+      "gr_counts": [
+        3,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "total_matches": true,
+      "positional_match": false,
+      "ascending_model_match": true,
+      "same_multiset": true,
+      "mismatch_rows": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          1,
+          5,
+          6
+        ],
+        [
+          3,
+          6,
+          3
+        ]
+      ],
+      "count_preserving_bijections": 120
+    },
+    {
+      "arch": "GA102",
+      "enabled_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "status_counts": [
+        6,
+        5,
+        6,
+        6,
+        5,
+        6,
+        6
+      ],
+      "gr_counts": [
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "total_matches": true,
+      "positional_match": false,
+      "ascending_model_match": true,
+      "same_multiset": true,
+      "mismatch_rows": [
+        [
+          0,
+          5,
+          6
+        ],
+        [
+          4,
+          6,
+          5
+        ]
+      ],
+      "count_preserving_bijections": 240
+    }
+  ],
+  "local": {
+    "arch": "AD102 H",
+    "enabled_slots": [
+      5,
+      6,
+      7,
+      8,
+      10,
+      11
+    ],
+    "status_counts": [
+      5,
+      5,
+      5,
+      6,
+      6,
+      6
+    ],
+    "gr_counts": [
+      5,
+      5,
+      5,
+      6,
+      6,
+      6
+    ],
+    "total_matches": true,
+    "positional_match": true,
+    "ascending_model_match": true,
+    "same_multiset": true,
+    "mismatch_rows": [],
+    "count_preserving_bijections": 36
+  },
+  "hypothetical": {
+    "local-history": [
+      {
+        "hypothetical_gain_slot": 5,
+        "baseline_class": "OPT",
+        "slot_order": [
+          6,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "increasing_order": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "sorted_count_bijections": 48
+      },
+      {
+        "hypothetical_gain_slot": 6,
+        "baseline_class": "OPT",
+        "slot_order": [
+          5,
+          6,
+          5,
+          6,
+          6,
+          6
+        ],
+        "increasing_order": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "sorted_count_bijections": 48
+      },
+      {
+        "hypothetical_gain_slot": 7,
+        "baseline_class": "RECONF",
+        "slot_order": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "increasing_order": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "sorted_count_bijections": 48
+      }
+    ],
+    "screenshot": [
+      {
+        "hypothetical_gain_slot": 6,
+        "baseline_class": "OPT",
+        "slot_order": [
+          6,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "increasing_order": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "sorted_count_bijections": 48
+      },
+      {
+        "hypothetical_gain_slot": 7,
+        "baseline_class": "OPT",
+        "slot_order": [
+          5,
+          6,
+          5,
+          6,
+          6,
+          6
+        ],
+        "increasing_order": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "sorted_count_bijections": 48
+      },
+      {
+        "hypothetical_gain_slot": 8,
+        "baseline_class": "RECONF",
+        "slot_order": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "increasing_order": [
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "sorted_count_bijections": 48
+      }
+    ]
+  },
+  "scenarios": 6,
+  "distinct_slot_order": 3,
+  "distinct_increasing_order": 1,
+  "observed_gain": false,
+  "identified_location": null
+}

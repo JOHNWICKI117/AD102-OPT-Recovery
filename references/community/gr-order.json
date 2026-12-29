@@ -1,0 +1,127 @@
+[
+  {
+    "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8163994795",
+    "diagnostic": "0.9.12",
+    "arch": "AD103",
+    "boot0_hex": "193000a1",
+    "gr_topo_hex": "08040007",
+    "widths": [
+      6,
+      6,
+      6,
+      4,
+      6,
+      6,
+      6
+    ],
+    "stat_gpc": 3968,
+    "status": [
+      1,
+      0,
+      0,
+      52,
+      0,
+      0,
+      0
+    ],
+    "units_words": [
+      4456451,
+      4456453,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454
+    ],
+    "printed_tpc_counts": [
+      3,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "gr_comment_lines": [
+      617,
+      623
+    ],
+    "reported_warnings": [
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        1,
+        5,
+        6
+      ],
+      [
+        3,
+        6,
+        3
+      ]
+    ]
+  },
+  {
+    "source": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237#issuecomment-8168093897",
+    "diagnostic": "0.9.12",
+    "arch": "GA102",
+    "boot0_hex": "b72000a1",
+    "gr_topo_hex": "0c060007",
+    "widths": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "stat_gpc": 0,
+    "status": [
+      0,
+      4,
+      0,
+      0,
+      16,
+      0,
+      0
+    ],
+    "units_words": [
+      4456453,
+      4456453,
+      4456454,
+      4456454,
+      4456454,
+      4456454,
+      4456454
+    ],
+    "printed_tpc_counts": [
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "gr_comment_lines": [
+      662,
+      668
+    ],
+    "reported_warnings": [
+      [
+        0,
+        5,
+        6
+      ],
+      [
+        4,
+        6,
+        5
+      ]
+    ]
+  }
+]

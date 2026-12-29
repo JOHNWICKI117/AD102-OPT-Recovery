@@ -1,0 +1,112 @@
+diff --git a/tools/ssdiag/main.rs b/tools/ssdiag/main.rs
+--- a/tools/ssdiag/main.rs
++++ b/tools/ssdiag/main.rs
+@@ -9680,6 +9680,32 @@
+     )
+ }
+ 
++// Compare complete, all-active count vectors. Sorting copies preserves both
++// reported orders and makes no inference about the physical GPC mapping.
++fn topo_tpc_order_note(
++    gr: &[Option<u32>],
++    status: &[Option<u32>],
++    gr_gpcs: Option<u32>,
++    disabled_mask: Option<u32>,
++) -> Option<&'static str> {
++    if disabled_mask != Some(0)
++        || gr_gpcs != Some(gr.len() as u32)
++        || gr.len() != status.len()
++        || gr == status
++        || gr.iter().chain(status).any(|v| v.unwrap_or(0) == 0)
++    {
++        return None;
++    }
++    let mut a = gr.to_vec();
++    let mut b = status.to_vec();
++    a.sort_unstable();
++    b.sort_unstable();
++    (a == b).then_some(concat!(
++        "GR unit and STATUS TPC counts differ by position and match after sorting. ",
++        "Physical GPC correspondence remains unresolved. Per-GPC warnings still apply."
++    ))
++}
++
+ fn analyze_topology(rd: &dyn Fn(u32) -> u32, boot0: u32, fam: &str) -> TopologyReport {
+     let die_id = (boot0 >> 20) & 0xfff;
+     let family = topology_family(boot0, fam);
+@@ -10142,6 +10168,17 @@
+                     .to_string(),
+             );
+         }
++        if !physical_slots {
++            let counts: Vec<_> = gr_units.iter().map(|u| u.tpc_count).collect();
++            if let Some(note) = topo_tpc_order_note(
++                &counts,
++                &status_active_per_gpc,
++                gr_gpc_count,
++                status_disabled_mask,
++            ) {
++                notes.push(note.to_string());
++            }
++        }
+         for u in &gr_units {
+             if let (Some(gt), Some(Some(st))) =
+                 (u.tpc_count, status_active_per_gpc.get(u.gpc))
+@@ -17071,6 +17108,57 @@
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn topo_tpc_order_ga102_and_ad103() {
++        for (gr, status) in [
++            ([5, 5, 6, 6, 6, 6, 6], [6, 5, 6, 6, 5, 6, 6]),
++            ([3, 5, 6, 6, 6, 6, 6], [5, 6, 6, 3, 6, 6, 6]),
++        ] {
++            assert!(
++                topo_tpc_order_note(&gr.map(Some), &status.map(Some), Some(7), Some(0)).is_some()
++            );
++        }
++    }
++
++    #[test]
++    fn topo_tpc_order_requires_a_nontrivial_permutation() {
++        let gr = [4, 6, 6].map(Some);
++        assert_eq!(topo_tpc_order_note(&gr, &gr, Some(3), Some(0)), None);
++        let status = [5, 6, 6].map(Some);
++        assert_eq!(topo_tpc_order_note(&gr, &status, Some(3), Some(0)), None);
++    }
++
++    #[test]
++    fn topo_tpc_order_compares_multiplicities() {
++        // Same sum and same set of values, different frequencies.
++        let gr = [4, 5, 5, 5, 6].map(Some);
++        let status = [4, 4, 5, 6, 6].map(Some);
++        assert_eq!(topo_tpc_order_note(&gr, &status, Some(5), Some(0)), None);
++    }
++
++    #[test]
++    fn topo_tpc_order_skips_partial_or_disabled_groups() {
++        let gr = [Some(5), Some(6)];
++        let status = [Some(6), Some(5)];
++        for (count, mask) in [
++            (None, Some(0)),
++            (Some(1), Some(0)),
++            (Some(2), None),
++            (Some(2), Some(1)),
++        ] {
++            assert_eq!(topo_tpc_order_note(&gr, &status, count, mask), None);
++        }
++        assert_eq!(
++            topo_tpc_order_note(&gr, &status[..1], Some(2), Some(0)),
++            None
++        );
++        for missing in [None, Some(0)] {
++            let a = [missing, Some(6)];
++            let b = [Some(6), missing];
++            assert_eq!(topo_tpc_order_note(&a, &b, Some(2), Some(0)), None);
++        }
++    }
++
+     #[test]
+     fn mcfg_entry_validation_matches_loader_rules() {
+         fn mcfg(entries: &[(u64, u16, u8, u8)]) -> Vec<u8> {
