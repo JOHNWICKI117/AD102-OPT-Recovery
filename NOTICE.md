@@ -1,5 +1,7 @@
 # Attribution and scope
 
+The [TU104 comparison](research/tu104-pair.md) credits [Tamat21's report and measurements](https://github.com/Tamat21/tu104-gpc0-software-unlock/tree/8cbb4c4f582e0aca918060cf17e769c10a8ea692) under [GPL v2](https://github.com/Tamat21/tu104-gpc0-software-unlock/blob/8cbb4c4f582e0aca918060cf17e769c10a8ea692/LICENSE). We include a numerical summary and our own analysis. The raw log, captures and upstream implementation remain with the source.
+
 The [Hopper comparison](research/hopper-order.md) uses numerical relationships derived from [Liu, Chen and Carlson, Table 4](https://arxiv.org/pdf/2607.19922#page=16) and [Fan et al., Figure 3a](https://arxiv.org/pdf/2609.24270#page=5). The authors retain rights to the papers and figures. No PDF or figure is redistributed.
 
 The [AD103 study](research/ad103-order.md) credits [carter-0's public research](https://github.com/carter-0/nvunlocker/blob/88d8c8f81332feb3db53f47f9a20c8fac0068509/research/notes/other-attempts.md#L17-L23). Its [distribution terms](https://github.com/carter-0/nvunlocker/blob/88d8c8f81332feb3db53f47f9a20c8fac0068509/README.md#L116) remain unspecified. We include our own numerical analysis and source references only. The linked files and their contents are outside the license of this repository.

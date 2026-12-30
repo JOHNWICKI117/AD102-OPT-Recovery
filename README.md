@@ -6,6 +6,10 @@
 
 [Explore the offline HTML comparison](research/evidence.html) · [13 intermittent matrix checks](benchmarks/repeatability.md)
 
+## Which TPCs actually changed?
+
+**[A TU104 report gains seven TPCs, four in one newly active GPC and three in existing groups](research/tu104-pair.md).** Its per-TPC OPT values remain unpaired. On AD102, a gain from 33 to 34 TPCs can hide one or two losses. With the same six physical groups and an exact final total, just two positions confirmed still off uniquely determine the final active mask. Both archived AD102 comparisons leave the two OPT positions off.
+
 ## Can TPC masks predict the order of SM pairs?
 
 **[Two H100 layouts fit a two-stage order, but H200 rules out the same explanation](research/skyline.md)**. The H100 cases switch at pair indices 62 and 55 under a generalization of a published GB10B algorithm. The H200 sequence fails at every split even with two arbitrary cyclic priorities. On the local AD102, a fit would require treating 30 of 33 pairs as singletons.

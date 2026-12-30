@@ -1,0 +1,205 @@
+{
+  "source": "https://github.com/Tamat21/tu104-gpc0-software-unlock/tree/8cbb4c4f582e0aca918060cf17e769c10a8ea692",
+  "log": {
+    "shared_upper_mask": 48,
+    "snapshots": [
+      {
+        "line": 471,
+        "group_off": 1,
+        "status_low4": [
+          15,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "active_masks": [
+          0,
+          14,
+          14,
+          14,
+          14,
+          13
+        ],
+        "enumerated_groups": 5
+      },
+      {
+        "line": 474,
+        "group_off": 0,
+        "status_low4": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "active_masks": [
+          15,
+          15,
+          15,
+          15,
+          14,
+          13
+        ],
+        "enumerated_groups": null
+      },
+      {
+        "line": 487,
+        "group_off": 0,
+        "status_low4": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "active_masks": [
+          15,
+          15,
+          15,
+          15,
+          14,
+          13
+        ],
+        "enumerated_groups": 6
+      },
+      {
+        "line": 561,
+        "group_off": 0,
+        "status_low4": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "active_masks": [
+          15,
+          15,
+          15,
+          15,
+          14,
+          13
+        ],
+        "enumerated_groups": 6
+      }
+    ]
+  },
+  "captures": {
+    "30": {
+      "active_masks": [
+        0,
+        14,
+        14,
+        14,
+        14,
+        13
+      ],
+      "def_labels": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "driver_sms": 30,
+      "distinct_smids": 30,
+      "zero_check_fields": 4,
+      "fp32_tflops": 7.88,
+      "fp32_mhz": 1717,
+      "wmma_tflops": 31.74,
+      "wmma_mhz": 2070
+    },
+    "44": {
+      "active_masks": [
+        15,
+        15,
+        15,
+        15,
+        14,
+        13
+      ],
+      "def_labels": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "driver_sms": 44,
+      "distinct_smids": 44,
+      "zero_check_fields": 4,
+      "fp32_tflops": 9.82,
+      "fp32_mhz": 1950,
+      "wmma_tflops": 77.83,
+      "wmma_mhz": 1950
+    },
+    "48": {
+      "active_masks": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "def_labels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "driver_sms": 48,
+      "distinct_smids": 48,
+      "zero_check_fields": 4,
+      "fp32_tflops": 12.48,
+      "fp32_mhz": 1710,
+      "wmma_tflops": 100.21,
+      "wmma_mhz": 2055
+    }
+  },
+  "table_36": {
+    "active_masks": [
+      0,
+      15,
+      15,
+      15,
+      14,
+      13
+    ],
+    "def_labels": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2
+    ]
+  },
+  "readme_fp32_wmma_tflops": {
+    "stock": [
+      7.42,
+      29.76
+    ],
+    "stock_oc": [
+      7.88,
+      31.74
+    ],
+    "36": [
+      8.45,
+      71.82
+    ],
+    "44": [
+      9.82,
+      77.83
+    ]
+  }
+}
