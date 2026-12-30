@@ -1,5 +1,7 @@
 # A group disappears at 32 and returns at 62 on two Hopper measurements
 
+[Follow-up with a second H100 layout](skyline.md) tests whether a separate pass over the remaining TPCs explains this return.
+
 **The H100 and H200 reports agree on the grouping of the first 128 SM identifiers, yet they have different group sizes.** Both contradict every tested extension of our earlier ordering rules. A small example is enough to check the result. The SM pairs (2, 3) and (92, 93) belong to the same group in both papers. Every candidate in our fixed sets separates them.
 
 This limits what we can infer from a software grouping. The [AD102 predictions for 33 to 34 TPCs](ad103-order.md#where-would-one-additional-tpc-appear) remain conditional. We have no post-change ordering table for either AD102 comparison.

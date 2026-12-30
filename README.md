@@ -8,6 +8,8 @@
 
 ## Can TPC masks predict the order of SM pairs?
 
+**[Two H100 layouts fit a two-stage order, but H200 rules out the same explanation](research/skyline.md)**. The H100 cases switch at pair indices 62 and 55 under a generalization of a published GB10B algorithm. The H200 sequence fails at every split even with two arbitrary cyclic priorities. On the local AD102, a fit would require treating 30 of 33 pairs as singletons.
+
 **[The last visits to a group predict its PES sizes](research/pes-inverse.md)** under a particular scoring and tie rule. All 33 archived groups admit this reconstruction. A reversed tie rule fits six. The local software observations narrow 216 possible gap triples to 96 under a shared map, or eight if we also import a published AD102 position map. Neither approach establishes physical TPC identity.
 
 **[Two global positions could distinguish four explanations](research/bit-orders.md)** on a particular 64-TPC AD102 layout. All four fit the same 172 published pair coordinates. Only the local ranks at positions 20 and 21 together distinguish them with two observations, even if the two short groups exchange physical slots. No matching order table has been observed for that layout.
