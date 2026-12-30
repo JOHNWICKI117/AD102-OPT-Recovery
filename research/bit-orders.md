@@ -1,5 +1,7 @@
 # Two local ranks can separate four AD102 ordering models
 
+**Follow-up.** [Inverting the visit order](pes-inverse.md) adds a conditional test. If both short rows have PES sizes 2,1,2, the lower-first scoring rule excludes local rank 2 from their first two visits.
+
 **中文摘要**　放宽“启用位按物理序号递增得到局部编号”后，穷举 518,400 对顺序，恰有两种固定位序能配合按组轮转，重现六份公开表的全部 172 对。它们与原有两个 PES 模型在一份 4090 布局上给出四种不同预测。即使不知道两条短组各自的物理编号，只要同源全局表中第 20、21 项的局部 TPC 编号即可四分。该布局还没有对应的排序实测。不能据此确定本机物理缺位或宣称黄色 OPT 恢复。
 
 ## The specific comparison

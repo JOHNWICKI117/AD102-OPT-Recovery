@@ -8,6 +8,8 @@
 
 ## Can TPC masks predict the order of SM pairs?
 
+**[The last visits to a group predict its PES sizes](research/pes-inverse.md)** under a particular scoring and tie rule. All 33 archived groups admit this reconstruction. A reversed tie rule fits six. The local software observations narrow 216 possible gap triples to 96 under a shared map, or eight if we also import a published AD102 position map. Neither approach establishes physical TPC identity.
+
 **[Two global positions could distinguish four explanations](research/bit-orders.md)** on a particular 64-TPC AD102 layout. All four fit the same 172 published pair coordinates. Only the local ranks at positions 20 and 21 together distinguish them with two observations, even if the two short groups exchange physical slots. No matching order table has been observed for that layout.
 
 [Six archived reports show why the index matters](research/pes-index.md). At AD102 index 0 the PES count is three but the PPC mask is zero. Index 11 has the reverse pattern. A logical row and a physical slot can have the same numeric index and refer to different groups.
